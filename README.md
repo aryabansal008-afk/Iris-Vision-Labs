@@ -1,6 +1,6 @@
-# IRIS — Vision Care Without Barriers
+# IRIS - Vision Care Without Barriers
 
-IRIS is a guest-first, single-device preliminary vision-screening software prototype. It is not a diagnosis, spectacle prescription, or substitute for an eye-care professional. The laptop visual-acuity engine is an unvalidated software pilot; no clinical accuracy or consumer suitability is claimed.
+IRIS is a guest first, single device preliminary vision screening software prototype. It is not a diagnosis, spectacle prescription, or substitute for an eye care professional. The laptop visual-acuity engine is an unvalidated software pilot; no clinical accuracy or consumer suitability is claimed.
 
 ## Product areas
 
