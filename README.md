@@ -46,9 +46,13 @@ Prerequisites: Node.js 20.9+, Python 3.14 with `uv`, and Docker only if using Co
 5. Run both services using `npm run dev`.
 6. Open `http://localhost:3000`. API liveness: `/health/live`; database readiness: `/health/ready`; OpenAPI: `/docs`.
 
+## Deploy on Render
+
+The repository includes a Render Blueprint in [`render.yaml`](render.yaml) for separate Next.js and FastAPI web services. Read [`docs/DEPLOY_RENDER.md`](docs/DEPLOY_RENDER.md) before deploying. Connect the GitHub repository to Render, use a dedicated Neon production project, and enter database URLs and the demo passcode as Render environment secrets. The Blueprint uses free services, which can sleep when idle and have cold starts. No Render services have been created yet.
+
 After approved updates to public database content, refresh the offline/static snapshot from the live API with `npm --workspace frontend run sync:public-content` (set `IRIS_CONTENT_API_BASE` if the authorized API is not at the local default). Do not hand-edit the generated files under `frontend/public/content/`.
 
-The default frontend calls the backend through a same-origin Next rewrite (`/api/backend/*`). Public browsing remains anonymous; a guest session is created only when Scan starts or the user explicitly submits the demo login form. If public API calls fail, saved landing and Insights content is read-only and labeled stale/offline. No mock database connection is used for the documented integration evidence. Do not place Neon credentials or the demo passcode in the frontend. The predefined demo account is populated from backend environment configuration; request the local credentials from the project owner rather than committing them.
+The default frontend calls the backend through a same-origin Next rewrite (`/api/backend/*`). Public browsing remains anonymous; a guest session is created only when Scan starts or the user explicitly submits the demo login form. If public API calls fail, saved landing and Insights content is read-only and labeled stale/offline. No mock database connection is used for the documented integration evidence. Never place Neon credentials in the frontend. For the explicitly requested public Render demo, the login UI displays the demo-only account hint. The predefined account is seeded from backend environment configuration and must contain synthetic examples only. Never reuse the public demo passcode for a real account.
 
 Useful checks:
 

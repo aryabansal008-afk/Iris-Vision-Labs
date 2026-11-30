@@ -7,6 +7,7 @@
 - Session identifiers are 256-bit random opaque tokens; only SHA-256 digests are stored. `iris_session` is HTTP-only, `SameSite=Strict`, scoped to `/`, and Secure when configured. Default TTLs: 12 hours for authenticated sessions and 24 hours for guests; server-side expiry/revocation is authoritative.
 - State-changing requests check exact configured Origin and require a CSRF token bound to the server-side session. Login requires an active guest, revokes it, and issues a new auth session. Logout revokes the session and starts a fresh guest session. Repeated invalid attempts trigger temporary account lock.
 - `COOKIE_SECURE` defaults true. The local HTTP environment overrides it only for localhost development. Production must use HTTPS with Secure cookies. Review `API.md` for the browser contract.
+- For a public Render deployment, put Neon pooled/direct URLs and `DEMO_PASSCODE` in Render's secret environment settings. Configure `API_CORS_ORIGINS` to the exact frontend HTTPS origin for CSRF Origin checks. `COOKIE_SECURE` must remain true. Do not use the development Neon database for a public deployment.
 
 ## Authorization and synthetic data
 

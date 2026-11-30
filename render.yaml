@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: iris-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: uv sync --frozen --no-dev
+    startCommand: uv run alembic upgrade head && uv run python -m iris_api.cli seed-demo-account && uv run python -m iris_api.cli seed-demo-history && uv run uvicorn iris_api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health/ready
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.10
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_UNPOOLED
+        sync: false
+      - key: API_CORS_ORIGINS
+        sync: false
+      - key: DEMO_USERNAME
+        value: user1
+      - key: DEMO_PASSCODE
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: ADAPTION_ASSISTANCE_ENABLED
+        value: "false"
+      - key: ADAPTION_COST_APPROVED
+        value: "false"
+      - key: ADAPTION_INSIGHTS_RETRIEVAL_VERIFIED
+        value: "false"
+
+  - type: web
+    name: iris-web
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: .
+    buildCommand: npm ci && npm run build
+    startCommand: npm --workspace frontend run start
+    healthCheckPath: /
+    envVars:
+      - key: IRIS_API_UPSTREAM
+        sync: false
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
