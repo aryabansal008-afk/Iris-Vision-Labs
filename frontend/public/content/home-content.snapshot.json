@@ -1,0 +1,299 @@
+{
+  "metadata": {
+    "generated_at": "2026-11-29T20:51:13.603Z",
+    "source": "FastAPI public content endpoints backed by Neon PostgreSQL",
+    "content_version": 2,
+    "article_total": 16,
+    "category_total": 8,
+    "freshness_note": "Offline copy; reconnect for current backend content."
+  },
+  "home": {
+    "slug": "home",
+    "eyebrow": "Vision care without barriers",
+    "headline": "A clearer first step begins with you.",
+    "summary": "IRIS is an accessible, single device experience for preliminary vision screening with careful calibration, clear limitations and no special optical attachments.",
+    "primary_action": "Start a vision check",
+    "scan_status": "Laptop screening pilot · results depend on supported device conditions",
+    "about_label": "Built for access",
+    "about_title": "A careful first step.",
+    "about_summary": "Any screening flow will depend on supported device capabilities and verified calibration. When checks fail, IRIS will stop instead of guessing.",
+    "insights_label": "IRIS Insights",
+    "insights_title": "Learn from reviewed sources.",
+    "insights_summary": "Educational content will be served by the backend with source and review information.",
+    "limitation": "IRIS is a preliminary screening concept. It does not diagnose eye conditions or provide a spectacle prescription.",
+    "footer_brand": "IRIS · Vision Care Without Barriers",
+    "footer_limit": "Preliminary screening only · Not a diagnosis or prescription",
+    "content_version": 2,
+    "landing": {
+      "nav": {
+        "scan": "Scan",
+        "login": "Demo login",
+        "start": "Start a vision check",
+        "science": "Science",
+        "tagline": "VISION CARE WITHOUT BARRIERS",
+        "insights": "Insights",
+        "scan_href": "/scan",
+        "login_href": "/login",
+        "science_href": "/#science",
+        "insights_href": "/#insights"
+      },
+      "hero": {
+        "status": "Laptop screening pilot · results depend on supported device conditions",
+        "caption": "A new perspective, assembled from light",
+        "eyebrow": "Vision care without barriers",
+        "primary": "Start a vision check",
+        "summary": "IRIS is an accessible, single device experience for preliminary vision screening with careful calibration, clear limitations and no special optical attachments.",
+        "headline": "A clearer first step begins with you.",
+        "secondary": "Explore how it works",
+        "limitation": "A preliminary screening experience. Not a diagnosis or spectacle prescription.",
+        "primary_href": "/scan",
+        "secondary_href": "#how-it-works"
+      },
+      "bento": {
+        "tiles": [
+          {
+            "body": "Supported single-device preliminary screening.",
+            "href": "/scan",
+            "title": "IRIS Scan",
+            "status": "Laptop pilot"
+          },
+          {
+            "body": "Longitudinal report comparison and monitoring.",
+            "href": "/#ecosystem",
+            "title": "IRIS Monitor",
+            "status": "Planned"
+          },
+          {
+            "body": "Educational reading linked to authoritative sources.",
+            "href": "/#insights",
+            "title": "IRIS Insights",
+            "status": "Source previews"
+          },
+          {
+            "body": "Contextual assistance under a non-diagnostic boundary.",
+            "href": "/#intelligence",
+            "title": "Adaptive Intelligence",
+            "status": "Runtime not connected"
+          },
+          {
+            "body": "Guest access and browser-dependent spoken guidance.",
+            "href": "/#accessibility",
+            "title": "Accessibility",
+            "status": "Current pilot"
+          },
+          {
+            "body": "Professional referral infrastructure.",
+            "href": "/#ecosystem",
+            "title": "IRIS Connect",
+            "status": "Future direction"
+          }
+        ],
+        "title": "A thoughtful path from screening to understanding.",
+        "eyebrow": "The IRIS ecosystem"
+      },
+      "final": {
+        "body": "Start IRIS Scan as a guest on a supported laptop. The experience will tell you when its conditions are not suitable.",
+        "title": "Take a careful first step.",
+        "action": "Start a vision check",
+        "eyebrow": "Begin with a clear view",
+        "action_href": "/scan"
+      },
+      "trust": {
+        "items": [
+          {
+            "body": "Camera frames and facial meshes are processed in the browser and are not uploaded by this experience.",
+            "title": "Camera stays local"
+          },
+          {
+            "body": "IRIS shows only supported backend results; it does not create a number when screening conditions are inadequate.",
+            "title": "No invented measurements"
+          },
+          {
+            "body": "A screening cannot replace a comprehensive examination by an eye-care professional.",
+            "title": "Professional eye care matters"
+          }
+        ],
+        "title": "Your privacy and the limits of a screen matter.",
+        "eyebrow": "Trust, by design"
+      },
+      "access": {
+        "body": "Guests can begin without creating an account. IRIS is currently configured for supported laptops; a smartphone screening, multilingual content and offline examination are not available in this pilot.",
+        "items": [
+          {
+            "title": "Guest-first access",
+            "status": "Available"
+          },
+          {
+            "title": "Single-device laptop flow",
+            "status": "Pilot"
+          },
+          {
+            "title": "Spoken prompts",
+            "status": "Browser support varies"
+          },
+          {
+            "title": "Multilingual screening",
+            "status": "Not available"
+          },
+          {
+            "title": "Offline examination",
+            "status": "Not available"
+          }
+        ],
+        "title": "A calm experience that meets you where the browser can.",
+        "eyebrow": "Access by design"
+      },
+      "footer": {
+        "brand": "Vision care without barriers.",
+        "links": [
+          {
+            "href": "/scan",
+            "label": "Scan"
+          },
+          {
+            "href": "#insights",
+            "label": "Insights"
+          },
+          {
+            "href": "#references",
+            "label": "Scientific sources"
+          },
+          {
+            "href": "#trust",
+            "label": "Privacy"
+          },
+          {
+            "href": "#accessibility",
+            "label": "Accessibility"
+          },
+          {
+            "href": "#about",
+            "label": "Project information"
+          }
+        ],
+        "credit": "© IRIS · Vision Care Without Barriers",
+        "limitation": "IRIS provides preliminary screening only. It is not a diagnosis, prescription or substitute for professional eye care."
+      },
+      "articles": [
+        {
+          "href": "https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment",
+          "image": "/images/iris-lens-editorial.jpg",
+          "title": "Blindness and vision impairment",
+          "summary": "Explore the WHO overview of vision impairment and its global impact.",
+          "category": "Global vision",
+          "image_alt": "Clear optical glass catching soft blue and lavender light",
+          "published": "2026-02-10",
+          "source_url": "https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment",
+          "source_name": "World Health Organization"
+        },
+        {
+          "href": "https://www.nei.nih.gov/eye-health-information/healthy-vision/finding-eye-doctor/get-dilated-eye-exam",
+          "image": "/images/iris-exam-editorial.jpg",
+          "title": "Get a dilated eye exam",
+          "summary": "Learn from the National Eye Institute about comprehensive dilated eye exams.",
+          "category": "Eye care basics",
+          "image_alt": "Trial lens frame and lenses arranged in soft daylight",
+          "published": "2025-11-26",
+          "source_url": "https://www.nei.nih.gov/eye-health-information/healthy-vision/finding-eye-doctor/get-dilated-eye-exam",
+          "source_name": "National Eye Institute"
+        },
+        {
+          "href": "https://www.aao.org/education/clinical-statement/comprehensive-adult-medical-eye-evaluation-ppp",
+          "image": "/images/iris-science-editorial.jpg",
+          "title": "Comprehensive adult medical eye evaluation",
+          "summary": "Read the American Academy of Ophthalmology practice-pattern resource.",
+          "category": "Clinical reference",
+          "image_alt": "Clear lens resting beside an abstract unmarked optical diagram",
+          "published": "2025",
+          "source_url": "https://www.aao.org/education/clinical-statement/comprehensive-adult-medical-eye-evaluation-ppp",
+          "source_name": "American Academy of Ophthalmology"
+        }
+      ],
+      "sections": [
+        {
+          "id": "vision-context",
+          "body": "Vision difficulties affect people across the world. Access to an eye-care professional remains essential; a digital screening can only offer a preliminary signal.",
+          "aside": "One global figure. One important reminder: access to professional eye care remains essential.",
+          "title": "A first step can make care easier to reach.",
+          "number": "01",
+          "eyebrow": "A global need",
+          "statistic": {
+            "label": "people have near or distance vision impairment worldwide",
+            "value": "2.2B+",
+            "published": "2026-02-10",
+            "source_url": "https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment",
+            "source_label": "World Health Organization · 2026"
+          }
+        },
+        {
+          "id": "introducing-iris",
+          "body": "IRIS brings a guided preliminary vision screening to a supported laptop, without a second device or specialized optical attachments. It is designed to pause when its conditions are not met.",
+          "title": "One device. One browser. A more accessible starting point.",
+          "number": "02",
+          "bullets": [
+            "Use one supported laptop and browser",
+            "Calibrate the screen and viewing position",
+            "Receive a screening report only when the backend finds enough evidence"
+          ],
+          "eyebrow": "Introducing IRIS"
+        },
+        {
+          "id": "science",
+          "body": "The laptop pilot uses calibrated on-screen optotypes and deterministic response scoring. Camera-based positioning checks run locally in the browser. Software tests establish repeatability of code—not clinical accuracy.",
+          "title": "Measured carefully. Communicated honestly.",
+          "number": "03",
+          "bullets": [
+            "No spectacle prescription or diagnosis",
+            "No result when calibration or response quality is inadequate",
+            "This pilot has not been clinically validated"
+          ],
+          "eyebrow": "Scientific foundation"
+        }
+      ],
+      "walkthrough": {
+        "label": "A guided screening sequence",
+        "steps": [
+          {
+            "body": "Set physical screen size and follow camera-assisted positioning guidance on the same device.",
+            "title": "Calibrate",
+            "number": "01"
+          },
+          {
+            "body": "Follow backend-directed optotype prompts for one eye at a time, with the supported response controls.",
+            "title": "Test each eye",
+            "number": "02"
+          },
+          {
+            "body": "The examination pauses if device conditions change or the evidence is not adequate.",
+            "title": "Verify quality",
+            "number": "03"
+          },
+          {
+            "body": "See backend-calculated supported results, quality notes, limits and guidance on seeking professional care.",
+            "title": "Review your report",
+            "number": "04"
+          }
+        ],
+        "title": "A screening experience built around the conditions that matter.",
+        "eyebrow": "One step at a time"
+      },
+      "intelligence": {
+        "body": "The service contract supports assistance with examination guidance and plain-language explanations. The Adaption runtime is not configured in this build, so deterministic guidance remains in place.",
+        "title": "Helpful context, within clear boundaries.",
+        "status": "Runtime not connected in this build",
+        "eyebrow": "IRIS Adaptive Intelligence",
+        "capabilities": [
+          "Explain calibration and device-readiness states",
+          "Adapt supported instructions for clarity and accessibility",
+          "Offer grounded educational context when verified sources are available"
+        ]
+      },
+      "insights_heading": {
+        "title": "Read from sources you can trace.",
+        "eyebrow": "IRIS / INSIGHTS",
+        "read_label": "Open source",
+        "description": "Educational source previews · Open the original resource to read more"
+      }
+    }
+  }
+}

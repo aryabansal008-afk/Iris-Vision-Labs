@@ -1,0 +1,2688 @@
+{
+  "metadata": {
+    "generated_at": "2026-11-29T20:51:13.603Z",
+    "source": "FastAPI public content endpoints backed by Neon PostgreSQL",
+    "content_version": 2,
+    "article_total": 16,
+    "category_total": 8,
+    "freshness_note": "Offline copy; reconnect for current backend content."
+  },
+  "categories": [
+    {
+      "id": "22222222-0000-4000-8000-000000000006",
+      "slug": "digital-lifestyle",
+      "name": "Digital lifestyle",
+      "description": "Make screen habits more comfortable while keeping health claims in perspective.",
+      "article_count": 2
+    },
+    {
+      "id": "22222222-0000-4000-8000-000000000002",
+      "slug": "eye-problems",
+      "name": "Eye problems",
+      "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+      "article_count": 2
+    },
+    {
+      "id": "22222222-0000-4000-8000-000000000001",
+      "slug": "lenses-eyewear",
+      "name": "Lenses and eyewear",
+      "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+      "article_count": 2
+    },
+    {
+      "id": "22222222-0000-4000-8000-000000000008",
+      "slug": "myths-facts",
+      "name": "Myths vs facts",
+      "description": "Check common claims against authoritative eye-health sources.",
+      "article_count": 2
+    },
+    {
+      "id": "22222222-0000-4000-8000-000000000004",
+      "slug": "nutrition-eye-health",
+      "name": "Nutrition and eye health",
+      "description": "Explore what food can support general eye health and what it cannot promise.",
+      "article_count": 2
+    },
+    {
+      "id": "22222222-0000-4000-8000-000000000007",
+      "slug": "prevention-early-detection",
+      "name": "Prevention and early detection",
+      "description": "Why professional eye examinations can find problems a simple screen cannot.",
+      "article_count": 2
+    },
+    {
+      "id": "22222222-0000-4000-8000-000000000003",
+      "slug": "remedies-self-care",
+      "name": "Remedies and safe self-care",
+      "description": "Separate temporary comfort measures from treatment and cures.",
+      "article_count": 2
+    },
+    {
+      "id": "22222222-0000-4000-8000-000000000005",
+      "slug": "understanding-eye-power",
+      "name": "Understanding eye power",
+      "description": "A plain-language guide to focus, refractive errors, and prescription limits.",
+      "article_count": 2
+    }
+  ],
+  "featured": {
+    "id": "33333333-0000-4000-8000-000000000001",
+    "slug": "how-eyeglass-lenses-help-focus",
+    "title": "How eyeglass lenses help bring a view into focus",
+    "summary": "A plain-language look at single-vision and multifocal lenses, and what glasses can and cannot tell you about eye health.",
+    "category": {
+      "id": "22222222-0000-4000-8000-000000000001",
+      "slug": "lenses-eyewear",
+      "name": "Lenses and eyewear",
+      "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+      "article_count": 2
+    },
+    "reading_time_minutes": 4,
+    "published_at": "2026-11-29T00:00:00Z",
+    "reviewed_at": null,
+    "review_status": "pending",
+    "medical_review_status": "not_medically_reviewed",
+    "is_featured": true,
+    "source_count": 2
+  },
+  "articles": [
+    {
+      "id": "33333333-0000-4000-8000-000000000001",
+      "slug": "how-eyeglass-lenses-help-focus",
+      "title": "How eyeglass lenses help bring a view into focus",
+      "summary": "A plain-language look at single-vision and multifocal lenses, and what glasses can and cannot tell you about eye health.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000001",
+        "slug": "lenses-eyewear",
+        "name": "Lenses and eyewear",
+        "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 4,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": true,
+      "source_count": 2
+    },
+    {
+      "id": "33333333-0000-4000-8000-000000000002",
+      "slug": "contact-lens-care-basics",
+      "title": "Contact lenses: small habits that support safer wear",
+      "summary": "Learn why water, overnight wear, cleaning, and professional fitting matter for contact lens care.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000001",
+        "slug": "lenses-eyewear",
+        "name": "Lenses and eyewear",
+        "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 4,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 1
+    },
+    {
+      "id": "33333333-0000-4000-8000-000000000003",
+      "slug": "dry-eye-symptoms-and-care",
+      "title": "Dry eye: symptoms, causes, and the role of an exam",
+      "summary": "Burning, scratchiness, redness, and blurry vision can have different causes. Here is what NEI says about dry eye and care.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000002",
+        "slug": "eye-problems",
+        "name": "Eye problems",
+        "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 4,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 1
+    },
+    {
+      "id": "33333333-0000-4000-8000-000000000004",
+      "slug": "glaucoma-can-begin-without-notice",
+      "title": "Why some eye problems can begin without obvious symptoms",
+      "summary": "Glaucoma often has no early symptoms. A brief visual acuity check cannot rule it out.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000002",
+        "slug": "eye-problems",
+        "name": "Eye problems",
+        "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 4,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2
+    },
+    {
+      "id": "33333333-0000-4000-8000-000000000005",
+      "slug": "screen-breaks-for-eye-comfort",
+      "title": "Screen breaks may ease tired eyes; they are not treatment",
+      "summary": "Simple pauses and regular blinking can support comfort during long close-up tasks, but they do not treat a vision condition.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000003",
+        "slug": "remedies-self-care",
+        "name": "Remedies and safe self-care",
+        "description": "Separate temporary comfort measures from treatment and cures.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 3,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2
+    },
+    {
+      "id": "33333333-0000-4000-8000-000000000006",
+      "slug": "home-remedies-are-not-eye-cures",
+      "title": "Home remedies are not cures for refractive error",
+      "summary": "Food, eye exercises, and online tips cannot replace an eye examination or correct an eyeglass prescription.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000003",
+        "slug": "remedies-self-care",
+        "name": "Remedies and safe self-care",
+        "description": "Separate temporary comfort measures from treatment and cures.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 4,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 3
+    },
+    {
+      "id": "33333333-0000-4000-8000-000000000007",
+      "slug": "nutrition-supports-general-eye-health",
+      "title": "Nutrition supports health, but it cannot promise sharper vision",
+      "summary": "A varied eating pattern can support general health. No single food is a substitute for eye care or a correction for refractive error.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000004",
+        "slug": "nutrition-eye-health",
+        "name": "Nutrition and eye health",
+        "description": "Explore what food can support general eye health and what it cannot promise.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 3,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2
+    },
+    {
+      "id": "33333333-0000-4000-8000-000000000008",
+      "slug": "carrots-and-vision-fact-check",
+      "title": "Do carrots make eyesight sharper? A fact check",
+      "summary": "Vitamin A is important to vision, but carrots do not sharpen normal vision or remove the need for glasses.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000004",
+        "slug": "nutrition-eye-health",
+        "name": "Nutrition and eye health",
+        "description": "Explore what food can support general eye health and what it cannot promise.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 3,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2
+    },
+    {
+      "id": "33333333-0000-4000-8000-000000000009",
+      "slug": "what-eye-power-means",
+      "title": "What people mean when they say “eye power”",
+      "summary": "A simple introduction to refractive error and why an online screen cannot calculate a spectacle prescription.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000005",
+        "slug": "understanding-eye-power",
+        "name": "Understanding eye power",
+        "description": "A plain-language guide to focus, refractive errors, and prescription limits.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 4,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 1
+    },
+    {
+      "id": "33333333-0000-4000-8000-000000000010",
+      "slug": "presbyopia-and-near-vision",
+      "title": "Why near focus can change with age",
+      "summary": "Presbyopia is an age-related change in near focusing. Only an eye-care professional can assess your individual vision.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000005",
+        "slug": "understanding-eye-power",
+        "name": "Understanding eye power",
+        "description": "A plain-language guide to focus, refractive errors, and prescription limits.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 3,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2
+    },
+    {
+      "id": "33333333-0000-4000-8000-000000000011",
+      "slug": "digital-eye-strain-perspective",
+      "title": "Digital eye strain: comfort advice without alarmism",
+      "summary": "Screens can contribute to tired or dry-feeling eyes, but everyday screen use is not the same as eye damage.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000006",
+        "slug": "digital-lifestyle",
+        "name": "Digital lifestyle",
+        "description": "Make screen habits more comfortable while keeping health claims in perspective.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 3,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2
+    },
+    {
+      "id": "33333333-0000-4000-8000-000000000012",
+      "slug": "build-a-comfortable-screen-routine",
+      "title": "Build a screen routine that gives your eyes a pause",
+      "summary": "Small changes to breaks and blinking may help with comfort. They do not prevent every eye condition.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000006",
+        "slug": "digital-lifestyle",
+        "name": "Digital lifestyle",
+        "description": "Make screen habits more comfortable while keeping health claims in perspective.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 3,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2
+    },
+    {
+      "id": "33333333-0000-4000-8000-000000000013",
+      "slug": "what-a-home-vision-screen-can-tell-you",
+      "title": "What a home vision screen can—and cannot—tell you",
+      "summary": "A screen can be one limited check of visual tasks. It cannot examine the inside of the eye or rule out disease.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000007",
+        "slug": "prevention-early-detection",
+        "name": "Prevention and early detection",
+        "description": "Why professional eye examinations can find problems a simple screen cannot.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 4,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2
+    },
+    {
+      "id": "33333333-0000-4000-8000-000000000014",
+      "slug": "why-dilated-eye-exams-matter",
+      "title": "Why a dilated eye exam can find what a screen cannot",
+      "summary": "Dilation lets an eye-care professional examine internal eye structures for conditions that may not cause early symptoms.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000007",
+        "slug": "prevention-early-detection",
+        "name": "Prevention and early detection",
+        "description": "Why professional eye examinations can find problems a simple screen cannot.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 4,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2
+    },
+    {
+      "id": "33333333-0000-4000-8000-000000000015",
+      "slug": "glasses-do-not-weaken-eyes",
+      "title": "Myth: wearing glasses makes your eyes weaker",
+      "summary": "Glasses correct focus while you wear them; they do not make the eyes dependent or cause refractive error.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000008",
+        "slug": "myths-facts",
+        "name": "Myths vs facts",
+        "description": "Check common claims against authoritative eye-health sources.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 3,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2
+    },
+    {
+      "id": "33333333-0000-4000-8000-000000000016",
+      "slug": "myth-eye-exercises-fix-refractive-error",
+      "title": "Myth: eye exercises remove the need for glasses",
+      "summary": "Evidence does not support eye exercises as a way to correct refractive error or replace glasses.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000008",
+        "slug": "myths-facts",
+        "name": "Myths vs facts",
+        "description": "Check common claims against authoritative eye-health sources.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 3,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2
+    }
+  ],
+  "details": {
+    "how-eyeglass-lenses-help-focus": {
+      "id": "33333333-0000-4000-8000-000000000001",
+      "slug": "how-eyeglass-lenses-help-focus",
+      "title": "How eyeglass lenses help bring a view into focus",
+      "summary": "A plain-language look at single-vision and multifocal lenses, and what glasses can and cannot tell you about eye health.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000001",
+        "slug": "lenses-eyewear",
+        "name": "Lenses and eyewear",
+        "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 4,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": true,
+      "source_count": 2,
+      "body": {
+        "sections": [
+          {
+            "bullets": [],
+            "heading": "A lens redirects light",
+            "paragraphs": [
+              "The cornea and the lens inside the eye bend incoming light. A refractive error occurs when the eye’s shape or length keeps light from focusing as expected on the retina. Eyeglass lenses change the path of light while you wear them so it can focus more clearly."
+            ]
+          },
+          {
+            "bullets": [],
+            "heading": "Different needs, different lens designs",
+            "paragraphs": [
+              "Single-vision lenses correct one viewing range. Multifocal lenses can contain more than one viewing range; bifocals and progressives arrange those ranges differently. The appropriate lens depends on an eye examination and an individual prescription."
+            ]
+          },
+          {
+            "bullets": [],
+            "heading": "A limit to keep in mind",
+            "paragraphs": [
+              "Clearer vision with glasses does not show whether the eye is otherwise healthy. An online screening cannot determine an eyeglass prescription or replace a comprehensive eye examination."
+            ]
+          }
+        ],
+        "content_version": 1,
+        "reading_time_minutes": 4
+      },
+      "sources": [
+        {
+          "id": "11111111-0000-4000-8000-000000000002",
+          "organization": "National Eye Institute",
+          "title": "Eyeglasses for Refractive Errors",
+          "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors/eyeglasses-refractive-errors",
+          "published_at": null,
+          "updated_at": null,
+          "claim_scope": "General educational information about eyeglass lens types and how eyeglasses correct focus."
+        },
+        {
+          "id": "11111111-0000-4000-8000-000000000001",
+          "organization": "National Eye Institute",
+          "title": "Refractive Errors",
+          "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors",
+          "published_at": null,
+          "updated_at": null,
+          "claim_scope": "Definitions and general information about refractive errors, symptoms, and professional examination."
+        }
+      ],
+      "related": [
+        {
+          "id": "33333333-0000-4000-8000-000000000002",
+          "slug": "contact-lens-care-basics",
+          "title": "Contact lenses: small habits that support safer wear",
+          "summary": "Learn why water, overnight wear, cleaning, and professional fitting matter for contact lens care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000001",
+            "slug": "lenses-eyewear",
+            "name": "Lenses and eyewear",
+            "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000004",
+          "slug": "glaucoma-can-begin-without-notice",
+          "title": "Why some eye problems can begin without obvious symptoms",
+          "summary": "Glaucoma often has no early symptoms. A brief visual acuity check cannot rule it out.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000005",
+          "slug": "screen-breaks-for-eye-comfort",
+          "title": "Screen breaks may ease tired eyes; they are not treatment",
+          "summary": "Simple pauses and regular blinking can support comfort during long close-up tasks, but they do not treat a vision condition.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000003",
+            "slug": "remedies-self-care",
+            "name": "Remedies and safe self-care",
+            "description": "Separate temporary comfort measures from treatment and cures.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 3,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000003",
+          "slug": "dry-eye-symptoms-and-care",
+          "title": "Dry eye: symptoms, causes, and the role of an exam",
+          "summary": "Burning, scratchiness, redness, and blurry vision can have different causes. Here is what NEI says about dry eye and care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        }
+      ]
+    },
+    "contact-lens-care-basics": {
+      "id": "33333333-0000-4000-8000-000000000002",
+      "slug": "contact-lens-care-basics",
+      "title": "Contact lenses: small habits that support safer wear",
+      "summary": "Learn why water, overnight wear, cleaning, and professional fitting matter for contact lens care.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000001",
+        "slug": "lenses-eyewear",
+        "name": "Lenses and eyewear",
+        "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 4,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 1,
+      "body": {
+        "sections": [
+          {
+            "bullets": [
+              "Do not rinse or store lenses in tap water or saliva.",
+              "Remove lenses before swimming, showering, or using a hot tub.",
+              "Do not sleep in daily-wear lenses."
+            ],
+            "heading": "Follow the care system for your lenses",
+            "paragraphs": [
+              "Contact lenses are medical devices. Follow the wear schedule and cleaning instructions supplied by your eye-care professional and the lens manufacturer. Wash and dry your hands before handling lenses, and use fresh contact lens solution for reusable lenses."
+            ]
+          },
+          {
+            "bullets": [],
+            "heading": "When something feels wrong",
+            "paragraphs": [
+              "Contact lens complications can include infection and corneal injury. Stop wearing the lens and contact an eye-care professional if you have pain, redness, light sensitivity, discharge, or a change in vision. This article cannot determine the cause of symptoms."
+            ]
+          }
+        ],
+        "content_version": 1,
+        "reading_time_minutes": 4
+      },
+      "sources": [
+        {
+          "id": "11111111-0000-4000-8000-000000000003",
+          "organization": "National Eye Institute",
+          "title": "Contact Lenses",
+          "url": "https://www.nei.nih.gov/eye-health-information/healthy-vision/contact-lenses",
+          "published_at": null,
+          "updated_at": null,
+          "claim_scope": "Contact lens handling, water exposure, cleaning, wear, and infection risk."
+        }
+      ],
+      "related": [
+        {
+          "id": "33333333-0000-4000-8000-000000000001",
+          "slug": "how-eyeglass-lenses-help-focus",
+          "title": "How eyeglass lenses help bring a view into focus",
+          "summary": "A plain-language look at single-vision and multifocal lenses, and what glasses can and cannot tell you about eye health.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000001",
+            "slug": "lenses-eyewear",
+            "name": "Lenses and eyewear",
+            "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": true,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000004",
+          "slug": "glaucoma-can-begin-without-notice",
+          "title": "Why some eye problems can begin without obvious symptoms",
+          "summary": "Glaucoma often has no early symptoms. A brief visual acuity check cannot rule it out.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000005",
+          "slug": "screen-breaks-for-eye-comfort",
+          "title": "Screen breaks may ease tired eyes; they are not treatment",
+          "summary": "Simple pauses and regular blinking can support comfort during long close-up tasks, but they do not treat a vision condition.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000003",
+            "slug": "remedies-self-care",
+            "name": "Remedies and safe self-care",
+            "description": "Separate temporary comfort measures from treatment and cures.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 3,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000003",
+          "slug": "dry-eye-symptoms-and-care",
+          "title": "Dry eye: symptoms, causes, and the role of an exam",
+          "summary": "Burning, scratchiness, redness, and blurry vision can have different causes. Here is what NEI says about dry eye and care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        }
+      ]
+    },
+    "dry-eye-symptoms-and-care": {
+      "id": "33333333-0000-4000-8000-000000000003",
+      "slug": "dry-eye-symptoms-and-care",
+      "title": "Dry eye: symptoms, causes, and the role of an exam",
+      "summary": "Burning, scratchiness, redness, and blurry vision can have different causes. Here is what NEI says about dry eye and care.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000002",
+        "slug": "eye-problems",
+        "name": "Eye problems",
+        "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 4,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 1,
+      "body": {
+        "sections": [
+          {
+            "bullets": [],
+            "heading": "What dry eye can feel like",
+            "paragraphs": [
+              "Dry eye can happen when tears do not keep the eye’s surface adequately lubricated or when the tears do not work as they should. NEI lists symptoms such as a scratchy feeling, stinging or burning, redness, light sensitivity, and blurry vision. These symptoms are not enough to diagnose dry eye."
+            ]
+          },
+          {
+            "bullets": [],
+            "heading": "Care depends on the cause",
+            "paragraphs": [
+              "An eye-care professional may examine the eye and assess tears. Treatment depends on the cause; options can include artificial tears, prescription medicines, or lifestyle changes. If discomfort persists, worsens, or affects vision, ask an eye-care professional for advice rather than assuming the cause."
+            ]
+          }
+        ],
+        "content_version": 1,
+        "reading_time_minutes": 4
+      },
+      "sources": [
+        {
+          "id": "11111111-0000-4000-8000-000000000004",
+          "organization": "National Eye Institute",
+          "title": "Dry Eye",
+          "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/dry-eye",
+          "published_at": null,
+          "updated_at": null,
+          "claim_scope": "Dry eye symptoms, causes, examination, and treatment options including comfort measures."
+        }
+      ],
+      "related": [
+        {
+          "id": "33333333-0000-4000-8000-000000000004",
+          "slug": "glaucoma-can-begin-without-notice",
+          "title": "Why some eye problems can begin without obvious symptoms",
+          "summary": "Glaucoma often has no early symptoms. A brief visual acuity check cannot rule it out.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000002",
+          "slug": "contact-lens-care-basics",
+          "title": "Contact lenses: small habits that support safer wear",
+          "summary": "Learn why water, overnight wear, cleaning, and professional fitting matter for contact lens care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000001",
+            "slug": "lenses-eyewear",
+            "name": "Lenses and eyewear",
+            "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000005",
+          "slug": "screen-breaks-for-eye-comfort",
+          "title": "Screen breaks may ease tired eyes; they are not treatment",
+          "summary": "Simple pauses and regular blinking can support comfort during long close-up tasks, but they do not treat a vision condition.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000003",
+            "slug": "remedies-self-care",
+            "name": "Remedies and safe self-care",
+            "description": "Separate temporary comfort measures from treatment and cures.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 3,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000001",
+          "slug": "how-eyeglass-lenses-help-focus",
+          "title": "How eyeglass lenses help bring a view into focus",
+          "summary": "A plain-language look at single-vision and multifocal lenses, and what glasses can and cannot tell you about eye health.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000001",
+            "slug": "lenses-eyewear",
+            "name": "Lenses and eyewear",
+            "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": true,
+          "source_count": 2
+        }
+      ]
+    },
+    "glaucoma-can-begin-without-notice": {
+      "id": "33333333-0000-4000-8000-000000000004",
+      "slug": "glaucoma-can-begin-without-notice",
+      "title": "Why some eye problems can begin without obvious symptoms",
+      "summary": "Glaucoma often has no early symptoms. A brief visual acuity check cannot rule it out.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000002",
+        "slug": "eye-problems",
+        "name": "Eye problems",
+        "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 4,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2,
+      "body": {
+        "sections": [
+          {
+            "bullets": [],
+            "heading": "A quiet change may still matter",
+            "paragraphs": [
+              "Glaucoma is a group of eye diseases that can damage the optic nerve. NEI notes that the common forms often have no early symptoms. A person may not notice gradual peripheral vision loss at first."
+            ]
+          },
+          {
+            "bullets": [],
+            "heading": "A screen cannot rule it out",
+            "paragraphs": [
+              "A home visual screening does not inspect the optic nerve, measure the full visual field, or diagnose glaucoma. A comprehensive dilated eye examination is needed to check for eye diseases. Ask an eye-care professional how often an examination is appropriate for your circumstances."
+            ]
+          },
+          {
+            "bullets": [],
+            "heading": "Sudden symptoms need professional attention",
+            "paragraphs": [
+              "NEI advises immediate medical attention for sudden intense eye pain with symptoms such as a red eye, blurred vision, or nausea. IRIS cannot assess urgent eye symptoms."
+            ]
+          }
+        ],
+        "content_version": 1,
+        "reading_time_minutes": 4
+      },
+      "sources": [
+        {
+          "id": "11111111-0000-4000-8000-000000000006",
+          "organization": "National Eye Institute",
+          "title": "Get a Dilated Eye Exam",
+          "url": "https://www.nei.nih.gov/eye-health-information/healthy-vision/finding-eye-doctor/get-dilated-eye-exam",
+          "published_at": null,
+          "updated_at": "2025-11-26T00:00:00Z",
+          "claim_scope": "Purpose and general scope of professional dilated eye examinations and risk-based timing."
+        },
+        {
+          "id": "11111111-0000-4000-8000-000000000005",
+          "organization": "National Eye Institute",
+          "title": "Glaucoma",
+          "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/glaucoma",
+          "published_at": null,
+          "updated_at": null,
+          "claim_scope": "General glaucoma information, often absent early symptoms, professional examination, and treatment."
+        }
+      ],
+      "related": [
+        {
+          "id": "33333333-0000-4000-8000-000000000003",
+          "slug": "dry-eye-symptoms-and-care",
+          "title": "Dry eye: symptoms, causes, and the role of an exam",
+          "summary": "Burning, scratchiness, redness, and blurry vision can have different causes. Here is what NEI says about dry eye and care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000002",
+          "slug": "contact-lens-care-basics",
+          "title": "Contact lenses: small habits that support safer wear",
+          "summary": "Learn why water, overnight wear, cleaning, and professional fitting matter for contact lens care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000001",
+            "slug": "lenses-eyewear",
+            "name": "Lenses and eyewear",
+            "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000005",
+          "slug": "screen-breaks-for-eye-comfort",
+          "title": "Screen breaks may ease tired eyes; they are not treatment",
+          "summary": "Simple pauses and regular blinking can support comfort during long close-up tasks, but they do not treat a vision condition.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000003",
+            "slug": "remedies-self-care",
+            "name": "Remedies and safe self-care",
+            "description": "Separate temporary comfort measures from treatment and cures.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 3,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000001",
+          "slug": "how-eyeglass-lenses-help-focus",
+          "title": "How eyeglass lenses help bring a view into focus",
+          "summary": "A plain-language look at single-vision and multifocal lenses, and what glasses can and cannot tell you about eye health.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000001",
+            "slug": "lenses-eyewear",
+            "name": "Lenses and eyewear",
+            "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": true,
+          "source_count": 2
+        }
+      ]
+    },
+    "screen-breaks-for-eye-comfort": {
+      "id": "33333333-0000-4000-8000-000000000005",
+      "slug": "screen-breaks-for-eye-comfort",
+      "title": "Screen breaks may ease tired eyes; they are not treatment",
+      "summary": "Simple pauses and regular blinking can support comfort during long close-up tasks, but they do not treat a vision condition.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000003",
+        "slug": "remedies-self-care",
+        "name": "Remedies and safe self-care",
+        "description": "Separate temporary comfort measures from treatment and cures.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 3,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2,
+      "body": {
+        "sections": [
+          {
+            "bullets": [],
+            "heading": "Comfort is different from correction",
+            "paragraphs": [
+              "Long periods of close-up focus may contribute to tired or dry-feeling eyes for some people. Looking away periodically and remembering to blink are low-risk comfort habits described in patient education. They do not change the shape of the eye or correct refractive error."
+            ]
+          },
+          {
+            "bullets": [],
+            "heading": "Use a break as a break",
+            "paragraphs": [
+              "Try a brief pause from sustained near work and adjust your screen or room comfort if that helps. There is no single break schedule that diagnoses or treats the cause of symptoms. Persistent, painful, or vision-changing symptoms deserve professional advice."
+            ]
+          }
+        ],
+        "content_version": 1,
+        "reading_time_minutes": 3
+      },
+      "sources": [
+        {
+          "id": "11111111-0000-4000-8000-000000000008",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Common Eye and Vision Myths",
+          "url": "https://www.aao.org/eye-health/tips-prevention/five-vision-myths",
+          "published_at": null,
+          "updated_at": "2026-04-23T00:00:00Z",
+          "claim_scope": "Patient education correcting common claims about carrots, glasses, eye exercises, screens, and eye comfort."
+        },
+        {
+          "id": "11111111-0000-4000-8000-000000000004",
+          "organization": "National Eye Institute",
+          "title": "Dry Eye",
+          "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/dry-eye",
+          "published_at": null,
+          "updated_at": null,
+          "claim_scope": "Dry eye symptoms, causes, examination, and treatment options including comfort measures."
+        }
+      ],
+      "related": [
+        {
+          "id": "33333333-0000-4000-8000-000000000006",
+          "slug": "home-remedies-are-not-eye-cures",
+          "title": "Home remedies are not cures for refractive error",
+          "summary": "Food, eye exercises, and online tips cannot replace an eye examination or correct an eyeglass prescription.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000003",
+            "slug": "remedies-self-care",
+            "name": "Remedies and safe self-care",
+            "description": "Separate temporary comfort measures from treatment and cures.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 3
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000003",
+          "slug": "dry-eye-symptoms-and-care",
+          "title": "Dry eye: symptoms, causes, and the role of an exam",
+          "summary": "Burning, scratchiness, redness, and blurry vision can have different causes. Here is what NEI says about dry eye and care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000004",
+          "slug": "glaucoma-can-begin-without-notice",
+          "title": "Why some eye problems can begin without obvious symptoms",
+          "summary": "Glaucoma often has no early symptoms. A brief visual acuity check cannot rule it out.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000002",
+          "slug": "contact-lens-care-basics",
+          "title": "Contact lenses: small habits that support safer wear",
+          "summary": "Learn why water, overnight wear, cleaning, and professional fitting matter for contact lens care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000001",
+            "slug": "lenses-eyewear",
+            "name": "Lenses and eyewear",
+            "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        }
+      ]
+    },
+    "home-remedies-are-not-eye-cures": {
+      "id": "33333333-0000-4000-8000-000000000006",
+      "slug": "home-remedies-are-not-eye-cures",
+      "title": "Home remedies are not cures for refractive error",
+      "summary": "Food, eye exercises, and online tips cannot replace an eye examination or correct an eyeglass prescription.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000003",
+        "slug": "remedies-self-care",
+        "name": "Remedies and safe self-care",
+        "description": "Separate temporary comfort measures from treatment and cures.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 4,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 3,
+      "body": {
+        "sections": [
+          {
+            "bullets": [],
+            "heading": "Avoid putting unprescribed substances in the eye",
+            "paragraphs": [
+              "The eye’s surface is delicate. Do not put food, oils, herbal mixtures, or household products into your eyes. This article does not recommend any home mixture or unprescribed drop as treatment."
+            ]
+          },
+          {
+            "bullets": [],
+            "heading": "Relief is not a cure",
+            "paragraphs": [
+              "Some habits can make eyes feel more comfortable, but they do not eliminate myopia, hyperopia, astigmatism, or presbyopia. Eye exercises may be recommended for selected eye-alignment conditions, but they do not replace refractive correction. Seek an eye-care professional for diagnosis and treatment."
+            ]
+          }
+        ],
+        "content_version": 1,
+        "reading_time_minutes": 4
+      },
+      "sources": [
+        {
+          "id": "11111111-0000-4000-8000-000000000008",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Common Eye and Vision Myths",
+          "url": "https://www.aao.org/eye-health/tips-prevention/five-vision-myths",
+          "published_at": null,
+          "updated_at": "2026-04-23T00:00:00Z",
+          "claim_scope": "Patient education correcting common claims about carrots, glasses, eye exercises, screens, and eye comfort."
+        },
+        {
+          "id": "11111111-0000-4000-8000-000000000011",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Scariest Eye Remedies on the Internet",
+          "url": "https://www.aao.org/eye-health/tips-prevention/scariest-eye-cures-viral-tiktok-influencer",
+          "published_at": null,
+          "updated_at": null,
+          "claim_scope": "Patient education addressing potentially harmful online eye remedy claims."
+        },
+        {
+          "id": "11111111-0000-4000-8000-000000000009",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Vision Training Not Proven to Make Vision Sharper",
+          "url": "https://www.aao.org/eye-health/tips-prevention/vision-training-not-proven-to-make-vision-sharper",
+          "published_at": null,
+          "updated_at": null,
+          "claim_scope": "Limits of eye exercises for refractive errors and distinction from selected eye-alignment therapy."
+        }
+      ],
+      "related": [
+        {
+          "id": "33333333-0000-4000-8000-000000000005",
+          "slug": "screen-breaks-for-eye-comfort",
+          "title": "Screen breaks may ease tired eyes; they are not treatment",
+          "summary": "Simple pauses and regular blinking can support comfort during long close-up tasks, but they do not treat a vision condition.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000003",
+            "slug": "remedies-self-care",
+            "name": "Remedies and safe self-care",
+            "description": "Separate temporary comfort measures from treatment and cures.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 3,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000003",
+          "slug": "dry-eye-symptoms-and-care",
+          "title": "Dry eye: symptoms, causes, and the role of an exam",
+          "summary": "Burning, scratchiness, redness, and blurry vision can have different causes. Here is what NEI says about dry eye and care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000004",
+          "slug": "glaucoma-can-begin-without-notice",
+          "title": "Why some eye problems can begin without obvious symptoms",
+          "summary": "Glaucoma often has no early symptoms. A brief visual acuity check cannot rule it out.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000002",
+          "slug": "contact-lens-care-basics",
+          "title": "Contact lenses: small habits that support safer wear",
+          "summary": "Learn why water, overnight wear, cleaning, and professional fitting matter for contact lens care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000001",
+            "slug": "lenses-eyewear",
+            "name": "Lenses and eyewear",
+            "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        }
+      ]
+    },
+    "nutrition-supports-general-eye-health": {
+      "id": "33333333-0000-4000-8000-000000000007",
+      "slug": "nutrition-supports-general-eye-health",
+      "title": "Nutrition supports health, but it cannot promise sharper vision",
+      "summary": "A varied eating pattern can support general health. No single food is a substitute for eye care or a correction for refractive error.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000004",
+        "slug": "nutrition-eye-health",
+        "name": "Nutrition and eye health",
+        "description": "Explore what food can support general eye health and what it cannot promise.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 3,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2,
+      "body": {
+        "sections": [
+          {
+            "bullets": [],
+            "heading": "Think overall pattern, not a miracle food",
+            "paragraphs": [
+              "NEI encourages healthy eating as part of caring for overall health and mentions dark leafy greens and fish among food choices. Nutrition is one part of general health; it cannot determine whether someone has an eye condition or needs a prescription."
+            ]
+          },
+          {
+            "bullets": [],
+            "heading": "Food does not replace assessment",
+            "paragraphs": [
+              "A balanced diet does not replace an eye examination. This summary does not recommend supplements and is not individualized nutrition or medical advice."
+            ]
+          }
+        ],
+        "content_version": 1,
+        "reading_time_minutes": 3
+      },
+      "sources": [
+        {
+          "id": "11111111-0000-4000-8000-000000000008",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Common Eye and Vision Myths",
+          "url": "https://www.aao.org/eye-health/tips-prevention/five-vision-myths",
+          "published_at": null,
+          "updated_at": "2026-04-23T00:00:00Z",
+          "claim_scope": "Patient education correcting common claims about carrots, glasses, eye exercises, screens, and eye comfort."
+        },
+        {
+          "id": "11111111-0000-4000-8000-000000000007",
+          "organization": "National Eye Institute",
+          "title": "Keep Your Eyes Healthy",
+          "url": "https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work/keep-your-eyes-healthy",
+          "published_at": null,
+          "updated_at": null,
+          "claim_scope": "General healthy-vision habits including food, physical activity, and protecting eyes."
+        }
+      ],
+      "related": [
+        {
+          "id": "33333333-0000-4000-8000-000000000008",
+          "slug": "carrots-and-vision-fact-check",
+          "title": "Do carrots make eyesight sharper? A fact check",
+          "summary": "Vitamin A is important to vision, but carrots do not sharpen normal vision or remove the need for glasses.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000004",
+            "slug": "nutrition-eye-health",
+            "name": "Nutrition and eye health",
+            "description": "Explore what food can support general eye health and what it cannot promise.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 3,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000003",
+          "slug": "dry-eye-symptoms-and-care",
+          "title": "Dry eye: symptoms, causes, and the role of an exam",
+          "summary": "Burning, scratchiness, redness, and blurry vision can have different causes. Here is what NEI says about dry eye and care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000004",
+          "slug": "glaucoma-can-begin-without-notice",
+          "title": "Why some eye problems can begin without obvious symptoms",
+          "summary": "Glaucoma often has no early symptoms. A brief visual acuity check cannot rule it out.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000002",
+          "slug": "contact-lens-care-basics",
+          "title": "Contact lenses: small habits that support safer wear",
+          "summary": "Learn why water, overnight wear, cleaning, and professional fitting matter for contact lens care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000001",
+            "slug": "lenses-eyewear",
+            "name": "Lenses and eyewear",
+            "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        }
+      ]
+    },
+    "carrots-and-vision-fact-check": {
+      "id": "33333333-0000-4000-8000-000000000008",
+      "slug": "carrots-and-vision-fact-check",
+      "title": "Do carrots make eyesight sharper? A fact check",
+      "summary": "Vitamin A is important to vision, but carrots do not sharpen normal vision or remove the need for glasses.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000004",
+        "slug": "nutrition-eye-health",
+        "name": "Nutrition and eye health",
+        "description": "Explore what food can support general eye health and what it cannot promise.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 3,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2,
+      "body": {
+        "sections": [
+          {
+            "bullets": [],
+            "heading": "The useful part of the story",
+            "paragraphs": [
+              "Vitamin A has a role in normal vision, and carrots contain vitamin A. Getting nutrients through a varied diet supports health. That does not mean eating extra carrots can sharpen vision or reverse a refractive error."
+            ]
+          },
+          {
+            "bullets": [],
+            "heading": "What to do if vision is blurry",
+            "paragraphs": [
+              "Blurred vision has multiple possible causes. Food cannot identify the cause or supply an eyeglass prescription. If you notice a change in vision, arrange an eye examination instead of relying on a food or supplement claim."
+            ]
+          }
+        ],
+        "content_version": 1,
+        "reading_time_minutes": 3
+      },
+      "sources": [
+        {
+          "id": "11111111-0000-4000-8000-000000000008",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Common Eye and Vision Myths",
+          "url": "https://www.aao.org/eye-health/tips-prevention/five-vision-myths",
+          "published_at": null,
+          "updated_at": "2026-04-23T00:00:00Z",
+          "claim_scope": "Patient education correcting common claims about carrots, glasses, eye exercises, screens, and eye comfort."
+        },
+        {
+          "id": "11111111-0000-4000-8000-000000000007",
+          "organization": "National Eye Institute",
+          "title": "Keep Your Eyes Healthy",
+          "url": "https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work/keep-your-eyes-healthy",
+          "published_at": null,
+          "updated_at": null,
+          "claim_scope": "General healthy-vision habits including food, physical activity, and protecting eyes."
+        }
+      ],
+      "related": [
+        {
+          "id": "33333333-0000-4000-8000-000000000007",
+          "slug": "nutrition-supports-general-eye-health",
+          "title": "Nutrition supports health, but it cannot promise sharper vision",
+          "summary": "A varied eating pattern can support general health. No single food is a substitute for eye care or a correction for refractive error.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000004",
+            "slug": "nutrition-eye-health",
+            "name": "Nutrition and eye health",
+            "description": "Explore what food can support general eye health and what it cannot promise.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 3,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000003",
+          "slug": "dry-eye-symptoms-and-care",
+          "title": "Dry eye: symptoms, causes, and the role of an exam",
+          "summary": "Burning, scratchiness, redness, and blurry vision can have different causes. Here is what NEI says about dry eye and care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000004",
+          "slug": "glaucoma-can-begin-without-notice",
+          "title": "Why some eye problems can begin without obvious symptoms",
+          "summary": "Glaucoma often has no early symptoms. A brief visual acuity check cannot rule it out.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000002",
+          "slug": "contact-lens-care-basics",
+          "title": "Contact lenses: small habits that support safer wear",
+          "summary": "Learn why water, overnight wear, cleaning, and professional fitting matter for contact lens care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000001",
+            "slug": "lenses-eyewear",
+            "name": "Lenses and eyewear",
+            "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        }
+      ]
+    },
+    "what-eye-power-means": {
+      "id": "33333333-0000-4000-8000-000000000009",
+      "slug": "what-eye-power-means",
+      "title": "What people mean when they say “eye power”",
+      "summary": "A simple introduction to refractive error and why an online screen cannot calculate a spectacle prescription.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000005",
+        "slug": "understanding-eye-power",
+        "name": "Understanding eye power",
+        "description": "A plain-language guide to focus, refractive errors, and prescription limits.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 4,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 1,
+      "body": {
+        "sections": [
+          {
+            "bullets": [],
+            "heading": "Focus and refractive error",
+            "paragraphs": [
+              "The phrase “eye power” is often used informally for the lens correction in an eyeglass prescription. Refractive errors occur when the eye’s shape or length prevents light from focusing as expected on the retina. Myopia, hyperopia, astigmatism, and presbyopia are different kinds of refractive error."
+            ]
+          },
+          {
+            "bullets": [],
+            "heading": "A prescription needs an eye examination",
+            "paragraphs": [
+              "Blurred vision can have causes other than refractive error. A proper eye examination is used to evaluate vision and determine whether correction is needed. IRIS does not calculate SPH, CYL, AXIS, or a spectacle prescription."
+            ]
+          }
+        ],
+        "content_version": 1,
+        "reading_time_minutes": 4
+      },
+      "sources": [
+        {
+          "id": "11111111-0000-4000-8000-000000000001",
+          "organization": "National Eye Institute",
+          "title": "Refractive Errors",
+          "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors",
+          "published_at": null,
+          "updated_at": null,
+          "claim_scope": "Definitions and general information about refractive errors, symptoms, and professional examination."
+        }
+      ],
+      "related": [
+        {
+          "id": "33333333-0000-4000-8000-000000000010",
+          "slug": "presbyopia-and-near-vision",
+          "title": "Why near focus can change with age",
+          "summary": "Presbyopia is an age-related change in near focusing. Only an eye-care professional can assess your individual vision.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000005",
+            "slug": "understanding-eye-power",
+            "name": "Understanding eye power",
+            "description": "A plain-language guide to focus, refractive errors, and prescription limits.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 3,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000003",
+          "slug": "dry-eye-symptoms-and-care",
+          "title": "Dry eye: symptoms, causes, and the role of an exam",
+          "summary": "Burning, scratchiness, redness, and blurry vision can have different causes. Here is what NEI says about dry eye and care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000004",
+          "slug": "glaucoma-can-begin-without-notice",
+          "title": "Why some eye problems can begin without obvious symptoms",
+          "summary": "Glaucoma often has no early symptoms. A brief visual acuity check cannot rule it out.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000002",
+          "slug": "contact-lens-care-basics",
+          "title": "Contact lenses: small habits that support safer wear",
+          "summary": "Learn why water, overnight wear, cleaning, and professional fitting matter for contact lens care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000001",
+            "slug": "lenses-eyewear",
+            "name": "Lenses and eyewear",
+            "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        }
+      ]
+    },
+    "presbyopia-and-near-vision": {
+      "id": "33333333-0000-4000-8000-000000000010",
+      "slug": "presbyopia-and-near-vision",
+      "title": "Why near focus can change with age",
+      "summary": "Presbyopia is an age-related change in near focusing. Only an eye-care professional can assess your individual vision.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000005",
+        "slug": "understanding-eye-power",
+        "name": "Understanding eye power",
+        "description": "A plain-language guide to focus, refractive errors, and prescription limits.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 3,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2,
+      "body": {
+        "sections": [
+          {
+            "bullets": [],
+            "heading": "A change in near focus",
+            "paragraphs": [
+              "As the eye’s lens ages, it becomes less flexible and may not adjust focus for near tasks as easily. This age-related change is called presbyopia. It can occur alongside another refractive error."
+            ]
+          },
+          {
+            "bullets": [],
+            "heading": "Do not self-prescribe from a symptom",
+            "paragraphs": [
+              "Difficulty reading up close can have more than one cause. An eye-care professional can assess your vision and eye health and discuss suitable options. Over-the-counter reading lenses do not check for eye disease."
+            ]
+          }
+        ],
+        "content_version": 1,
+        "reading_time_minutes": 3
+      },
+      "sources": [
+        {
+          "id": "11111111-0000-4000-8000-000000000002",
+          "organization": "National Eye Institute",
+          "title": "Eyeglasses for Refractive Errors",
+          "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors/eyeglasses-refractive-errors",
+          "published_at": null,
+          "updated_at": null,
+          "claim_scope": "General educational information about eyeglass lens types and how eyeglasses correct focus."
+        },
+        {
+          "id": "11111111-0000-4000-8000-000000000001",
+          "organization": "National Eye Institute",
+          "title": "Refractive Errors",
+          "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors",
+          "published_at": null,
+          "updated_at": null,
+          "claim_scope": "Definitions and general information about refractive errors, symptoms, and professional examination."
+        }
+      ],
+      "related": [
+        {
+          "id": "33333333-0000-4000-8000-000000000009",
+          "slug": "what-eye-power-means",
+          "title": "What people mean when they say “eye power”",
+          "summary": "A simple introduction to refractive error and why an online screen cannot calculate a spectacle prescription.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000005",
+            "slug": "understanding-eye-power",
+            "name": "Understanding eye power",
+            "description": "A plain-language guide to focus, refractive errors, and prescription limits.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000003",
+          "slug": "dry-eye-symptoms-and-care",
+          "title": "Dry eye: symptoms, causes, and the role of an exam",
+          "summary": "Burning, scratchiness, redness, and blurry vision can have different causes. Here is what NEI says about dry eye and care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000004",
+          "slug": "glaucoma-can-begin-without-notice",
+          "title": "Why some eye problems can begin without obvious symptoms",
+          "summary": "Glaucoma often has no early symptoms. A brief visual acuity check cannot rule it out.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000002",
+          "slug": "contact-lens-care-basics",
+          "title": "Contact lenses: small habits that support safer wear",
+          "summary": "Learn why water, overnight wear, cleaning, and professional fitting matter for contact lens care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000001",
+            "slug": "lenses-eyewear",
+            "name": "Lenses and eyewear",
+            "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        }
+      ]
+    },
+    "digital-eye-strain-perspective": {
+      "id": "33333333-0000-4000-8000-000000000011",
+      "slug": "digital-eye-strain-perspective",
+      "title": "Digital eye strain: comfort advice without alarmism",
+      "summary": "Screens can contribute to tired or dry-feeling eyes, but everyday screen use is not the same as eye damage.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000006",
+        "slug": "digital-lifestyle",
+        "name": "Digital lifestyle",
+        "description": "Make screen habits more comfortable while keeping health claims in perspective.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 3,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2,
+      "body": {
+        "sections": [
+          {
+            "bullets": [],
+            "heading": "How screens can feel",
+            "paragraphs": [
+              "Long stretches of close-up work can contribute to eyes feeling tired or dry for some people. NEI lists screen time among factors associated with dry-eye symptoms. This does not mean that a screen has diagnosed or caused a specific condition."
+            ]
+          },
+          {
+            "bullets": [],
+            "heading": "Make the routine more comfortable",
+            "paragraphs": [
+              "Take occasional breaks from sustained near work, blink regularly, and adjust your setup for comfort. If symptoms continue, recur, or include vision changes, ask an eye-care professional for an assessment."
+            ]
+          }
+        ],
+        "content_version": 1,
+        "reading_time_minutes": 3
+      },
+      "sources": [
+        {
+          "id": "11111111-0000-4000-8000-000000000008",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Common Eye and Vision Myths",
+          "url": "https://www.aao.org/eye-health/tips-prevention/five-vision-myths",
+          "published_at": null,
+          "updated_at": "2026-04-23T00:00:00Z",
+          "claim_scope": "Patient education correcting common claims about carrots, glasses, eye exercises, screens, and eye comfort."
+        },
+        {
+          "id": "11111111-0000-4000-8000-000000000004",
+          "organization": "National Eye Institute",
+          "title": "Dry Eye",
+          "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/dry-eye",
+          "published_at": null,
+          "updated_at": null,
+          "claim_scope": "Dry eye symptoms, causes, examination, and treatment options including comfort measures."
+        }
+      ],
+      "related": [
+        {
+          "id": "33333333-0000-4000-8000-000000000012",
+          "slug": "build-a-comfortable-screen-routine",
+          "title": "Build a screen routine that gives your eyes a pause",
+          "summary": "Small changes to breaks and blinking may help with comfort. They do not prevent every eye condition.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000006",
+            "slug": "digital-lifestyle",
+            "name": "Digital lifestyle",
+            "description": "Make screen habits more comfortable while keeping health claims in perspective.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 3,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000003",
+          "slug": "dry-eye-symptoms-and-care",
+          "title": "Dry eye: symptoms, causes, and the role of an exam",
+          "summary": "Burning, scratchiness, redness, and blurry vision can have different causes. Here is what NEI says about dry eye and care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000004",
+          "slug": "glaucoma-can-begin-without-notice",
+          "title": "Why some eye problems can begin without obvious symptoms",
+          "summary": "Glaucoma often has no early symptoms. A brief visual acuity check cannot rule it out.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000002",
+          "slug": "contact-lens-care-basics",
+          "title": "Contact lenses: small habits that support safer wear",
+          "summary": "Learn why water, overnight wear, cleaning, and professional fitting matter for contact lens care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000001",
+            "slug": "lenses-eyewear",
+            "name": "Lenses and eyewear",
+            "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        }
+      ]
+    },
+    "build-a-comfortable-screen-routine": {
+      "id": "33333333-0000-4000-8000-000000000012",
+      "slug": "build-a-comfortable-screen-routine",
+      "title": "Build a screen routine that gives your eyes a pause",
+      "summary": "Small changes to breaks and blinking may help with comfort. They do not prevent every eye condition.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000006",
+        "slug": "digital-lifestyle",
+        "name": "Digital lifestyle",
+        "description": "Make screen habits more comfortable while keeping health claims in perspective.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 3,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2,
+      "body": {
+        "sections": [
+          {
+            "bullets": [
+              "Look away from the screen during a short break.",
+              "Blink normally and consciously reset when concentrating.",
+              "Adjust text size and viewing setup to a comfortable level."
+            ],
+            "heading": "Add pauses to close-up work",
+            "paragraphs": [
+              "Patient guidance from AAO suggests looking away from near work periodically to reduce eye strain. A pause is a comfort habit, not a treatment plan or a guarantee against eye disease."
+            ]
+          },
+          {
+            "bullets": [],
+            "heading": "Know when self-care is not enough",
+            "paragraphs": [
+              "If discomfort persists or your vision changes, do not rely on a screen routine to explain it. An eye-care professional can evaluate the cause."
+            ]
+          }
+        ],
+        "content_version": 1,
+        "reading_time_minutes": 3
+      },
+      "sources": [
+        {
+          "id": "11111111-0000-4000-8000-000000000008",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Common Eye and Vision Myths",
+          "url": "https://www.aao.org/eye-health/tips-prevention/five-vision-myths",
+          "published_at": null,
+          "updated_at": "2026-04-23T00:00:00Z",
+          "claim_scope": "Patient education correcting common claims about carrots, glasses, eye exercises, screens, and eye comfort."
+        },
+        {
+          "id": "11111111-0000-4000-8000-000000000004",
+          "organization": "National Eye Institute",
+          "title": "Dry Eye",
+          "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/dry-eye",
+          "published_at": null,
+          "updated_at": null,
+          "claim_scope": "Dry eye symptoms, causes, examination, and treatment options including comfort measures."
+        }
+      ],
+      "related": [
+        {
+          "id": "33333333-0000-4000-8000-000000000011",
+          "slug": "digital-eye-strain-perspective",
+          "title": "Digital eye strain: comfort advice without alarmism",
+          "summary": "Screens can contribute to tired or dry-feeling eyes, but everyday screen use is not the same as eye damage.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000006",
+            "slug": "digital-lifestyle",
+            "name": "Digital lifestyle",
+            "description": "Make screen habits more comfortable while keeping health claims in perspective.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 3,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000003",
+          "slug": "dry-eye-symptoms-and-care",
+          "title": "Dry eye: symptoms, causes, and the role of an exam",
+          "summary": "Burning, scratchiness, redness, and blurry vision can have different causes. Here is what NEI says about dry eye and care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000004",
+          "slug": "glaucoma-can-begin-without-notice",
+          "title": "Why some eye problems can begin without obvious symptoms",
+          "summary": "Glaucoma often has no early symptoms. A brief visual acuity check cannot rule it out.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000002",
+          "slug": "contact-lens-care-basics",
+          "title": "Contact lenses: small habits that support safer wear",
+          "summary": "Learn why water, overnight wear, cleaning, and professional fitting matter for contact lens care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000001",
+            "slug": "lenses-eyewear",
+            "name": "Lenses and eyewear",
+            "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        }
+      ]
+    },
+    "what-a-home-vision-screen-can-tell-you": {
+      "id": "33333333-0000-4000-8000-000000000013",
+      "slug": "what-a-home-vision-screen-can-tell-you",
+      "title": "What a home vision screen can—and cannot—tell you",
+      "summary": "A screen can be one limited check of visual tasks. It cannot examine the inside of the eye or rule out disease.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000007",
+        "slug": "prevention-early-detection",
+        "name": "Prevention and early detection",
+        "description": "Why professional eye examinations can find problems a simple screen cannot.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 4,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2,
+      "body": {
+        "sections": [
+          {
+            "bullets": [],
+            "heading": "A limited question, a limited answer",
+            "paragraphs": [
+              "A home vision test may help someone notice a possible change in visual clarity. Its result depends on the method, device, and testing conditions. It does not examine the retina or optic nerve and cannot rule out eye disease."
+            ]
+          },
+          {
+            "bullets": [],
+            "heading": "A professional exam has a broader purpose",
+            "paragraphs": [
+              "Comprehensive examinations can assess vision and check eye structures for problems, including conditions that may not have early symptoms. Follow professional advice on examination timing based on your age, history, and risk."
+            ]
+          }
+        ],
+        "content_version": 1,
+        "reading_time_minutes": 4
+      },
+      "sources": [
+        {
+          "id": "11111111-0000-4000-8000-000000000010",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Home Vision Tests for Children and Adults",
+          "url": "https://www.aao.org/eye-health/tips-prevention/home-eye-test-children-adults",
+          "published_at": null,
+          "updated_at": "2025-02-28T00:00:00Z",
+          "claim_scope": "Limits of online home vision tests relative to comprehensive professional eye examinations."
+        },
+        {
+          "id": "11111111-0000-4000-8000-000000000006",
+          "organization": "National Eye Institute",
+          "title": "Get a Dilated Eye Exam",
+          "url": "https://www.nei.nih.gov/eye-health-information/healthy-vision/finding-eye-doctor/get-dilated-eye-exam",
+          "published_at": null,
+          "updated_at": "2025-11-26T00:00:00Z",
+          "claim_scope": "Purpose and general scope of professional dilated eye examinations and risk-based timing."
+        }
+      ],
+      "related": [
+        {
+          "id": "33333333-0000-4000-8000-000000000014",
+          "slug": "why-dilated-eye-exams-matter",
+          "title": "Why a dilated eye exam can find what a screen cannot",
+          "summary": "Dilation lets an eye-care professional examine internal eye structures for conditions that may not cause early symptoms.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000007",
+            "slug": "prevention-early-detection",
+            "name": "Prevention and early detection",
+            "description": "Why professional eye examinations can find problems a simple screen cannot.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000003",
+          "slug": "dry-eye-symptoms-and-care",
+          "title": "Dry eye: symptoms, causes, and the role of an exam",
+          "summary": "Burning, scratchiness, redness, and blurry vision can have different causes. Here is what NEI says about dry eye and care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000004",
+          "slug": "glaucoma-can-begin-without-notice",
+          "title": "Why some eye problems can begin without obvious symptoms",
+          "summary": "Glaucoma often has no early symptoms. A brief visual acuity check cannot rule it out.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000002",
+          "slug": "contact-lens-care-basics",
+          "title": "Contact lenses: small habits that support safer wear",
+          "summary": "Learn why water, overnight wear, cleaning, and professional fitting matter for contact lens care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000001",
+            "slug": "lenses-eyewear",
+            "name": "Lenses and eyewear",
+            "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        }
+      ]
+    },
+    "why-dilated-eye-exams-matter": {
+      "id": "33333333-0000-4000-8000-000000000014",
+      "slug": "why-dilated-eye-exams-matter",
+      "title": "Why a dilated eye exam can find what a screen cannot",
+      "summary": "Dilation lets an eye-care professional examine internal eye structures for conditions that may not cause early symptoms.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000007",
+        "slug": "prevention-early-detection",
+        "name": "Prevention and early detection",
+        "description": "Why professional eye examinations can find problems a simple screen cannot.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 4,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2,
+      "body": {
+        "sections": [
+          {
+            "bullets": [],
+            "heading": "A broader look at eye health",
+            "paragraphs": [
+              "During a dilated exam, eye drops widen the pupils so an eye-care professional can examine more of the inside of the eyes. NEI explains that this can help professionals check for several common eye diseases."
+            ]
+          },
+          {
+            "bullets": [],
+            "heading": "Screening is not a substitute",
+            "paragraphs": [
+              "A home visual acuity screen does not perform dilation or inspect internal eye structures. A normal screening result cannot confirm that the eyes are healthy or replace an examination recommended by a professional."
+            ]
+          }
+        ],
+        "content_version": 1,
+        "reading_time_minutes": 4
+      },
+      "sources": [
+        {
+          "id": "11111111-0000-4000-8000-000000000006",
+          "organization": "National Eye Institute",
+          "title": "Get a Dilated Eye Exam",
+          "url": "https://www.nei.nih.gov/eye-health-information/healthy-vision/finding-eye-doctor/get-dilated-eye-exam",
+          "published_at": null,
+          "updated_at": "2025-11-26T00:00:00Z",
+          "claim_scope": "Purpose and general scope of professional dilated eye examinations and risk-based timing."
+        },
+        {
+          "id": "11111111-0000-4000-8000-000000000005",
+          "organization": "National Eye Institute",
+          "title": "Glaucoma",
+          "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/glaucoma",
+          "published_at": null,
+          "updated_at": null,
+          "claim_scope": "General glaucoma information, often absent early symptoms, professional examination, and treatment."
+        }
+      ],
+      "related": [
+        {
+          "id": "33333333-0000-4000-8000-000000000013",
+          "slug": "what-a-home-vision-screen-can-tell-you",
+          "title": "What a home vision screen can—and cannot—tell you",
+          "summary": "A screen can be one limited check of visual tasks. It cannot examine the inside of the eye or rule out disease.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000007",
+            "slug": "prevention-early-detection",
+            "name": "Prevention and early detection",
+            "description": "Why professional eye examinations can find problems a simple screen cannot.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000003",
+          "slug": "dry-eye-symptoms-and-care",
+          "title": "Dry eye: symptoms, causes, and the role of an exam",
+          "summary": "Burning, scratchiness, redness, and blurry vision can have different causes. Here is what NEI says about dry eye and care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000004",
+          "slug": "glaucoma-can-begin-without-notice",
+          "title": "Why some eye problems can begin without obvious symptoms",
+          "summary": "Glaucoma often has no early symptoms. A brief visual acuity check cannot rule it out.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000002",
+          "slug": "contact-lens-care-basics",
+          "title": "Contact lenses: small habits that support safer wear",
+          "summary": "Learn why water, overnight wear, cleaning, and professional fitting matter for contact lens care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000001",
+            "slug": "lenses-eyewear",
+            "name": "Lenses and eyewear",
+            "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        }
+      ]
+    },
+    "glasses-do-not-weaken-eyes": {
+      "id": "33333333-0000-4000-8000-000000000015",
+      "slug": "glasses-do-not-weaken-eyes",
+      "title": "Myth: wearing glasses makes your eyes weaker",
+      "summary": "Glasses correct focus while you wear them; they do not make the eyes dependent or cause refractive error.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000008",
+        "slug": "myths-facts",
+        "name": "Myths vs facts",
+        "description": "Check common claims against authoritative eye-health sources.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 3,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2,
+      "body": {
+        "sections": [
+          {
+            "bullets": [],
+            "heading": "The fact",
+            "paragraphs": [
+              "NEI explains that eyeglasses help focus light and do not change the eyes. Wearing glasses does not make vision worse or create dependence. A prescription can change over time for reasons unrelated to wearing glasses."
+            ]
+          },
+          {
+            "bullets": [],
+            "heading": "Keep the exam separate from the myth",
+            "paragraphs": [
+              "If glasses no longer seem to help or vision changes, arrange an eye examination. An online screening cannot update a prescription or evaluate overall eye health."
+            ]
+          }
+        ],
+        "content_version": 1,
+        "reading_time_minutes": 3
+      },
+      "sources": [
+        {
+          "id": "11111111-0000-4000-8000-000000000008",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Common Eye and Vision Myths",
+          "url": "https://www.aao.org/eye-health/tips-prevention/five-vision-myths",
+          "published_at": null,
+          "updated_at": "2026-04-23T00:00:00Z",
+          "claim_scope": "Patient education correcting common claims about carrots, glasses, eye exercises, screens, and eye comfort."
+        },
+        {
+          "id": "11111111-0000-4000-8000-000000000002",
+          "organization": "National Eye Institute",
+          "title": "Eyeglasses for Refractive Errors",
+          "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors/eyeglasses-refractive-errors",
+          "published_at": null,
+          "updated_at": null,
+          "claim_scope": "General educational information about eyeglass lens types and how eyeglasses correct focus."
+        }
+      ],
+      "related": [
+        {
+          "id": "33333333-0000-4000-8000-000000000016",
+          "slug": "myth-eye-exercises-fix-refractive-error",
+          "title": "Myth: eye exercises remove the need for glasses",
+          "summary": "Evidence does not support eye exercises as a way to correct refractive error or replace glasses.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000008",
+            "slug": "myths-facts",
+            "name": "Myths vs facts",
+            "description": "Check common claims against authoritative eye-health sources.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 3,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000003",
+          "slug": "dry-eye-symptoms-and-care",
+          "title": "Dry eye: symptoms, causes, and the role of an exam",
+          "summary": "Burning, scratchiness, redness, and blurry vision can have different causes. Here is what NEI says about dry eye and care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000004",
+          "slug": "glaucoma-can-begin-without-notice",
+          "title": "Why some eye problems can begin without obvious symptoms",
+          "summary": "Glaucoma often has no early symptoms. A brief visual acuity check cannot rule it out.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000002",
+          "slug": "contact-lens-care-basics",
+          "title": "Contact lenses: small habits that support safer wear",
+          "summary": "Learn why water, overnight wear, cleaning, and professional fitting matter for contact lens care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000001",
+            "slug": "lenses-eyewear",
+            "name": "Lenses and eyewear",
+            "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        }
+      ]
+    },
+    "myth-eye-exercises-fix-refractive-error": {
+      "id": "33333333-0000-4000-8000-000000000016",
+      "slug": "myth-eye-exercises-fix-refractive-error",
+      "title": "Myth: eye exercises remove the need for glasses",
+      "summary": "Evidence does not support eye exercises as a way to correct refractive error or replace glasses.",
+      "category": {
+        "id": "22222222-0000-4000-8000-000000000008",
+        "slug": "myths-facts",
+        "name": "Myths vs facts",
+        "description": "Check common claims against authoritative eye-health sources.",
+        "article_count": 2
+      },
+      "reading_time_minutes": 3,
+      "published_at": "2026-11-29T00:00:00Z",
+      "reviewed_at": null,
+      "review_status": "pending",
+      "medical_review_status": "not_medically_reviewed",
+      "is_featured": false,
+      "source_count": 2,
+      "body": {
+        "sections": [
+          {
+            "bullets": [],
+            "heading": "The fact",
+            "paragraphs": [
+              "AAO patient guidance says eye exercises do not improve or preserve vision or reduce the need for glasses in general. Some exercises may be used for particular eye-alignment problems under professional guidance; that is different from changing a refractive prescription."
+            ]
+          },
+          {
+            "bullets": [],
+            "heading": "Do not delay an exam",
+            "paragraphs": [
+              "If you have difficulty seeing clearly, ask an eye-care professional to assess the cause. Do not use an exercise program to diagnose or treat a vision problem."
+            ]
+          }
+        ],
+        "content_version": 1,
+        "reading_time_minutes": 3
+      },
+      "sources": [
+        {
+          "id": "11111111-0000-4000-8000-000000000008",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Common Eye and Vision Myths",
+          "url": "https://www.aao.org/eye-health/tips-prevention/five-vision-myths",
+          "published_at": null,
+          "updated_at": "2026-04-23T00:00:00Z",
+          "claim_scope": "Patient education correcting common claims about carrots, glasses, eye exercises, screens, and eye comfort."
+        },
+        {
+          "id": "11111111-0000-4000-8000-000000000009",
+          "organization": "American Academy of Ophthalmology",
+          "title": "Vision Training Not Proven to Make Vision Sharper",
+          "url": "https://www.aao.org/eye-health/tips-prevention/vision-training-not-proven-to-make-vision-sharper",
+          "published_at": null,
+          "updated_at": null,
+          "claim_scope": "Limits of eye exercises for refractive errors and distinction from selected eye-alignment therapy."
+        }
+      ],
+      "related": [
+        {
+          "id": "33333333-0000-4000-8000-000000000015",
+          "slug": "glasses-do-not-weaken-eyes",
+          "title": "Myth: wearing glasses makes your eyes weaker",
+          "summary": "Glasses correct focus while you wear them; they do not make the eyes dependent or cause refractive error.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000008",
+            "slug": "myths-facts",
+            "name": "Myths vs facts",
+            "description": "Check common claims against authoritative eye-health sources.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 3,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000003",
+          "slug": "dry-eye-symptoms-and-care",
+          "title": "Dry eye: symptoms, causes, and the role of an exam",
+          "summary": "Burning, scratchiness, redness, and blurry vision can have different causes. Here is what NEI says about dry eye and care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000004",
+          "slug": "glaucoma-can-begin-without-notice",
+          "title": "Why some eye problems can begin without obvious symptoms",
+          "summary": "Glaucoma often has no early symptoms. A brief visual acuity check cannot rule it out.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000002",
+            "slug": "eye-problems",
+            "name": "Eye problems",
+            "description": "Learn about common eye symptoms and conditions without self-diagnosing.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 2
+        },
+        {
+          "id": "33333333-0000-4000-8000-000000000002",
+          "slug": "contact-lens-care-basics",
+          "title": "Contact lenses: small habits that support safer wear",
+          "summary": "Learn why water, overnight wear, cleaning, and professional fitting matter for contact lens care.",
+          "category": {
+            "id": "22222222-0000-4000-8000-000000000001",
+            "slug": "lenses-eyewear",
+            "name": "Lenses and eyewear",
+            "description": "Understand glasses and contact lenses, how they work, and safe everyday use.",
+            "article_count": 2
+          },
+          "reading_time_minutes": 4,
+          "published_at": "2026-11-29T00:00:00Z",
+          "reviewed_at": null,
+          "review_status": "pending",
+          "medical_review_status": "not_medically_reviewed",
+          "is_featured": false,
+          "source_count": 1
+        }
+      ]
+    }
+  }
+}

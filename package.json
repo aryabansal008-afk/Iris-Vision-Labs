@@ -1,0 +1,26 @@
+{
+  "name": "iris",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "frontend",
+    "packages/api-client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "cd backend && uv run uvicorn iris_api.main:app --reload --no-access-log --host 127.0.0.1 --port 8000",
+    "dev:web": "npm --workspace frontend run dev",
+    "build": "npm --workspace frontend run build",
+    "typecheck": "npm --workspace frontend run typecheck",
+    "test:e2e": "npm --workspace frontend run test:e2e",
+    "db:upgrade": "cd backend && uv run alembic upgrade head",
+    "db:current": "cd backend && uv run alembic current",
+    "prepare:mediapipe": "npm --workspace frontend run prepare:mediapipe"
+  },
+  "devDependencies": {
+    "concurrently": "9.2.5"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
