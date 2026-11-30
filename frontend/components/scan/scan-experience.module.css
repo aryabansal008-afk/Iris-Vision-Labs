@@ -124,3 +124,12 @@
  .entrance .moduleGrid {grid-template-columns:1fr}
  .entrance .moduleCard {min-height:0}
 }
+.displayWidthTip {margin:0 18px 14px}
+.dialogActions {display:flex;gap:12px;width:100%}
+.dialogActions .secondary,.dialogActions .exit {flex:1;min-height:46px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font:600 12px var(--font-body),sans-serif}
+.dialogActions .secondary {background:#f8faff;border:1px solid #cbd9e6;color:#344663}
+.dialogActions .exit {background:#fff4f3;border:1px solid #e6b9b8;color:#963d47}
+.dialogActions .exit:hover {background:#fce7e5;border-color:#d79a9d}
+:global(.dark) .dialogActions .secondary {background:#2e415c;color:#eef3ff;border-color:#63758f}
+:global(.dark) .dialogActions .exit {background:#49333a;color:#ffd9da;border-color:#7f5961}
+:global(.dark) .dialogActions .exit:hover {background:#5c3b44}

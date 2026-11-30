@@ -56,15 +56,15 @@ SCAN_GUIDE: dict[str, Any] = {
         {"id": "report", "label": "Report"},
     ],
     "calibration": {
-        "reference_length_mm": 100,
-        "reference_title": "Match the on-screen line to a physical ruler",
+        "reference_title": "Measure the visible screen panel",
         "reference_instructions": (
-            "Place a physical ruler against the line and adjust it until the line is exactly "
-            "100 mm long. IRIS does not photograph cards, documents, or the ruler."
+            "Use a physical ruler to measure the active display panel from edge to edge, "
+            "excluding the bezel. Enter that width in millimetres. IRIS does not photograph "
+            "the ruler or display."
         ),
         "display_width_instructions": (
-            "Keep the ruler on-screen and measure the visible panel width from edge to edge. "
-            "Enter that width in millimetres; use the same display throughout the screening."
+            "Measure only the active display panel, not its bezel, and use the same display "
+            "throughout the screening."
         ),
         "distance_instructions": (
             "Use a tape measure from the screen surface to your eye position. The camera does "
@@ -146,6 +146,10 @@ SCAN_GUIDE: dict[str, Any] = {
             "Confirm the room and screen conditions before calibrating."
         ),
         "camera_permission_denied": "Allow camera access for the local position check, then retry.",
+        "insufficient_camera_samples": (
+            "Keep the local camera check running until at least 10 new video frames have been "
+            "processed, then try calibration again."
+        ),
         "relative_position_not_stable": (
             "Keep your face centered and return to your measured seat position."
         ),

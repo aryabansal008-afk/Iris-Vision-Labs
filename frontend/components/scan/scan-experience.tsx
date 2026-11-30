@@ -10,7 +10,7 @@ import { AccessibleDialog } from "../accessible-dialog";
 import { ClinicLanguage } from "./clinic-language";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, AudioLines, Camera, Check, ChevronLeft, ChevronRight, CircleHelp, Eye, EyeOff, MoveHorizontal, Ruler, ShieldCheck, Sparkles, Volume2 } from "lucide-react";
-import { ApiError, calibrateExamination, cancelExamination, checkExaminationQuality, completeExamination, createExamination, createGuestSession, fetchExaminationReport, fetchExamGuide, fetchNextExaminationTrial, pauseExaminationForRecalibration, recordExaminationConsent, requestCalibrationAssistance, requestExaminationGuidance, startExamination, submitExaminationResponse, type ExamGuide, type ExamSession, type ExamTrial } from "@iris/api-client";
+import { ApiError, calibrateExamination, cancelExamination, checkExaminationQuality, completeExamination, createExamination, createGuestSession, fetchExamination, fetchExaminationReport, fetchExamGuide, fetchNextExaminationTrial, pauseExaminationForRecalibration, recordExaminationConsent, requestCalibrationAssistance, requestExaminationGuidance, startExamination, submitExaminationResponse, type ExamGuide, type ExamSession, type ExamTrial } from "@iris/api-client";
 import { cameraInitializationMessage, deviceConfigurationFingerprint, readBrowserGeometry, startPositionMonitor, type CameraInitializationStage, type PositionMonitorSummary } from "@/lib/examination/device";
 import { useAssistantLocale } from "@/components/assistant-language";
 import styles from "./scan-experience.module.css";
@@ -30,7 +30,6 @@ export function ScanExperience() {
   const [exam, setExam] = useState<ExamSession | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [linePx, setLinePx] = useState(280);
   const [displayWidth, setDisplayWidth] = useState("");
   const [screenMeasurementConfirmed, setScreenMeasurementConfirmed] = useState(false);
   const [distanceMeasurementConfirmed, setDistanceMeasurementConfirmed] = useState(false);
@@ -40,6 +39,8 @@ export function ScanExperience() {
   const [cameraPreviewVideo, setCameraPreviewVideo] = useState<HTMLVideoElement | null>(null);
   const [detectedFaceCount, setDetectedFaceCount] = useState(0);
   const [cameraSummary, setCameraSummary] = useState<PositionMonitorSummary | null>(null);
+  const [calibrationFingerprint, setCalibrationFingerprint] = useState<string | null>(null);
+  const calibrationSubmittingRef = useRef(false);
   const [relativeDirection, setRelativeDirection] = useState<PositionMonitorSummary["relativeDirection"]>("unknown");
   const [trial, setTrial] = useState<ExamTrial | null>(null);
   const [report, setReport] = useState<Record<string, unknown> | null>(null);
@@ -141,6 +142,7 @@ export function ScanExperience() {
 
   const begin = async () => {
     setBusy(true); setError("");
+    setCalibrationFingerprint(null);
     try { await ensureGuest(); const result = await createExamination(module); setExam(result.exam); setStage("consent"); }
     catch (e) { setError((e as Error).message); }
     finally { setBusy(false); }
@@ -197,20 +199,88 @@ export function ScanExperience() {
   };
   const runningRef = useRef<Awaited<ReturnType<typeof startPositionMonitor>> | null>(null);
 
+  const startReadyExamination = async (fingerprint: string, examId: string) => {
+    setBusy(true);
+    setError("");
+    try {
+      const started = await startExamination(examId, fingerprint);
+      setExam(started.exam);
+      if (started.exam.status !== "TESTING_RIGHT_EYE") {
+        const current = await fetchExamination(examId).catch(() => started.exam);
+        setExam(current);
+        if (current.status === "TESTING_RIGHT_EYE") {
+          setStage("preparation");
+          setCalibrationFingerprint(null);
+          return;
+        }
+        if (current.status === "INCONCLUSIVE") {
+          stopMonitor();
+          setStage("inconclusive");
+          setCalibrationFingerprint(null);
+          return;
+        }
+        setError(`The backend reports ${current.status}. The examination will stay at its verified stage until it can continue.`);
+        if (current.status === "RECALIBRATION_REQUIRED") {
+          stopMonitor();
+          setStage("calibration");
+        }
+        return;
+      }
+      setCalibrationFingerprint(null);
+      setStage("preparation");
+    } catch (e) {
+      const current = await fetchExamination(examId).catch(() => null);
+      if (current) setExam(current);
+      if (current?.status === "TESTING_RIGHT_EYE") {
+        setCalibrationFingerprint(null);
+        setStage("preparation");
+        return;
+      }
+      if (current?.status === "INCONCLUSIVE") {
+        stopMonitor();
+        setCalibrationFingerprint(null);
+        setStage("inconclusive");
+        return;
+      }
+      if (current?.status === "RECALIBRATION_REQUIRED") {
+        stopMonitor();
+        setError("The backend requires a fresh calibration because the display configuration changed. Recheck the screen and viewing distance.");
+        setStage("calibration");
+        setCalibrationFingerprint(null);
+        return;
+      }
+      setError(`Calibration passed, but the examination did not start. ${(e as Error).message || "Check the backend connection, then retry starting."}`);
+      setCalibrationFingerprint(fingerprint);
+      setStage("camera");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const calibrationCameraReasons = new Set([
+    "camera_permission_denied",
+    "insufficient_camera_samples",
+    "relative_position_not_stable",
+    "face_not_consistently_detected",
+    "camera_exposure_outside_engineering_band",
+    "environment_check_not_passed",
+  ]);
+
   const calibrate = async () => {
-    if (!exam || !guide) return;
+    if (!exam || !guide || calibrationSubmittingRef.current) return;
+    calibrationSubmittingRef.current = true;
     setBusy(true); setError("");
     try {
       const geometry = readBrowserGeometry();
       const width = Number(displayWidth);
-      if (!Number.isFinite(width) || width <= 100 || !screenMeasurementConfirmed) {
-        throw new Error("Measure the visible panel width with a ruler, enter it in millimetres, and confirm the measurement.");
+      if (!Number.isFinite(width) || width <= 100 || width > 1200 || !screenMeasurementConfirmed) {
+        throw new Error("Measure the active display panel, excluding its bezel, enter a width from 101 to 1200 mm, and confirm it.");
       }
       if (!distanceMeasurementConfirmed) {
         throw new Error("Measure the screen-to-eye distance with a tape measure and confirm the marked position.");
       }
       const summary = monitorRef.current?.snapshot() ?? cameraSummary;
-      if (!summary || summary.sampleCount < 10) throw new Error("Keep the camera check running until it has at least 10 local samples.");
+      if (!summary || summary.sampleCount < 10) throw new Error("Keep the camera check running until at least 10 local video frames have been processed.");
       const result = await calibrateExamination(exam.id, {
         display_width_mm: width,
         screen_css_width: geometry.screenCssWidth, screen_css_height: geometry.screenCssHeight,
@@ -220,15 +290,59 @@ export function ScanExperience() {
         environment: { room_lighting_even: !!environment.room_lighting_even, screen_free_of_glare: !!environment.screen_free_of_glare, screen_brightness_at_max: !!environment.screen_brightness_at_max, browser_fullscreen: !!environment.browser_fullscreen },
         camera_access_granted: summary.cameraAccessGranted,
         camera_relative_position_stable: summary.cameraRelativePositionStable,
+        camera_sample_count: summary.sampleCount,
         camera_face_present_fraction: summary.cameraFacePresentFraction,
         camera_exposure_in_band: summary.cameraExposureInBand,
       });
       setExam(result.exam);
-      if (result.status !== "passed") { setError(result.reasons.map((reason) => guide.calibration_messages?.[reason] ?? reason).join(" ") || "Calibration needs another attempt."); setStage("calibration"); return; }
-      fingerRef.current = await deviceConfigurationFingerprint(geometry);
-      const started = await startExamination(exam.id, fingerRef.current); setExam(started.exam); setStage("preparation");
-    } catch (e) { setError((e as Error).message); }
-    finally { setBusy(false); }
+      const reasonText = result.reasons.map((reason) => guide.calibration_messages?.[reason] ?? reason).join(" ");
+      if (result.exam.status === "INCONCLUSIVE" || result.status === "unsupported") {
+        stopMonitor();
+        setError(reasonText || "The backend cannot support this display configuration.");
+        setStage("inconclusive");
+        return;
+      }
+      if (result.exam.status === "RECALIBRATION_REQUIRED" || result.status !== "passed") {
+        setError(reasonText || "The backend requires a calibration correction.");
+        setCalibrationFingerprint(null);
+        stopMonitor();
+        if (result.exam.status === "RECALIBRATION_REQUIRED" && result.reasons.some((reason) => calibrationCameraReasons.has(reason))) {
+          setStage("camera");
+        } else {
+          setStage("calibration");
+        }
+        return;
+      }
+      if (result.exam.status !== "READY" || !result.device_configuration_fingerprint) {
+        const current = await fetchExamination(exam.id).catch(() => result.exam);
+        setExam(current);
+        setError(`Calibration response did not confirm a ready examination. Backend state: ${current.status}.`);
+        return;
+      }
+      // Use the fingerprint returned with the authoritative passing evaluation.
+      fingerRef.current = result.device_configuration_fingerprint;
+      setCalibrationFingerprint(result.device_configuration_fingerprint);
+      await startReadyExamination(result.device_configuration_fingerprint, exam.id);
+    } catch (e) {
+      if (e instanceof ApiError && exam) {
+        const current = await fetchExamination(exam.id).catch(() => null);
+        if (current) {
+          setExam(current);
+          if (current.status === "TESTING_RIGHT_EYE") { setStage("preparation"); return; }
+          if (current.status === "INCONCLUSIVE") { stopMonitor(); setStage("inconclusive"); setError((e as Error).message); return; }
+          if (current.status === "RECALIBRATION_REQUIRED") {
+            stopMonitor();
+            setStage("calibration");
+            setError(`Backend state ${current.status}: ${(e as Error).message}`);
+            return;
+          }
+        }
+      }
+      setError((e as Error).message);
+    } finally {
+      calibrationSubmittingRef.current = false;
+      setBusy(false);
+    }
   };
 
   const enterTrial = async () => {
@@ -239,7 +353,7 @@ export function ScanExperience() {
     finally { setBusy(false); }
   };
 
-  const recalibrate = async () => { stopMonitor(); setTrial(null); setScreenMeasurementConfirmed(false); setDistanceMeasurementConfirmed(false); setStage("calibration"); };
+  const recalibrate = async () => { stopMonitor(); setCalibrationFingerprint(null); setTrial(null); setScreenMeasurementConfirmed(false); setDistanceMeasurementConfirmed(false); setStage("calibration"); };
 
   const handleApiStateError = async (e: unknown) => {
     const message = (e as Error).message;
@@ -324,8 +438,10 @@ export function ScanExperience() {
       </div>
     </header>
     <AccessibleDialog open={exitOpen} onOpenChange={setExitOpen} title="Leave this examination?" description="Leaving ends the current examination. You can stay to continue from this step.">
-      <button className={styles.secondary} onClick={()=>setExitOpen(false)}>Stay in clinic</button>
-      <button className={styles.exit} onClick={()=>{setExitOpen(false);void leaveClinic();}}>Exit clinic</button>
+      <div className={styles.dialogActions}>
+        <button className={styles.secondary} onClick={()=>setExitOpen(false)}>Stay in clinic</button>
+        <button className={styles.exit} onClick={()=>{setExitOpen(false);void leaveClinic();}}>Exit clinic</button>
+      </div>
     </AccessibleDialog>
     {step >= 0 && <nav className={styles.rail} aria-label="Examination progress">
       <div className={styles.stepCount}>Step <strong>{step+1}</strong> of {guideStages.length}<b>{guideStages[step].label}</b></div>
@@ -368,8 +484,25 @@ export function ScanExperience() {
         </>}
         {stage === "consent" && <><Kicker>01 / YOUR CHOICE</Kicker><h1>Before we begin</h1><p className={styles.lead}>Please review what this pilot does and what it cannot tell you.</p><div className={styles.panel}><div className={styles.panelIcon}><ShieldCheck/></div><div><h3>Screening consent</h3><p>{exam?.consent_copy}</p><p>Camera processing happens locally. No continuous recordings or facial meshes are stored. Your answers and derived screening data are tied to this guest session.</p></div></div><div className={styles.actionRow}><button className={styles.secondary} onClick={() => { setExam(null); setStage("welcome"); }}>Not now</button><button className={styles.primary} disabled={busy} onClick={acceptConsent}>I understand and agree<ChevronRight size={18}/></button></div></>}
         {stage === "readiness" && <><Kicker>02 / DEVICE READINESS</Kicker><h1>Let’s prepare your space</h1><p className={styles.lead}>Use one laptop, its built-in camera, a physical ruler and tape measure. Nothing pairs to another device.</p><div className={styles.checkList}>{(guide?.requirements ?? []).map((text: string, index: number) => <div key={text}><span>{String(index + 1).padStart(2,"0")}</span><p>{text}</p></div>)}</div>{mobileUnsupported && <ErrorBox text="This pilot currently supports laptop displays only. The mobile layout can be viewed, but the examination cannot start on this device."/>}<div className={styles.notice}><Camera size={18}/><p>Camera permission is requested only when you choose the local position check. If permission is denied, review your browser settings and retry.</p></div><div className={styles.actionRow}><button className={styles.secondary} onClick={() => setStage("consent")}><ChevronLeft size={18}/>Back</button><button className={styles.primary} disabled={mobileUnsupported} onClick={() => setStage("calibration")}>Continue to calibration<ChevronRight size={18}/></button></div></>}
-        {stage === "calibration" && <><Kicker>03 / SCREEN & DISTANCE CALIBRATION</Kicker><h1>Match your screen, then your seat</h1><p className={styles.lead}>{guide?.calibration?.reference_instructions}</p><div className={styles.calibrationPanel}><div className={styles.rulerHeader}><Ruler size={19}/><span>100 mm reference</span><small>Place a physical ruler against this line</small></div><div className={styles.rulerArea}><div className={styles.calibrationLine} style={{width: `${linePx}px`}}><i/><b>100 mm</b><i/></div></div><label className={styles.rangeLabel}>Adjust line length to exactly 100 mm<input aria-label="Adjust reference line" type="range" min={180} max={420} value={linePx} onChange={(e) => setLinePx(Number(e.target.value))}/></label><label className={styles.field}>Visible screen panel width (mm)<input type="number" min="101" max="1200" value={displayWidth} onChange={(e) => setDisplayWidth(e.target.value)}/></label><label className={styles.attestation}><input type="checkbox" checked={screenMeasurementConfirmed} onChange={(e) => setScreenMeasurementConfirmed(e.target.checked)}/>I matched the 100 mm line with a ruler, measured the visible panel width, and entered that measurement.</label></div><div className={styles.panel}><div className={styles.panelIcon}><MoveHorizontal/></div><div><h3>Measure your viewing position</h3><p>{guide?.calibration?.distance_instructions}</p><b>{near ? "Near task: 400 mm" : "Distance task: 4,000 mm"}</b></div></div><label className={styles.attestation}><input type="checkbox" checked={distanceMeasurementConfirmed} onChange={(e) => setDistanceMeasurementConfirmed(e.target.checked)}/>I used a tape measure and positioned my eyes at the marked {near ? "400 mm" : "4,000 mm"} distance.</label><p className={styles.finePrint}>Camera-assisted positioning detects relative change from your baseline, it does not measure physical distance. Keep the same tape-measured seat mark.</p><div className={styles.actionRow}><button className={styles.secondary} onClick={() => setStage("readiness")}><ChevronLeft size={18}/>Back</button><button className={styles.primary} onClick={() => setStage("camera")}>Continue<ChevronRight size={18}/></button></div></>}
-        {stage === "camera" && <><Kicker>04 / LOCAL POSITION CHECK</Kicker><h1>{guide?.camera?.title}</h1><p className={styles.lead}>{guide?.camera?.privacy}</p><div className={styles.cameraCard}><div className={styles.cameraPreview}>{cameraPreviewVideo ? <video ref={(node) => { if(node && cameraPreviewVideo.srcObject && node.srcObject !== cameraPreviewVideo.srcObject) { node.srcObject=cameraPreviewVideo.srcObject; void node.play().catch(() => undefined); } }} muted playsInline autoPlay/> : <div className={styles.cameraPlaceholder}><Camera size={31}/><span>Camera remains in this browser</span></div>}<div className={`${styles.faceTarget} ${cameraSummary?.cameraRelativePositionStable ? styles.faceGood : ""}`}><span/></div></div><div className={styles.cameraStatus}><b>{cameraInitStage === "permission" ? "Waiting for camera permission" : cameraInitStage === "runtime" ? "Loading local vision runtime" : cameraInitStage === "model" ? "Loading local face-position model" : cameraInitStage === "preview" ? "Starting camera preview" : cameraInitStage === "detecting" ? detectedFaceCount > 1 ? "More than one face detected, please be alone in frame" : detectedFaceCount === 1 ? (relativeDirection === "closer" ? guide?.camera?.farther : relativeDirection === "farther" ? guide?.camera?.closer : guide?.camera?.hold) : guide?.camera?.not_detected : cameraInitStage === "error" ? "Camera check needs attention" : "Camera check not started"}</b><small>{cameraSummary?.sampleCount ?? 0} local samples · frames never leave your device</small><small aria-live="polite">{cameraInitStage === "runtime" || cameraInitStage === "model" ? "Loading files from this device" : cameraInitStage === "detecting" ? "Waiting for a single face in view" : ""}</small></div></div>{error && <ErrorBox text={error}/>}<div className={styles.actionRow}><button className={styles.secondary} onClick={() => { stopMonitor(); setStage("calibration"); }}><ChevronLeft size={18}/>Back</button>{!monitoring ? <button className={styles.primary} disabled={busy} onClick={runPositionCheck}><Camera size={17}/>{busy ? cameraInitStage === "permission" ? "Waiting for permission…" : "Preparing local camera check…" : cameraInitStage === "error" ? "Retry camera check" : "Allow camera and check position"}</button> : <button className={styles.primary} disabled={busy || (cameraSummary?.sampleCount ?? 0) < 10} onClick={calibrate}>Calibrate and begin<ChevronRight size={18}/></button>}</div>{error && <button className={styles.textButton} onClick={() => void explain("calibration_explanation")}><Sparkles size={16}/>Explain this calibration message</button>}<div className={styles.checkGrid}>{guide?.environment_checks?.map((item: any) => <label key={item.id}><input type="checkbox" checked={!!environment[item.id]} onChange={(e) => setEnvironment({...environment,[item.id]:e.target.checked})}/>{item.label}</label>)}</div></>}
+        {stage === "calibration" && <>
+          <Kicker>03 / SCREEN & DISTANCE CALIBRATION</Kicker>
+          <h1>Measure your screen, then your seat</h1>
+          <p className={styles.lead}>{guide?.calibration?.reference_instructions}</p>
+          <div className={styles.calibrationPanel}>
+            <div className={styles.rulerHeader}><Ruler size={19}/><span>{guide?.calibration?.reference_title ?? "Measure the visible screen panel"}</span></div>
+            <label className={styles.field}>Visible screen panel width (mm)
+              <input aria-label="Visible screen panel width in millimetres" type="number" min="101" max="1200" step="1" value={displayWidth} onChange={(e) => setDisplayWidth(e.target.value)}/>
+            </label>
+            <p className={`${styles.finePrint} ${styles.displayWidthTip}`}>{guide?.calibration?.display_width_instructions}</p>
+            <label className={styles.attestation}><input type="checkbox" checked={screenMeasurementConfirmed} onChange={(e) => setScreenMeasurementConfirmed(e.target.checked)}/>I measured the active panel width with a physical ruler, excluding the bezel.</label>
+          </div>
+          <div className={styles.panel}><div className={styles.panelIcon}><MoveHorizontal/></div><div><h3>Measure your viewing position</h3><p>{guide?.calibration?.distance_instructions}</p><b>{near ? "Near task: 400 mm" : "Distance task: 4,000 mm"}</b></div></div>
+          <label className={styles.attestation}><input type="checkbox" checked={distanceMeasurementConfirmed} onChange={(e) => setDistanceMeasurementConfirmed(e.target.checked)}/>I used a tape measure and positioned my eyes at the marked {near ? "400 mm" : "4,000 mm"} distance.</label>
+          <p className={styles.finePrint}>The camera tracks relative movement only. It cannot measure physical distance. Keep the same tape-measured seat mark.</p>
+          {exam?.status === "RECALIBRATION_REQUIRED" && <p className={styles.finePrint}>Your measured seat distance remains confirmed. Update the screen-width measurement only if the message above identifies it, then continue to run a fresh position check.</p>}
+          <div className={styles.actionRow}><button className={styles.secondary} onClick={() => setStage("readiness")}><ChevronLeft size={18}/>Back</button><button className={styles.primary} onClick={() => setStage("camera")}>Continue<ChevronRight size={18}/></button></div>
+        </>}
+        {stage === "camera" && <><Kicker>04 / LOCAL POSITION CHECK</Kicker><h1>{guide?.camera?.title}</h1><p className={styles.lead}>{guide?.camera?.privacy}</p><div className={styles.cameraCard}><div className={styles.cameraPreview}>{cameraPreviewVideo ? <video ref={(node) => { if(node && cameraPreviewVideo.srcObject && node.srcObject !== cameraPreviewVideo.srcObject) { node.srcObject=cameraPreviewVideo.srcObject; void node.play().catch(() => undefined); } }} muted playsInline autoPlay/> : <div className={styles.cameraPlaceholder}><Camera size={31}/><span>Camera remains in this browser</span></div>}<div className={`${styles.faceTarget} ${cameraSummary?.cameraRelativePositionStable ? styles.faceGood : ""}`}><span/></div></div><div className={styles.cameraStatus}><b>{cameraInitStage === "permission" ? "Waiting for camera permission" : cameraInitStage === "runtime" ? "Loading local vision runtime" : cameraInitStage === "model" ? "Loading local face-position model" : cameraInitStage === "preview" ? "Starting camera preview" : cameraInitStage === "detecting" ? detectedFaceCount > 1 ? "More than one face detected, please be alone in frame" : detectedFaceCount === 1 ? (relativeDirection === "closer" ? guide?.camera?.farther : relativeDirection === "farther" ? guide?.camera?.closer : guide?.camera?.hold) : guide?.camera?.not_detected : cameraInitStage === "error" ? "Camera check needs attention" : "Camera check not started"}</b><small>{cameraSummary?.sampleCount ?? 0} local samples · frames never leave your device</small><small aria-live="polite">{cameraInitStage === "runtime" || cameraInitStage === "model" ? "Loading files from this device" : cameraInitStage === "detecting" ? "Waiting for a single face in view" : ""}</small></div></div>{exam?.status === "RECALIBRATION_REQUIRED" && <p className={styles.finePrint}>Your screen-width entry and measured seat distance are retained. Correct the specific camera or room condition above, then run a fresh position check.</p>}{error && <ErrorBox text={error}/>}<div className={styles.actionRow}><button className={styles.secondary} onClick={() => { stopMonitor(); setStage("calibration"); }}><ChevronLeft size={18}/>Back</button>{!monitoring ? <button className={styles.primary} disabled={busy} onClick={runPositionCheck}><Camera size={17}/>{busy ? cameraInitStage === "permission" ? "Waiting for permission…" : "Preparing local camera check…" : cameraInitStage === "error" ? "Retry camera check" : "Allow camera and check position"}</button> : <button className={styles.primary} disabled={busy || (!calibrationFingerprint && (cameraSummary?.sampleCount ?? 0) < 10)} onClick={() => calibrationFingerprint && exam?.status === "READY" ? void startReadyExamination(calibrationFingerprint, exam.id) : void calibrate()}>{calibrationFingerprint && exam?.status === "READY" ? "Start examination" : "Calibrate and begin"}<ChevronRight size={18}/></button>}</div>{error && <button className={styles.textButton} onClick={() => void explain("calibration_explanation")}><Sparkles size={16}/>Explain this calibration message</button>}<div className={styles.checkGrid}>{guide?.environment_checks?.map((item: any) => <label key={item.id}><input type="checkbox" checked={!!environment[item.id]} onChange={(e) => setEnvironment({...environment,[item.id]:e.target.checked})}/>{item.label}</label>)}</div></>}
         {stage === "preparation" && <><Kicker>05 / INDIVIDUAL EYE PREPARATION</Kicker><div className={styles.eyeBadge}><Eye size={20}/>{guide?.eye_preparation?.[selectedEye]?.label}</div><h1>One eye at a time</h1><p className={styles.lead}>{guide?.eye_preparation?.[selectedEye]?.instruction}</p><div className={styles.coverVisual}><div className={selectedEye === "right" ? styles.eyeOpen : styles.eyeCovered}><Eye size={35}/><span>LEFT</span></div><div className={selectedEye === "left" ? styles.eyeOpen : styles.eyeCovered}><Eye size={35}/><span>RIGHT</span></div></div><div className={styles.notice}><EyeOff size={18}/><p>Use a clean card or your palm as a cover, without pressure. Keep the other eye open. Do not use another device.</p></div><div className={styles.actionRow}><button className={styles.secondary} onClick={speak}><Volume2 size={17}/>Speak instructions</button><button className={styles.primary} disabled={busy} onClick={enterTrial}>I’m ready<ChevronRight size={18}/></button></div></>}
         {stage === "testing" && trial && <div className={styles.testWrap}><Kicker>SCREENING · {trial.eye.toUpperCase()} EYE · TRIAL {trial.step}</Kicker><h1 className={styles.testPrompt}>{guide?.testing?.prompt}</h1><p className={styles.testHint}>{near ? "Arrow keys or labelled controls" : "Listen to the prompt, then answer by voice"}</p><div className={styles.stimulusSurface} aria-label={`Tumbling E, open side facing ${trial.orientation}`}><svg width={trial.css_height_px} height={trial.css_height_px} viewBox="0 0 100 100" role="img" aria-hidden="true"><g transform={`rotate(${({up:0,right:90,down:180,left:270} as Record<string,number>)[trial.orientation]} 50 50)`} fill="none" stroke="#101626" strokeWidth={trial.stroke_width_css_px * 100 / trial.css_height_px} strokeLinecap="square"><path d="M10 10 H90 M10 10 V90 M10 50 H90 M10 90 H90"/></g></svg></div>{near && <div className={styles.choiceGrid}>{directions.map((direction) => { const Icon = directionsIcon[direction]; return <button key={direction} disabled={busy} className={styles.choice} onClick={() => void answer(direction)} aria-label={`Open side points ${direction}`}><Icon size={26}/><span>{direction}</span></button>; })}</div>}{!near && <div className={styles.voiceBox}><p>{guide?.testing?.voice_help}</p><button className={styles.secondary} onClick={listenForDirection}><AudioLines size={17}/>Speak direction</button>{voiceStatus && <small role="status">{voiceStatus}</small>}</div>}<div className={styles.testFoot}><button className={styles.textButton} onClick={speak}><Volume2 size={16}/>Speak prompt</button><button className={styles.textButton} onClick={() => void explain()}><CircleHelp size={16}/>IRIS Guide</button>{relativeDirection !== "steady" && <span className={styles.warningInline}><AlertTriangle size={15}/> Position check needed</span>}</div><p className={styles.flatNote}>Stimulus size and orientation are set by the examination protocol. The camera does not measure viewing distance.</p></div>}
         {stage === "paused" && <><Kicker>SCREENING PAUSED</Kicker><h1>Let’s recalibrate</h1><p className={styles.lead}>A device or position change made the current measurement unreliable. We’ll restart the eye sequence after a new calibration.</p>{error && <ErrorBox text={error}/>}<div className={styles.actionRow}><button className={styles.primary} onClick={recalibrate}>Return to calibration<ChevronRight size={18}/></button></div></>}

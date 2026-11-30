@@ -69,6 +69,7 @@ def test_guest_examination_runs_both_eyes_and_generates_labeled_report(client: T
             },
             "camera_access_granted": True,
             "camera_relative_position_stable": True,
+            "camera_sample_count": 10,
             "camera_face_present_fraction": 1,
             "camera_exposure_in_band": True,
         }

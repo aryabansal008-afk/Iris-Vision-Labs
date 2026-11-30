@@ -92,6 +92,7 @@ export type ExamCalibration = {
   };
   camera_access_granted: boolean;
   camera_relative_position_stable: boolean;
+  camera_sample_count: number;
   camera_face_present_fraction: number;
   camera_exposure_in_band: boolean;
 };
@@ -277,6 +278,7 @@ export const createExamination = (module: ExamSession["module"]) =>
   });
 
 export const fetchExamGuide = (options?: FetchOptions) => request<ExamGuide>("/api/v1/examinations/protocol", options);
+export const fetchExamination = (examId: string, options?: FetchOptions) => request<ExamSession>(`/api/v1/examinations/${examId}`, options);
 export const pauseExaminationForRecalibration = (examId: string, reason_code: "camera_position_changed" | "distance_may_have_changed" | "environment_changed" | "display_configuration_changed") =>
   request<ExamAction>(`/api/v1/examinations/${examId}/pause`, { method: "POST", body: { reason_code }, headers: examCsrfHeaders() });
 export const requestExamAssistance = (examId: string, task: "exam_assistance" | "calibration_explanation" | "report_explanation" | "language_accessibility", locale = "en", accessibility_preferences: string[] = []) =>

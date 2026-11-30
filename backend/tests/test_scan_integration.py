@@ -57,6 +57,7 @@ def test_scan_guide_invalid_calibration_distance_pause_and_interruption():
                 },
                 "camera_access_granted": True,
                 "camera_relative_position_stable": True,
+                "camera_sample_count": 10,
                 "camera_face_present_fraction": 1,
                 "camera_exposure_in_band": True,
             }
@@ -67,6 +68,16 @@ def test_scan_guide_invalid_calibration_distance_pause_and_interruption():
             assert failed.status_code == 200
             assert failed.json()["status"] == "failed"
             assert "browser_visual_zoom_active" in failed.json()["reasons"]
+
+            insufficient_samples = {**calibration, "camera_sample_count": 9}
+            sample_rejection = client.post(
+                f"/api/v1/examinations/{exam_id}/calibrate",
+                headers=csrf,
+                json=insufficient_samples,
+            )
+            assert sample_rejection.status_code == 200
+            assert sample_rejection.json()["status"] == "failed"
+            assert "insufficient_camera_samples" in sample_rejection.json()["reasons"]
 
             passed = client.post(
                 f"/api/v1/examinations/{exam_id}/calibrate",
