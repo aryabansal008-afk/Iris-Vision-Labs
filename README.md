@@ -27,12 +27,12 @@ The backend owns persisted and reviewable content, protocol state, response orde
 
 ## Repository map
 
-- `frontend/` — Next.js App Router, React, TypeScript, design system, Scan, Insights, Monitor, PWA, and Playwright.
-- `backend/` — FastAPI, Pydantic, SQLAlchemy 2.x, Psycopg 3, Alembic, auth, content, examination, reports, and Adaption adapter.
-- `packages/api-client/` — typed browser-safe client.
+- `frontend/` - Next.js App Router, React, TypeScript, design system, Scan, Insights, Monitor, PWA and Playwright.
+- `backend/` — FastAPI, Pydantic, SQLAlchemy 2.x, Psycopg 3, Alembic, auth, content, examination, reports and Adaption adapter.
+- `packages/api-client/` — typed browser safe client.
 - `research/` and `data/` — scientific/evaluation notes and segregated Adaption datasets.
 - `infrastructure/` — local Docker Compose configuration.
-- `docs/` — product specifications, methodology, operational notes, and phase evidence.
+- `docs/` — product specifications, methodology, operational notes and phase evidence.
 - `IRIS-inspiration/` — design handoff and references.
 
 ## Local development
