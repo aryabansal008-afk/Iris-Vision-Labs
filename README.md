@@ -1,10 +1,10 @@
 # IRIS - Vision Care Without Barriers
 
-IRIS is a guest first, single device preliminary vision screening software prototype. It is not a diagnosis, spectacle prescription, or substitute for an eye care professional. The laptop visual-acuity engine is an unvalidated software pilot; no clinical accuracy or consumer suitability is claimed.
+IRIS is a guest first, single device preliminary vision screening software prototype. It is not a diagnosis, spectacle prescription, or substitute for an eye care professional. The laptop visual acuity engine is an unvalidated software pilot, no clinical accuracy or consumer suitability is claimed.
 
 ## Product areas
 
-- **IRIS Scan** - browser-based, single-device examination flow with explicit calibration, local camera-assisted relative-position guidance, deterministic backend protocols, quality gates, and preliminary reports.
+- **IRIS Scan** - browser-based, single-device examination flow with explicit calibration, local camera assisted relative position guidance, deterministic backend protocols, quality gates, and preliminary reports.
 - **IRIS Monitor** - demo-only shared dashboard with explicitly synthetic history; current examples intentionally contain no numeric eye outcomes.
 - **IRIS Insights** - backend/Neon-sourced educational articles, source trails, search, and review disclosures.
 - **IRIS Adaptive Intelligence** - optional backend-only Adaption assistance for bounded examination and report explanations. It cannot calculate or change a result. Educational AI assistance stays disabled until its source corpus is reviewed and retrieval is verified.
