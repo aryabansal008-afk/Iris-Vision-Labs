@@ -4,10 +4,10 @@ IRIS is a guest first, single device preliminary vision screening software proto
 
 ## Product areas
 
-- **IRIS Scan** - browser-based, single-device examination flow with explicit calibration, local camera assisted relative position guidance, deterministic backend protocols, quality gates, and preliminary reports.
+- **IRIS Scan** - browser based, single device examination flow with explicit calibration, local camera assisted relative position guidance, deterministic backend protocols, quality gates, and preliminary reports.
 - **IRIS Monitor** - demo only shared dashboard with explicitly synthetic history; current examples intentionally contain no numeric eye outcomes.
-- **IRIS Insights** - backend/Neon-sourced educational articles, source trails, search, and review disclosures.
-- **IRIS Adaptive Intelligence** - optional backend-only Adaption assistance for bounded examination and report explanations. It cannot calculate or change a result. Educational AI assistance stays disabled until its source corpus is reviewed and retrieval is verified.
+- **IRIS Insights** - backend/Neon sourced educational articles, source trails, search, and review disclosures.
+- **IRIS Adaptive Intelligence** - optional backend only Adaption assistance for bounded examination and report explanations. It cannot calculate or change a result. Educational AI assistance stays disabled until its source corpus is reviewed and retrieval is verified.
 - **IRIS Connect** - future referral infrastructure; not implemented.
 
 ## Architecture
