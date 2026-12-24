@@ -1,14 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Eye, Menu } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import type { LandingContent } from "@iris/api-client";
 
-export function SiteNavigation({ content }: { content: LandingContent["nav"] }) {
+export function SiteNavigation({ content, variant = "default" }: { content: LandingContent["nav"]; variant?: "default" | "overlay" }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  return <header className="site-nav">
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    if (variant !== "overlay") return;
+    const update = () => setScrolled(window.scrollY > window.innerHeight * 0.82);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [variant]);
+  return <header className={variant === "overlay" ? "site-nav site-nav-overlay" : "site-nav"} data-scrolled={variant === "overlay" ? String(scrolled || menuOpen) : undefined}>
     <Link href="/" className="brand-lockup" aria-label="IRIS home">
       <span className="brand-mark"><Eye size={20} aria-hidden="true" /></span>
       <span className="brand-word">iris<span>.</span><small>{content.tagline}</small></span>

@@ -10,11 +10,11 @@ Palette tokens: Deep Iris `#202B46`, Iris Cobalt `#3559C7`, Powder Blue `#8DB9F0
 
 ## Landing-page order
 
-Floating navigation → GPU particle iris hero and primary Scan CTA → sourced global vision context → kinetic IRIS introduction → scroll-led single-device walkthrough → scientific foundation and limitations → accessibility → Insights preview → trust/privacy → one concluding bento near the footer → final CTA → footer. Bento is not a repeated page layout.
+Full-bleed cinematic eye hero (overlay navigation, bracket Scan CTA, huge display headline) → sourced global vision context → kinetic IRIS introduction → scroll-led single-device walkthrough → scientific foundation and limitations → accessibility → Insights preview → trust/privacy → one concluding bento near the footer → final CTA → footer. Bento is not a repeated page layout.
 
 ## Signature experiences
 
-- **Particle iris:** GPU-rendered iris strands/pupil using React Three Fiber, Three.js and custom GLSL; entrance assembles particles; pointer response is subtle; ScrollTrigger progress dissolves and reverse scroll reconstructs. Adaptive point budget, lazy load, pause offscreen, static fallback, readable CTA, no strobing.
+- **Cinematic eye hero (2026-12-24):** a procedural close-up brown eye drawn with Canvas 2D fills the first viewport. Skin and iris are rendered once into offscreen layers (skin deliberately low resolution for a soft depth-of-field look); each frame composes gaze, pupil breathing, a fixed catch-light and a natural blink (about every 3 to 7 s, occasional double blink, 95 ms close, 45 ms hold, 210 ms open). The iris follows the pointer and makes small idle saccades. The headline is set in Anton, uppercase, across the bottom with a per-word mask rise. Small twinkling marks, a scanning tick ruler and a three-item pilot-scope list (from `access.items`) complete the composition. It replaces the WebGL particle iris and removes Three.js from the landing route.
 - **Motion ownership:** GSAP/ScrollTrigger owns cinematic scroll sequences. Anime.js owns small interface interactions, including appropriate staggered headings, SVG strokes, indicators, buttons, counters, and article entrances. Avoid competing transform ownership. Content remains available without JavaScript.
 - **Liquid theme transition:** organic ink/noise mask sweeps between light and dark across the viewport. The theme switches while the viewport is fully covered, then the same ink contracts, keeping both directions continuous without a paused handoff. Reduced motion and `/scan` use an immediate change. Never animate during a measurement.
 - **Landing pointer response:** the assembled particle iris follows fine-pointer movement with restrained rotation and local particle displacement. Walkthrough wave diagrams continuously flow along their paths. The Adaptive Intelligence orbit responds to cursor position with layered depth. All three use static, low-motion states under reduced-motion preferences.
@@ -46,9 +46,9 @@ The development-only `/dev/design-system` page is excluded at runtime in product
 
 ## Motion ownership and performance
 
-- React Three Fiber, Three.js and custom GLSL render the hero iris particles. Initialization is deferred until the hero approaches the viewport and limited to fine pointers. The point budget is capped at 11,800 for fine pointers and 5,200 for coarse pointers; device pixel ratio is capped. The renderer pauses outside the viewport and is disposed on unmount. A CSS iris remains visible for reduced motion, touch devices, WebGL failure, or missing `IntersectionObserver`.
+- The hero eye uses Canvas 2D only (no WebGL). DPR is capped at 1.75, layers are rebuilt only on real size changes, the loop pauses offscreen and in hidden tabs, and reduced motion draws one static open frame. A painted CSS gradient shows before the canvas is ready. `?eye=open|half|closed` freezes a frame for visual checks. Below-the-fold sections reveal through one shared IntersectionObserver (`[data-reveal]`); content is fully present in server HTML.
 - GSAP and ScrollTrigger own the landing-page reveal and iris scroll timeline. Their context is reverted on component cleanup. Anime.js owns glyph stagger and the liquid SVG mask. CSS alone owns card tilt. These systems do not share element transforms.
-- The particle scene uses low-power rendering, antialiasing off, and lazy dynamic imports. It does not run in `/scan`. Reduced-motion mode disables the particle renderer, glyph entrance, scroll smoothing, and CSS animations.
+- Three.js remains only for the Scan clinic iris. Reduced-motion mode disables the particle renderer, glyph entrance, scroll smoothing, and CSS animations.
 - Native scrolling remains in use. The chart region scrolls within itself where needed. Mobile layout stacks the hero and cards and keeps the concluding bento to the footer area.
 
 Browser test evidence is tracked in `docs/PROGRESS.md`. WebGL frame-rate is hardware and browser dependent; no universal FPS claim is part of this specification.

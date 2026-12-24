@@ -1,8 +1,10 @@
+import json
 from functools import lru_cache
 from pathlib import Path
+from typing import Annotated, Any
 
 from pydantic import AnyHttpUrl, Field, PostgresDsn, SecretStr, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 
@@ -17,7 +19,8 @@ class Settings(BaseSettings):
 
     database_url: PostgresDsn
     database_url_unpooled: PostgresDsn | None = None
-    api_cors_origins: list[AnyHttpUrl] = Field(
+    # Accepts a JSON array or a comma-separated list. These origins are also the CSRF allowlist.
+    api_cors_origins: Annotated[list[AnyHttpUrl], NoDecode] = Field(
         default_factory=lambda: [
             "http://localhost:3000",
             "http://127.0.0.1:3000",
@@ -34,6 +37,16 @@ class Settings(BaseSettings):
     cookie_secure: bool = True
     auth_session_ttl_hours: int = Field(default=12, ge=1, le=168)
     guest_session_ttl_hours: int = Field(default=24, ge=1, le=720)
+
+    @field_validator("api_cors_origins", mode="before")
+    @classmethod
+    def parse_origins(cls, value: Any) -> Any:
+        if isinstance(value, str):
+            text = value.strip()
+            if text.startswith("["):
+                return json.loads(text)
+            return [item.strip().rstrip("/") for item in text.split(",") if item.strip()]
+        return value
 
     @field_validator("log_level")
     @classmethod
