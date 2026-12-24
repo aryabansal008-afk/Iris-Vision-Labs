@@ -1,5 +1,6 @@
 import hashlib
 import hmac
+import logging
 import secrets
 from dataclasses import dataclass
 from datetime import datetime
@@ -27,6 +28,8 @@ PASSWORD_HASHER = PasswordHasher(
     type=Type.ID,
 )
 DUMMY_PASSWORD_HASH = PASSWORD_HASHER.hash(secrets.token_urlsafe(32))
+
+logger = logging.getLogger("iris.security")
 
 
 @dataclass(frozen=True, slots=True)
@@ -95,6 +98,11 @@ def ensure_allowed_origin(request: Request, settings: Settings) -> None:
     origin = request.headers.get("origin")
     trusted_origins = {str(item).rstrip("/") for item in settings.api_cors_origins}
     if origin is None or origin == "null" or origin.rstrip("/") not in trusted_origins:
+        logger.warning(
+            "csrf_origin_rejected origin=%s trusted=%s",
+            (origin or "none")[:120],
+            sorted(trusted_origins),
+        )
         raise DomainError("CSRF_ORIGIN_REJECTED", "The request origin is not allowed.", 403)
 
 

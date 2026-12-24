@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import type { PointerEvent } from "react";
-import { animate } from "animejs";
 import type { LandingContent } from "@iris/api-client";
 
 export function StorySteps({ steps }: { steps: LandingContent["walkthrough"]["steps"] }) {
@@ -51,34 +50,4 @@ export function AdaptiveIntelligenceVisual() {
     root.current?.style.setProperty("--orb-shift-y", "0px");
   };
   return <div ref={root} onPointerMove={move} onPointerLeave={reset} className="intelligence-orb" aria-hidden="true"><div/><div/><div/></div>;
-}
-
-export function AnimatedCounter({ value, label }: { value: string; label: string }) {
-  const ref = useRef<HTMLElement>(null);
-  const [display, setDisplay] = useState(value);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-    const match = value.match(/^([^\d]*)([\d,.]+)(.*)$/);
-    if (!match) return;
-    const prefix = match[1] ?? "";
-    const numeric = Number((match[2] ?? "").replaceAll(",", ""));
-    const suffix = match[3] ?? "";
-    if (!Number.isFinite(numeric)) return;
-    let animation: { cancel: () => void } | undefined;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry?.isIntersecting || animation) return;
-      const counter = { value: 0 };
-      animation = animate(counter, {
-        value: numeric,
-        duration: 1450,
-        ease: "out(3)",
-        onUpdate: () => setDisplay(`${prefix}${counter.value.toFixed((match[2]?.split(".")[1] ?? "").length)}${suffix}`),
-        onComplete: () => setDisplay(value),
-      });
-    }, { threshold: 0.5 });
-    observer.observe(element);
-    return () => { observer.disconnect(); animation?.cancel(); };
-  }, [value]);
-  return <strong ref={ref as never} aria-label={`${value} ${label}`}>{display}</strong>;
 }
