@@ -18,7 +18,7 @@ IRIS aims to make a first step toward vision care more accessible by turning an 
 
 ## Access model
 
-Guest-first use is the default. There is exactly one predefined registered demo account and no public registration. The demo account must not contain real patient history. Account identifier, credential distribution/rotation, and demo data are launch decisions; credentials are never committed to the repository. Guest retention and whether guest results persist locally or remotely require a documented privacy decision before implementation.
+Guest-first use is the default: anyone can start an assessment without an account. A visitor may create a personal account (username and password; a one-time recovery code replaces e-mail recovery because IRIS sends no e-mail). Assessments run as a guest are claimed by the account on registration or sign-in, so a person can finish a screening first and keep it afterwards. Guest records live on the server for the guest session's lifetime (24 h) and are purged with it. Exactly one seeded demo account exists; it holds synthetic Monitor history only and cannot run personal screenings. Credentials are never committed to the repository.
 
 ## Product principles and constraints
 
@@ -36,7 +36,7 @@ The app includes a laptop pilot at `/scan`, demo login, backend-fed landing and 
 
 ## Initial user journey
 
-Explore as a guest → read an educational overview → start Scan → review limitations and consent → verify device capability and environment → complete only supported calibration and protocol steps → receive a result only when valid data exists → review or download the private guest report. The demo account's Monitor shows synthetic history only; guest examination data is not transferred to the shared account.
+Landing → (optional) sign in or register → Dashboard → Start vision assessment → consent → device check (camera optional) → screen and distance calibration → guided tests (near visual acuity, contrast sensitivity, colour vision, astigmatism screen; each may be skipped) → backend scoring → result with flags, reliability, recommendations and limitations → printable report → assessment history and side-by-side comparison → profile and settings. Every value on the result is copied from a backend-scored outcome; nothing is estimated client-side. The demo account's Monitor shows synthetic history only.
 
 ## Success measures
 

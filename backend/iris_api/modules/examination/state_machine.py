@@ -7,29 +7,51 @@ EXAM_STATES = (
     "READY",
     "TESTING_RIGHT_EYE",
     "TESTING_LEFT_EYE",
+    "TESTING_BOTH_EYES",
     "VALIDATING",
     "COMPLETED",
     "RECALIBRATION_REQUIRED",
     "INCONCLUSIVE",
     "CANCELLED",
+    "SKIPPED",
 )
 
 ALLOWED_TRANSITIONS: dict[str, frozenset[str]] = {
     "CREATED": frozenset({"CONSENTED", "CANCELLED"}),
     "CONSENTED": frozenset({"CALIBRATING", "CANCELLED"}),
     "CALIBRATING": frozenset({"READY", "RECALIBRATION_REQUIRED", "INCONCLUSIVE", "CANCELLED"}),
-    "READY": frozenset({"CALIBRATING", "TESTING_RIGHT_EYE", "CANCELLED"}),
+    "READY": frozenset(
+        {"CALIBRATING", "TESTING_RIGHT_EYE", "TESTING_BOTH_EYES", "CANCELLED", "SKIPPED"}
+    ),
     "TESTING_RIGHT_EYE": frozenset(
-        {"TESTING_LEFT_EYE", "VALIDATING", "RECALIBRATION_REQUIRED", "INCONCLUSIVE", "CANCELLED"}
+        {
+            "TESTING_LEFT_EYE",
+            "VALIDATING",
+            "RECALIBRATION_REQUIRED",
+            "INCONCLUSIVE",
+            "CANCELLED",
+            "SKIPPED",
+        }
     ),
     "TESTING_LEFT_EYE": frozenset(
-        {"VALIDATING", "RECALIBRATION_REQUIRED", "INCONCLUSIVE", "CANCELLED"}
+        {
+            "VALIDATING",
+            "COMPLETED",
+            "RECALIBRATION_REQUIRED",
+            "INCONCLUSIVE",
+            "CANCELLED",
+            "SKIPPED",
+        }
+    ),
+    "TESTING_BOTH_EYES": frozenset(
+        {"VALIDATING", "COMPLETED", "INCONCLUSIVE", "CANCELLED", "SKIPPED"}
     ),
     "VALIDATING": frozenset({"COMPLETED", "RECALIBRATION_REQUIRED", "INCONCLUSIVE", "CANCELLED"}),
     "RECALIBRATION_REQUIRED": frozenset({"CALIBRATING", "CANCELLED"}),
     "INCONCLUSIVE": frozenset(),
     "COMPLETED": frozenset(),
     "CANCELLED": frozenset(),
+    "SKIPPED": frozenset(),
 }
 
 

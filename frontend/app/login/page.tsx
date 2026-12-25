@@ -1,29 +1,44 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { Eye, ArrowLeft } from "lucide-react";
-import { createGuestSession, login, type LandingContent } from "@iris/api-client";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { fetchHomeContent } from "@iris/api-client";
+import { FormEvent, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+import { AlertTriangle } from "lucide-react";
+import { login } from "@iris/api-client";
+import { AuthLayout } from "@/components/app/auth-layout";
+import { describeError, ensureGuestSession } from "@/lib/auth";
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
-  const [labels, setLabels] = useState<LandingContent["nav"] | null>(null);
-  const [status, setStatus] = useState("");
+  const params = useSearchParams();
+  const next = params.get("next") || "/dashboard";
+  const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  useEffect(() => { const controller = new AbortController(); fetchHomeContent({ signal: controller.signal }).then((data) => setLabels(data.landing.nav)).catch(() => undefined); return () => controller.abort(); }, []);
   async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); setBusy(true); setStatus("");
+    event.preventDefault();
+    setBusy(true); setError("");
     const form = new FormData(event.currentTarget);
     try {
-      await createGuestSession();
-      const result = await login(String(form.get("username")), String(form.get("passcode")));
-      setStatus(`Signed in as ${result.principal.username}. Opening your synthetic Monitor dashboard…`);
-      router.push("/monitor");
-    } catch { setStatus("Sign-in could not be completed. Check the details and try again."); }
-    finally { setBusy(false); }
+      await ensureGuestSession();
+      const result = await login(String(form.get("username")).trim(), String(form.get("password")));
+      router.push(result.principal.is_demo ? "/monitor" : next);
+    } catch (e) {
+      setError(describeError(e, "Sign-in could not be completed."));
+    } finally { setBusy(false); }
   }
-  return <main className="login-page"><header><Link href="/" className="brand-lockup"><span className="brand-mark"><Eye size={20}/></span><span className="brand-word">iris<span>.</span></span></Link><ThemeToggle/></header><section className="login-panel"><Link href="/" className="login-back"><ArrowLeft size={15}/>{labels?.science ?? "IRIS"}</Link><p className="eyebrow">IRIS / DEMO ACCESS</p><h1>{labels?.login ?? "Demo login"}</h1><p>Sign in to the demonstration account to explore synthetic monitoring features.</p><form onSubmit={submit}><div className="login-field-heading"><label htmlFor="username">Username</label><span>Demo: user1</span></div><input id="username" name="username" autoComplete="username" required/><div className="login-field-heading"><label htmlFor="passcode">Passcode</label><span>Demo: 12345678abc</span></div><input id="passcode" name="passcode" type="password" autoComplete="current-password" required/><button className="iris-button" type="submit" disabled={busy}>{busy ? "Signing in…" : labels?.login ?? "Sign in"}</button></form><p aria-live="polite" className="login-status">{status}</p><small>Guest access remains available for IRIS Scan and educational source previews.</small><Link href="/scan" className="login-guest">Continue as guest <ArrowLeft size={14}/></Link></section></main>;
+  return <form className="form-stack" onSubmit={submit} noValidate>
+    <div className="field"><label htmlFor="username">Username</label><input id="username" name="username" autoComplete="username" required autoFocus /></div>
+    <div className="field"><label htmlFor="password">Password</label><input id="password" name="password" type="password" autoComplete="current-password" required minLength={8} /></div>
+    {error && <div className="alert alert-bad" role="alert"><AlertTriangle size={16} />{error}</div>}
+    <button className="btn btn-primary btn-lg btn-block" type="submit" disabled={busy}>{busy ? <span className="spinner" /> : "Sign in"}</button>
+    <p className="t-small"><Link href="/recover" className="link-arrow" style={{ minHeight: 0 }}>Forgot your password?</Link></p>
+    <div className="auth-alt"><p>New here? <Link href="/register">Create an account</Link></p><p style={{ marginTop: 6 }}>No account needed to <Link href="/assess">start a screening as a guest</Link>; sign in afterwards to keep it.</p></div>
+  </form>;
+}
+
+export default function LoginPage() {
+  return <AuthLayout title="Welcome back" lead="Sign in to see your screening history and start a new assessment.">
+    <Suspense fallback={<div className="skeleton" style={{ height: 180 }} />}><LoginForm /></Suspense>
+  </AuthLayout>;
 }

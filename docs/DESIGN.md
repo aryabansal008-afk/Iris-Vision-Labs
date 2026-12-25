@@ -1,62 +1,70 @@
 # IRIS design specification
 
-Source handoff: `IRIS-inspiration/README.md`, `design/visual-direction.md`, `design/tokens.json`, `design/concept-board.html`, `motion/signature-experiences.md`, and `resources/reference-library.md`. The handoff is direction, not production UI or verified medical evidence.
+This is the single source of truth for IRIS visual design. It supersedes the earlier "Clinical Futurism / Kinetic Editorial" direction (cinematic canvas eye, particle iris, four-corner tilt, wave diagrams, orb, GSAP scroll timelines), which was removed in the 2026-12-25 overhaul. Historical notes are in `docs/PROGRESS.md`.
 
-## Identity and composition
+## Direction
 
-Clinical Futurism × Kinetic Editorial Design × Spatial Healthcare UI. Communicate calm, scientific restraint, inclusion, and trust. Use editorial type, generous whitespace, selective glass, and asymmetric compositions. Avoid generic SaaS dashboards, stock hospital templates, and gaming neon. Manrope headings and Inter body are the reference choices; an editorial serif is optional and limited to selected landing headlines.
+A premium healthcare-technology publication combined with a calm medical product: editorial, minimal, scientific but approachable. One visual language across the public site, the app and the assessment. Benchmarks: the DocAid reference sheet (editorial photography, restrained sans display type, quiet cards) and the IRIS Insights and Ecosystem sections that predated the overhaul.
 
-Palette tokens: Deep Iris `#202B46`, Iris Cobalt `#3559C7`, Powder Blue `#8DB9F0`, Soft Lavender `#E9E8F8`, Pearl White `#F8FAFC`, Sunset Peach `#F5B69E`, Clinical Teal `#087F75`, dark background `#212121`, dark surface `#232E47`. The dark page surface uses `#212121`; Deep Iris remains the iris artwork and identity color. A token is not a contrast certification: test actual foreground/background pairs.
+Rules: no random colours or section-specific palettes; no decorative gradients, glows or floating illustrations; no tilt, parallax or constant motion; one primary action per view; borders before shadows; accent colour only where it means something.
 
-## Landing-page order
+## Tokens (`frontend/app/system.css`)
 
-Full-bleed cinematic eye hero (overlay navigation, bracket Scan CTA, huge display headline) → sourced global vision context → kinetic IRIS introduction → scroll-led single-device walkthrough → scientific foundation and limitations → accessibility → Insights preview → trust/privacy → one concluding bento near the footer → final CTA → footer. Bento is not a repeated page layout.
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--navy` / `--primary` | `#18223B` | `#EDF1F7` (inverted) | Brand, primary buttons, headings |
+| `--background` | `#F7F9FC` | `#0E1422` | Page canvas |
+| `--ice` / `--surface-muted` | `#ECF1F8` | `#1A2339` | Secondary sections, muted surfaces |
+| `--surface` | `#FFFFFF` | `#151D30` | Cards, inputs |
+| `--border` / `--border-strong` | `#DFE5EE` / `#C7D1DF` | 10% / 20% white | Hairlines, card edges, controls |
+| `--muted-foreground` | `#586480` | `#A4AFC3` | Secondary text |
+| `--subtle-foreground` | `#5F6A83` | `#8F9AB0` | Meta text (≥ 4.5:1 on every surface) |
+| `--teal` / `--accent` | `#0B7A70` | `#4FBFB1` | Medical indicators, markers, active nav underline |
+| `--ok` / `--warn` / `--bad` (+ `-bg`) | | | Results, reliability and validation states only |
 
-## Signature experiences
+Legacy names (`--iris-cobalt`, `--iris-lavender`, `--iris-teal`, …) are aliases onto these tokens so older markup cannot introduce another colour. Contrast pairs were computed, not assumed: subtle text 4.77:1 on ice and 5.14:1 on the page; teal ink 6.1:1 on ice.
 
-- **Cinematic eye hero (2026-12-24):** a procedural close-up brown eye drawn with Canvas 2D fills the first viewport. Skin and iris are rendered once into offscreen layers (skin deliberately low resolution for a soft depth-of-field look); each frame composes gaze, pupil breathing, a fixed catch-light and a natural blink (about every 3 to 7 s, occasional double blink, 95 ms close, 45 ms hold, 210 ms open). The iris follows the pointer and makes small idle saccades. The headline is set in Anton, uppercase, across the bottom with a per-word mask rise. Small twinkling marks, a scanning tick ruler and a three-item pilot-scope list (from `access.items`) complete the composition. It replaces the WebGL particle iris and removes Three.js from the landing route.
-- **Motion ownership:** GSAP/ScrollTrigger owns cinematic scroll sequences. Anime.js owns small interface interactions, including appropriate staggered headings, SVG strokes, indicators, buttons, counters, and article entrances. Avoid competing transform ownership. Content remains available without JavaScript.
-- **Liquid theme transition:** organic ink/noise mask sweeps between light and dark across the viewport. The theme switches while the viewport is fully covered, then the same ink contracts, keeping both directions continuous without a paused handoff. Reduced motion and `/scan` use an immediate change. Never animate during a measurement.
-- **Landing pointer response:** the assembled particle iris follows fine-pointer movement with restrained rotation and local particle displacement. Walkthrough wave diagrams continuously flow along their paths. The Adaptive Intelligence orbit responds to cursor position with layered depth. All three use static, low-motion states under reduced-motion preferences.
-- **Four-corner tilt:** decorative and navigation cards respond to pointer position across all corners; target maximum tilt 8° from token reference, reset on leave. CSS perspective, subtle glare, stable hit area and focus treatment. Touch and reduced-motion use a static card. Exclude test stimuli, clinical measurement surfaces, forms, and report reading surfaces where distortion impairs use.
-- **Spatial clinic:** Scan section only, and only at welcome, calibration, and transition states. Floating instructions/depth may orient the user. Examination stimulus is flat, opaque, stable, and free of particles, tilt, gradients, parallax, or decorative motion.
-- **Concluding bento:** one asymmetric tile composition near the landing footer; stack into ordinary cards on narrow screens.
+Spacing is a 4 px scale (`--space-1` … `--space-10`), page gutter `--gutter`, content width `--content` (1240 px), section rhythm `--section-y`. Radii: 8 (controls), 12 (inputs, alerts), 16 (cards), 22 (media and large panels); buttons, badges and chips are pills.
 
-## Accessibility and responsive behavior
+## Typography
 
-Target WCAG 2.2 AA. Verify contrast, keyboard focus/order, semantic landmarks, scalable type, reduced motion, adequate touch targets, non-color-only states, and screen-reader labels. Desktop-first Scan must adapt to smaller displays without implying unsupported calibration. Never hide essential information behind an animation. Provide an explicit motion preference and functional no-WebGL path.
+Manrope (display, weight 500, negative tracking) and Inter (interface and body), loaded with `next/font`. Scale: `.display-xl` hero only; `.display` section titles; `.t-display` app page titles; `.t-title` / `.t-subtitle` cards; `.lead`, `.t-body`, `.t-small`, `.t-meta` copy; `.eyebrow` / `.t-label` small uppercase labels with 0.16em tracking, optionally with an index and rule (`01 —— LABEL`). Headings use `text-wrap: balance`; the hero headline is split into two deliberate lines at the most balanced word boundary.
 
-## Reference asset audit
+## Components
 
-The folder contains three PNG screenshots: `01-soft-futurism.png`, `03-liquid-theme-light.png`, and `04-liquid-theme-dark.png`. The README and concept-board HTML refer to `02-cyber-futurism.png`, but it is absent. The local HTML board is illustrative, not an app or a clinical test. Do not ship these screenshots as product assets or assume external references are licensed for reuse.
+- **Shell:** `SiteHeader` (`components/site/site-header.tsx`) is the one header: `mode="site"` for public pages, `mode="app"` for dashboard, history, results and settings. `SiteFooter` is the one footer. `SectionHeader` is the one section heading. The assessment keeps a focused bar (brand, progress, exit) on the same tokens, because it is a full-screen task.
+- **Actions:** `.btn` with `-primary`, `-secondary`, `-ghost`, `-danger`, `-on-dark`, sizes `-sm`/`-lg`; `.link-arrow` for inline links; `.chip` for filters; `.iris-icon-button`.
+- **Surfaces:** `.card` (border, no shadow), `.card-muted`, `.card-link` (hover: stronger border, 2 px lift, soft shadow), `.media` with fixed aspect ratios (`3x2`, `4x5`, `16x10`), `.stat-row`, `.rule-list`.
+- **Status:** `.badge` (neutral, `-ok`, `-warn`, `-bad`, `-info`, `-accent`, `-solid`), `.alert` variants, `.quality-indicator`, reliability meter.
+- **Forms and states:** `.field`, `.check`, `.search`, `.empty`, `.skeleton`, `.spinner`, `LoadingState`/`EmptyState`/`ErrorState`, `AccessibleDialog`.
+- **Charts:** at most two series, navy (`.chart-line-a`) and teal (`.chart-line-b`), neutral grid.
 
-## Shared design system implementation
+## Pages
 
-`frontend/app/globals.css` is the shared token and layout layer. It defines color, surface, border, shadow, radius, and font variables, focus treatment, breakpoints, and reduced-motion overrides. `frontend/app/layout.tsx` loads Manrope and Inter with `next/font`; Manrope is the display face and Inter is the body/interface face. There is no additional serif font loaded yet.
+- **Landing:** editorial hero (copy left at a controlled measure; right, the lens photograph with a calibration scale and one glass note; status line below) → 01 need (statistic card with source) → 02 principles → walkthrough (photograph + four steps, ice) → 03 method (specification list of the real protocol) → source previews (ice) → Adaptive Intelligence → access → trust → ecosystem (six equal cards; the live product is the only navy card) → final invitation (navy panel) → footer. Copy, sources, statuses and links are backend content; the 2026-12-25 migration `d1a2b3c4e5f6` corrected stale copy (`/scan` → `/assess`, "Demo login" → "Sign in", Monitor status).
+- **Insights / article:** masthead with search, featured guide with photograph, chip filters, typographic reading cards; article reading column with reading tools, sticky assistant card and evidence trail.
+- **Monitor / report:** masthead, synthetic-archive notice, stat row, history cards, trend and preferences cards; report on the app header, eye cards and context stat row.
+- **Auth:** focused form beside one editorial photograph with a navy scrim.
+- **App:** shared header in app mode, page header with hairline, stat row, result summary with reliability and context list, module results, recommendations by urgency.
+- **Assessment:** unchanged structure; stimuli use `.stimulus`, which is always white, opaque and unthemed (also in dark mode).
 
-Reusable components in `frontend/components/`:
+## Motion
 
-- `SiteNavigation` and `SiteFooter` provide the standard site shell. The Scan clinic keeps its dedicated navigation and spatial shell.
-- `Button` (shared button styles), `AccessibleDialog` (native `<dialog>` semantics, Escape close, and focus handling), `ArticleCard`, `SectionHeading`, `MotionText`, and `AnimatedSection` cover common content and motion patterns.
-- `TiltCard` is for decorative and navigational cards only. It maps pointer position to `rotateX` and `rotateY`, caps each at 8°, applies a position-aware glare and springs back. Touch and reduced-motion modes stay flat. Focus treatment is visible; keyboard focus alone never tilts a card.
-- `ThemeToggle` persists through `next-themes` and uses an Anime.js-driven, full-viewport SVG mask with turbulence displacement for its organic ink edge. The theme is committed when the wipe completes. Reduced-motion preference and `/scan` use an immediate theme change so the calibrated measurement surface cannot be covered or recolored mid-test.
-- `LoadingState`, `EmptyState`, `ErrorState`, and `QualityIndicator` provide consistent feedback; `ResponsiveChartContainer` offers horizontal scrolling and keyboard focus for wide plots.
+Only: section reveal on scroll (one `IntersectionObserver`, `[data-reveal]`, opacity and 14 px rise), card hover feedback, button arrow nudge, dialog fade, theme ink wash (Anime.js, skipped under reduced motion), and two landing moments:
 
-The development-only `/dev/design-system` page is excluded at runtime in production. It exposes palette, typography, themes, the four card corners, state patterns, dialog interaction, a responsive chart container, and a deliberately flat illustrative stimulus boundary. The stimulus illustration is not test data and is never used by Scan. The landing uses an editorial intro, sourced WHO context, guided process, science and accessibility sections, Adaptive Intelligence availability notice, official educational source previews, privacy/trust section, one concluding bento near the footer, final CTA and footer. Landing copy, sources, feature status and CTA destinations are backend content.
+- **Statistic count-up** (`CountUp`, GSAP + ScrollTrigger): the headline statistic (2.2B+) counts from zero over 2.2 s (`power3.out`) the first time it enters the viewport, with tabular figures so it does not jitter. The server renders the final value and a visually hidden copy of it for screen readers; reduced motion shows the final value only.
+- **Hero brush-erase** (`EraseReveal`, Canvas 2D): a navy duotone copy of the hero photograph covers the colour original; a mouse wipes it away with a soft brush and the trail heals in about two seconds. The loop runs only while something is erased. Touch, coarse pointers and reduced motion get the plain photograph; the `<img>` keeps the alt text. Content is present in server HTML; reduced motion removes all transitions. Nothing animates during a measurement.
 
-## Motion ownership and performance
+## Imagery
 
-- The hero eye uses Canvas 2D only (no WebGL). DPR is capped at 1.75, layers are rebuilt only on real size changes, the loop pauses offscreen and in hidden tabs, and reduced motion draws one static open frame. A painted CSS gradient shows before the canvas is ready. `?eye=open|half|closed` freezes a frame for visual checks. Below-the-fold sections reveal through one shared IntersectionObserver (`[data-reveal]`); content is fully present in server HTML.
-- GSAP and ScrollTrigger own the landing-page reveal and iris scroll timeline. Their context is reverted on component cleanup. Anime.js owns glyph stagger and the liquid SVG mask. CSS alone owns card tilt. These systems do not share element transforms.
-- Three.js remains only for the Scan clinic iris. Reduced-motion mode disables the particle renderer, glyph entrance, scroll smoothing, and CSS animations.
-- Native scrolling remains in use. The chart region scrolls within itself where needed. Mobile layout stacks the hero and cards and keeps the concluding bento to the footer area.
+Three art-directed photographs in `public/images/` (lens projecting an iris, trial frame, optics sketch), natural light, no filters. Each image is used with a fixed aspect ratio and deliberate `object-position`. Photos of real people are not used.
 
-Browser test evidence is tracked in `docs/PROGRESS.md`. WebGL frame-rate is hardware and browser dependent; no universal FPS claim is part of this specification.
+## Accessibility and responsiveness
 
-Phase 06's embedded browser lacked `IntersectionObserver`; the Phase 12 Playwright browser later reported `data-iris-renderer="webgl"` and rendered the capped 11,800-point scene after a missing base `position` attribute was added. Phase 12 also captured assembled, scroll, and reverse-scroll states. This verifies rendering in that browser, not hardware GPU frame rate, thermal behavior, or cross-device fidelity. The static fallback remains for reduced motion, coarse pointers, or WebGL failure.
+WCAG 2.2 AA target. Skip link on every page, visible focus ring in both themes, 44 px touch targets for primary controls, non-colour status labels, axe checks in the landing, smoke, Monitor, report and design-system specs. Breakpoints at 1100, 960, 900, 760, 640 and 560 px; every route is checked for horizontal overflow at 1440, 1024 and 390 px.
 
-Phase 11 corrected a landing hero headline wrapping defect. Phase 12 further corrected the particle geometry draw range and refined the iris pupil/radial fibers. Captures at 1440, 768, and 390 CSS-pixel viewport widths are in `docs/evidence/phase-12/`. Scroll and reverse-scroll states are captured; state continuity is not yet asserted with a deterministic visual regression test.
+## Dependencies
 
-## Dependency direction
+Next.js, React, Tailwind (import only), lucide-react, next-themes, Anime.js (theme wash), GSAP with ScrollTrigger (statistic count-up only), MediaPipe (camera checks). Removed in the overhaul: class-variance-authority, clsx, tailwind-merge, @radix-ui/react-slot.
 
-Next.js/React front end; GSAP with ScrollTrigger, Anime.js, Three.js and React Three Fiber for the named effects. R3F keeps the particle scene declarative and lifecycle-managed. No additional animation dependency or premium GSAP plugin was added. Core information/actions remain available without motion or WebGL. Headless browser WebGL rendering is verified; physical GPU performance is not.
+The development-only `/dev/design-system` route documents tokens, type, actions, forms, states and the measurement boundary.

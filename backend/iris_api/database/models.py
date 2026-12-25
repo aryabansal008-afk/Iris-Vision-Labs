@@ -95,6 +95,10 @@ class User(Base):
     username: Mapped[str] = mapped_column(String(64), nullable=False)
     username_normalized: Mapped[str] = mapped_column(String(64), nullable=False)
     password_hash: Mapped[str] = mapped_column(String(512), nullable=False)
+    display_name: Mapped[str | None] = mapped_column(String(120))
+    email: Mapped[str | None] = mapped_column(String(254))
+    recovery_code_hash: Mapped[str | None] = mapped_column(String(512))
+    recovery_code_issued_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     is_demo: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False, server_default=text("false")
     )
@@ -235,16 +239,18 @@ class ExamSession(Base):
         ),
         CheckConstraint(
             "status IN ('CREATED', 'CONSENTED', 'CALIBRATING', 'READY', "
-            "'TESTING_RIGHT_EYE', 'TESTING_LEFT_EYE', 'VALIDATING', 'COMPLETED', "
-            "'RECALIBRATION_REQUIRED', 'INCONCLUSIVE', 'CANCELLED')",
+            "'TESTING_RIGHT_EYE', 'TESTING_LEFT_EYE', 'TESTING_BOTH_EYES', 'VALIDATING', "
+            "'COMPLETED', 'RECALIBRATION_REQUIRED', 'INCONCLUSIVE', 'CANCELLED', 'SKIPPED')",
             name="ck_exam_sessions_status",
         ),
         CheckConstraint(
-            "current_eye IS NULL OR current_eye IN ('right', 'left')",
+            "current_eye IS NULL OR current_eye IN ('right', 'left', 'both')",
             name="ck_exam_sessions_current_eye",
         ),
         CheckConstraint(
-            "module IN ('near_visual_acuity', 'distance_visual_acuity')",
+            "module IN ('near_visual_acuity', 'distance_visual_acuity', 'colour_vision', "
+            "'contrast_sensitivity', 'astigmatism', 'amsler_grid', 'eye_alignment', "
+            "'red_reflex')",
             name="ck_exam_sessions_module",
         ),
         ForeignKeyConstraint(
@@ -274,6 +280,9 @@ class ExamSession(Base):
     protocol_id: Mapped[UUID] = mapped_column(
         Uuid(as_uuid=True), ForeignKey("exam_protocols.id", ondelete="RESTRICT"), nullable=False
     )
+    assessment_id: Mapped[UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("assessments.id", ondelete="CASCADE")
+    )
     consent_id: Mapped[UUID | None] = mapped_column(Uuid(as_uuid=True))
     status: Mapped[str] = mapped_column(
         String(32), nullable=False, default="CREATED", server_default="CREATED"
@@ -287,6 +296,53 @@ class ExamSession(Base):
     device_class: Mapped[str | None] = mapped_column(String(40))
     device_capabilities: Mapped[dict[str, Any]] = jsonb_object_column()
     started_at: Mapped[datetime] = created_column()
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = created_column()
+    updated_at: Mapped[datetime] = updated_column()
+
+
+class Assessment(Base):
+    """A guided multi-test screening visit. Each test module is a child ExamSession."""
+
+    __tablename__ = "assessments"
+    __table_args__ = (
+        CheckConstraint(
+            "(user_id IS NOT NULL AND guest_session_id IS NULL) OR "
+            "(user_id IS NULL AND guest_session_id IS NOT NULL)",
+            name="ck_assessments_single_owner",
+        ),
+        CheckConstraint(
+            "status IN ('CREATED', 'CONSENTED', 'CALIBRATED', 'IN_PROGRESS', 'COMPLETED', "
+            "'CANCELLED', 'EXPIRED')",
+            name="ck_assessments_status",
+        ),
+        Index("ix_assessments_user_created", "user_id", "created_at"),
+        Index("ix_assessments_guest_created", "guest_session_id", "created_at"),
+    )
+
+    id: Mapped[UUID] = uuid_column()
+    user_id: Mapped[UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE")
+    )
+    guest_session_id: Mapped[UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("guest_sessions.id", ondelete="CASCADE")
+    )
+    consent_id: Mapped[UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("consents.id", ondelete="SET NULL")
+    )
+    status: Mapped[str] = mapped_column(
+        String(24), nullable=False, default="CREATED", server_default="CREATED"
+    )
+    modules: Mapped[list[Any]] = mapped_column(
+        JSONB, nullable=False, default=list, server_default=text("'[]'::jsonb")
+    )
+    device_class: Mapped[str | None] = mapped_column(String(40))
+    calibration_status: Mapped[str | None] = mapped_column(String(16))
+    calibration: Mapped[dict[str, Any]] = jsonb_object_column()
+    configuration_fingerprint: Mapped[str | None] = mapped_column(String(64))
+    result_version: Mapped[str | None] = mapped_column(String(40))
+    result: Mapped[dict[str, Any]] = jsonb_object_column()
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = created_column()
     updated_at: Mapped[datetime] = updated_column()

@@ -45,9 +45,9 @@ def seed_demo_history(db: Session, settings: Settings) -> tuple[UUID, int]:
             User.is_active.is_(True),
         )
     )
-    registered_count = db.scalar(select(func.count()).select_from(User)) or 0
-    if demo is None or registered_count != 1:
-        raise RuntimeError("Expected exactly the configured registered demo account")
+    demo_count = db.scalar(select(func.count()).select_from(User).where(User.is_demo)) or 0
+    if demo is None or demo_count != 1:
+        raise RuntimeError("Expected exactly one configured demo account")
     protocol = db.scalar(
         select(ExamProtocol).where(
             ExamProtocol.protocol_key == "iris_va_laptop_pilot",

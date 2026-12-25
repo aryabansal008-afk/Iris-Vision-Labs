@@ -18,7 +18,12 @@ from iris_api.database.models import (
 )
 from iris_api.database.session import get_db
 from iris_api.modules.auth.dependencies import get_optional_principal, require_principal
-from iris_api.modules.auth.schemas import AuthMessage, LoginRequest, PrincipalResponse
+from iris_api.modules.auth.schemas import (
+    AuthMessage,
+    LoginRequest,
+    LoginResponse,
+    PrincipalResponse,
+)
 from iris_api.modules.auth.security import (
     DUMMY_PASSWORD_HASH,
     PASSWORD_HASHER,
@@ -127,14 +132,14 @@ def get_me(
     return to_response(principal)
 
 
-@router.post("/login", response_model=AuthMessage)
+@router.post("/login", response_model=LoginResponse)
 def login(
     payload: LoginRequest,
     request: Request,
     response: Response,
     db: DbSession,
     settings: CurrentSettings,
-) -> AuthMessage:
+) -> LoginResponse:
     now = datetime.now(UTC)
     ensure_allowed_origin(request, settings)
     guest_principal = resolve_principal(
@@ -184,6 +189,11 @@ def login(
         raise DomainError("GUEST_SESSION_REQUIRED", "Start a guest session before signing in.", 401)
 
     guest_session.revoked_at = now
+    claimed = 0
+    if not account.is_demo:
+        from iris_api.modules.auth.account import claim_guest_records
+
+        claimed = claim_guest_records(db, guest_session.id, account.id)
     account.failed_login_attempts = 0
     account.locked_until = None
     account.last_login_at = now
@@ -224,7 +234,9 @@ def login(
         is_demo=account.is_demo,
         expires_at=expires_at,
     )
-    return AuthMessage(message="Signed in.", principal=to_response(principal))
+    return LoginResponse(
+        message="Signed in.", principal=to_response(principal), claimed_assessments=claimed
+    )
 
 
 @router.post("/logout", response_model=AuthMessage)

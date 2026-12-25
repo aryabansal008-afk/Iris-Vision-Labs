@@ -82,28 +82,21 @@ test.describe("isolated Insights backend failure handling", () => {
   });
 });
 
-test("insights theme controls and article cards preserve tilt interaction", async ({ page }) => {
+test("insights theme controls and article cards give hover feedback without motion tricks", async ({ page }) => {
   await page.goto("/insights");
-  await expect(page.locator(".insights-article-grid .tilt-card-face").first()).toBeVisible({ timeout: 15_000 });
-  const face = page.locator(".insights-article-grid .tilt-card-face").first();
-  await face.scrollIntoViewIfNeeded();
-  const box = await face.boundingBox();
-  if (!box) throw new Error("Article card is not laid out");
-  await page.mouse.move(box.x + box.width - 5, box.y + 5);
-  await expect.poll(async () => Number(await face.getAttribute("data-tilt-y"))).toBeGreaterThan(0);
-  await page.mouse.move(box.x + 5, box.y + 5);
-  await expect.poll(async () => Number(await face.getAttribute("data-tilt-y"))).toBeLessThan(0);
-  await page.mouse.move(box.x + 5, box.y + box.height - 5);
-  await expect.poll(async () => Number(await face.getAttribute("data-tilt-x"))).toBeLessThan(0);
-  await page.mouse.move(box.x + box.width - 5, box.y + box.height - 5);
-  await expect.poll(async () => Number(await face.getAttribute("data-tilt-x"))).toBeLessThan(0);
-  await expect.poll(async () => Number(await face.getAttribute("data-tilt-y"))).toBeGreaterThan(0);
-  await page.mouse.move(1, 1);
-  await expect(face).toHaveAttribute("data-tilt-x", "0");
+  const card = page.locator(".insights-article-grid .reading-card").first();
+  await expect(card).toBeVisible({ timeout: 15_000 });
+  await card.scrollIntoViewIfNeeded();
+  const before = await card.evaluate((el) => getComputedStyle(el).borderColor);
+  await card.hover();
+  await expect.poll(() => card.evaluate((el) => getComputedStyle(el).borderColor)).not.toBe(before);
+  await expect(card).toHaveAttribute("href", /\/insights\//);
   const theme = page.getByTestId("theme-toggle");
   if (await theme.count()) {
     await theme.click();
     await expect(page.locator("html")).toHaveClass(/dark/);
+    // The theme wash ignores clicks while it is still animating.
+    await expect(page.getByTestId("liquid-theme-wash")).toBeHidden({ timeout: 2_000 });
     await theme.click();
     await expect(page.locator("html")).not.toHaveClass(/dark/);
   }

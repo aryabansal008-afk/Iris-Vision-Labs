@@ -46,6 +46,8 @@ Prerequisites: Node.js 20.9+, Python 3.14 with `uv`, and Docker only if using Co
 5. Run both services using `npm run dev`.
 6. Open `http://localhost:3000`. API liveness: `/health/live`; database readiness: `/health/ready`; OpenAPI: `/docs`.
 
+Without Neon, a local PostgreSQL works too: create a database, set `DATABASE_URL`/`DATABASE_URL_UNPOOLED` to it, add `DATABASE_SSLMODE=disable`, then run step 4. Backend tests (`cd backend && uv run pytest`) need a reachable database. Browser tests: `cd frontend && npx playwright test` against a running stack (`PLAYWRIGHT_PORT=3000`).
+
 ## Deploy on Render
 
 The repository includes a Render Blueprint in [`render.yaml`](render.yaml) for separate Next.js and FastAPI web services. Read [`docs/DEPLOY_RENDER.md`](docs/DEPLOY_RENDER.md) before deploying. Connect the GitHub repository to Render, use a dedicated Neon production project, and enter database URLs and the demo passcode as Render environment secrets. The Blueprint uses free services, which can sleep when idle and have cold starts. No Render services have been created yet.
@@ -83,9 +85,10 @@ Prior Phase 08.5/10 integration records document actual backend-hosted Adaption 
 
 1. Open the editorial landing page and inspect backend-served content.
 2. Toggle theme and view the supported motion/static behavior.
-3. Enter **IRIS Scan** and review purpose, limitations, and consent.
-4. Inspect device readiness and calibration; deny webcam permission to see the graceful fallback (camera checks are optional for this denial demonstration).
-5. On a supported, measured laptop setup, follow one-eye-at-a-time guidance and backend-defined test stimuli. Do not use this prototype for care decisions.
+3. Create an account (`/register`) and keep the one-time recovery code, or continue as a guest.
+4. Start the guided **vision assessment** (`/assess`): consent, device check (the camera position check is optional; decline it to see reliability marked as not monitored), screen-width and distance calibration, then near acuity, contrast sensitivity, colour vision and the astigmatism screen, one eye at a time where applicable. Any test can be skipped; refreshing resumes where you were.
+5. Read the scored result (`/results/<id>`): flags, reliability, test-by-test outcomes, recommendations and limitations; open the printable report. Do not use this prototype for care decisions.
+5a. Revisit `/history` to compare visits and `/settings` for profile, preferences and password changes.
 6. Request contextual assistance; when Adaption is unavailable, deterministic instructions remain. Do not enable live inference in demos without current authorization.
 7. Review an inconclusive/no-number preliminary report.
 8. Browse IRIS Insights and inspect source/review disclosures.

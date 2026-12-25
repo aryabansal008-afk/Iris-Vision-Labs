@@ -63,6 +63,12 @@ class CalibrationRequest(BaseModel):
     device_pixel_ratio: float = Field(gt=0.4, le=8)
     visual_viewport_scale: float = Field(gt=0.5, le=3)
     viewing_distance_mm: float = Field(gt=100, le=10000)
+    # Optical path for the distance acuity module (eyes to screen, or eyes to
+    # mirror plus mirror to screen). None means the module is not in this run.
+    distance_viewing_distance_mm: float | None = Field(default=None, gt=100, le=10000)
+    # The person watches the screen in a mirror; the distance stimulus is rendered
+    # mirrored so its reflection has the orientation that is graded.
+    mirror: bool = False
     device_orientation: Literal["landscape-primary", "landscape-secondary"]
     environment: EnvironmentChecks
     camera_access_granted: bool

@@ -39,6 +39,10 @@ const nextConfig: NextConfig = {
       { source: "/service-worker.js", headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "Service-Worker-Allowed", value: "/" }] },
     ];
   },
+  async redirects() {
+    // The standalone acuity pilot at /scan is now the first module of the guided assessment.
+    return [{ source: "/scan", destination: "/assess", permanent: false }];
+  },
   async rewrites() {
     return [{ source: "/api/backend/:path*", destination: `${upstream}/:path*` }];
   },

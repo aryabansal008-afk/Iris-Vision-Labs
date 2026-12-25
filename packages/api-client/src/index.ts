@@ -83,6 +83,10 @@ export type ExamCalibration = {
   device_pixel_ratio: number;
   visual_viewport_scale: number;
   viewing_distance_mm: number;
+  /** Optical path for the distance acuity module (direct, or eyes→mirror + mirror→screen). */
+  distance_viewing_distance_mm?: number | null;
+  /** The person watches the screen in a mirror; the distance stimulus is rendered mirrored. */
+  mirror?: boolean;
   device_orientation: "landscape-primary" | "landscape-secondary";
   environment: {
     room_lighting_even: boolean;
@@ -386,3 +390,188 @@ export const cancelExamination = (examId: string) =>
     body: {},
     headers: examCsrfHeaders(),
   });
+
+// ---------------------------------------------------------------- accounts
+
+export type RegisterResult = {
+  message: string;
+  principal: AuthPrincipal;
+  recovery_code: string;
+  recovery_note: string;
+  claimed_assessments: number;
+};
+export type RecoverResult = { message: string; recovery_code: string; recovery_note: string };
+export type Profile = {
+  username: string;
+  display_name: string | null;
+  email: string | null;
+  is_demo: boolean;
+  created_at: string;
+  last_login_at: string | null;
+  locale: string;
+  accessibility_preferences: string[];
+  has_recovery_code: boolean;
+};
+export type ProfileUpdate = {
+  display_name?: string | null;
+  email?: string | null;
+  locale: "en" | "hi";
+  accessibility_preferences: string[];
+};
+
+const csrf = () => ({ "X-CSRF-Token": readCsrfCookie() });
+
+export const register = (payload: { username: string; password: string; display_name?: string; email?: string }) =>
+  request<RegisterResult>("/api/v1/account/register", { method: "POST", body: payload, headers: csrf() });
+export const recoverPassword = (payload: { username: string; recovery_code: string; new_password: string }) =>
+  request<RecoverResult>("/api/v1/account/recover", { method: "POST", body: payload });
+export const changePassword = (payload: { current_password: string; new_password: string }) =>
+  request<RecoverResult>("/api/v1/account/change-password", { method: "POST", body: payload, headers: csrf() });
+export const fetchProfile = (options?: FetchOptions) => request<Profile>("/api/v1/account/profile", options);
+export const updateProfile = (payload: ProfileUpdate) =>
+  request<Profile>("/api/v1/account/profile", { method: "PUT", body: payload, headers: csrf() });
+
+// ---------------------------------------------------------------- assessments
+
+export type AssessmentModuleCode =
+  | "near_visual_acuity"
+  | "distance_visual_acuity"
+  | "colour_vision"
+  | "contrast_sensitivity"
+  | "astigmatism"
+  | "amsler_grid"
+  | "eye_alignment"
+  | "red_reflex";
+export type AssessmentModuleState = {
+  module: AssessmentModuleCode;
+  title: string;
+  exam_id: string | null;
+  status: string;
+  current_eye: "right" | "left" | "both" | null;
+  lateralities: string[];
+  engine: "examination" | "assessment";
+  step: number;
+  total_steps: number | null;
+  viewing_distance_mm: number | null;
+  mirror: boolean;
+};
+export type Assessment = {
+  id: string;
+  status: "CREATED" | "CONSENTED" | "CALIBRATED" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED" | "EXPIRED";
+  device_class: string | null;
+  calibration_status: "passed" | "failed" | "unsupported" | null;
+  configuration_fingerprint: string | null;
+  consent_copy: string;
+  modules: AssessmentModuleState[];
+  current_module: AssessmentModuleCode | null;
+  started_at: string | null;
+  completed_at: string | null;
+  created_at: string;
+  clinical_validation_status: "not_validated";
+};
+export type AssessmentAction = { message: string; assessment: Assessment };
+export type AssessmentCalibrationOutcome = {
+  status: "passed" | "failed" | "unsupported";
+  reasons: string[];
+  warnings: string[];
+  mm_per_css_px: number | null;
+  minimum_renderable_logmar: number | null;
+  device_configuration_fingerprint: string | null;
+  assessment: Assessment;
+};
+export type AssessmentStimulus =
+  | { type: "svg"; markup: string }
+  | { type: "tumbling_e"; orientation: "up" | "right" | "down" | "left"; css_height_px: number; stroke_width_css_px: number; letter_rgb: [number, number, number]; background_rgb: [number, number, number]; nominal_log_cs: number }
+  | { type: "clock_dial"; spokes: number; rotation_deg: number; line_rgb: [number, number, number]; css_diameter_px: number }
+  | { type: "amsler_grid"; cells: number; size_mm: number; css_size_px: number; viewing_distance_mm: number; line_rgb: [number, number, number] }
+  | { type: "camera_capture"; purpose: "corneal_reflex" | "pupil_reflex"; screen_flash: boolean; instructions: string[] };
+/** Structured answers for the self-report and photo modules. Numbers only; no image data. */
+export type AssessmentStructuredAnswer =
+  | { selected: string }
+  | { marked: number[]; central_dot_visible: boolean }
+  | { status: "unavailable"; reason: string }
+  | { status: "measured"; right: EyeReflexMeasurement; left: EyeReflexMeasurement; image_quality: { face_count: number } }
+  | { status: "measured"; right: PupilMeasurement; left: PupilMeasurement; ambient_brightness: number };
+export type EyeReflexMeasurement = { reflex_found: boolean; iris_radius_px: number; reflex_dx: number; reflex_dy: number };
+export type PupilMeasurement = { pupil_found: boolean; pupil_radius_px: number; mean_rgb: [number, number, number] };
+export type AssessmentItem = {
+  module: AssessmentModuleCode;
+  eye: "right" | "left" | "both";
+  item_id: string;
+  step: number;
+  total_steps: number | null;
+  stimulus: AssessmentStimulus;
+  prompt: string;
+  choices: string[];
+  method_version: string;
+};
+export type AssessmentAnswer = {
+  message: string;
+  is_correct: boolean | null;
+  module_status: string;
+  current_eye: "right" | "left" | "both" | null;
+  assessment: Assessment;
+};
+export type AssessmentOutcome = {
+  eye: string;
+  kind: string;
+  value: number | null;
+  unit: string | null;
+  label: string;
+  flags: string[];
+  reliability: "adequate" | "reduced" | "insufficient";
+  clinical_validation_status: "not_validated";
+  details: Record<string, unknown>;
+};
+export type AssessmentResult = {
+  version: string;
+  generated_at: string;
+  assessment_id: string;
+  title: string;
+  disclaimer: string;
+  calibration: { status: string | null; viewing_distance_mm: number | null; display_width_mm: number | null; mm_per_css_px: number | null; position_monitoring: "monitored" | "not_monitored"; environment_attested: boolean };
+  reliability: { overall: "adequate" | "reduced" | "insufficient"; notes: string[] };
+  modules: Array<{ module: AssessmentModuleCode; title: string; status: "completed" | "skipped" | "inconclusive"; exam_id: string; outcomes: AssessmentOutcome[]; limitations: string[]; report_id?: string | null }>;
+  flags: Array<{ code: string; text: string }>;
+  recommendations: Array<{ code: string; urgency: string; text: string }>;
+  limitations: string[];
+  clinical_validation_status: "not_validated";
+};
+export type AssessmentResultEnvelope = { assessment_id: string; status: string; result_version: string | null; result: AssessmentResult };
+export type AssessmentListItem = {
+  id: string;
+  status: Assessment["status"];
+  created_at: string;
+  completed_at: string | null;
+  modules: AssessmentModuleCode[];
+  summary: { flags: number; reliability: string | null; headline: string | null; modules_completed?: number; modules_total?: number };
+};
+export type AssessmentList = { items: AssessmentListItem[]; total: number; in_progress: AssessmentListItem | null };
+
+export const createAssessment = (payload: { modules?: AssessmentModuleCode[]; device_class?: "laptop" | "desktop" } = {}) =>
+  request<AssessmentAction>("/api/v1/assessments", { method: "POST", body: payload, headers: csrf() });
+export const listAssessments = (options?: FetchOptions) => request<AssessmentList>("/api/v1/assessments", options);
+export const fetchAssessment = (id: string, options?: FetchOptions) => request<Assessment>(`/api/v1/assessments/${id}`, options);
+export const consentToAssessment = (id: string, accepted: boolean) =>
+  request<AssessmentAction>(`/api/v1/assessments/${id}/consent`, { method: "POST", body: { accepted, consent_version: "iris-exam-consent-v1" }, headers: csrf() });
+export const calibrateAssessment = (id: string, calibration: ExamCalibration) =>
+  request<AssessmentCalibrationOutcome>(`/api/v1/assessments/${id}/calibrate`, { method: "POST", body: calibration, headers: csrf() });
+export const startAssessmentModule = (id: string, module: AssessmentModuleCode) =>
+  request<AssessmentAction>(`/api/v1/assessments/${id}/modules/${module}/start`, { method: "POST", headers: csrf() });
+export const fetchAssessmentItem = (id: string, module: AssessmentModuleCode, fingerprint: string) =>
+  request<AssessmentItem>(`/api/v1/assessments/${id}/modules/${module}/next-item`, { headers: { "X-IRIS-Device-Fingerprint": fingerprint } });
+export const answerAssessmentItem = (id: string, module: AssessmentModuleCode, item_id: string, answer: string | AssessmentStructuredAnswer, fingerprint: string) =>
+  request<AssessmentAnswer>(`/api/v1/assessments/${id}/modules/${module}/responses`, {
+    method: "POST",
+    body: { item_id, answer: typeof answer === "string" ? { selected: answer } : answer, device_configuration_fingerprint: fingerprint },
+    headers: csrf(),
+  });
+export const skipAssessmentModule = (id: string, module: AssessmentModuleCode) =>
+  request<AssessmentAction>(`/api/v1/assessments/${id}/modules/${module}/skip`, { method: "POST", headers: csrf() });
+export const completeAssessment = (id: string) =>
+  request<AssessmentResultEnvelope>(`/api/v1/assessments/${id}/complete`, { method: "POST", headers: csrf() });
+export const fetchAssessmentResult = (id: string, options?: FetchOptions) =>
+  request<AssessmentResultEnvelope>(`/api/v1/assessments/${id}/result`, options);
+export const cancelAssessment = (id: string) =>
+  request<AssessmentAction>(`/api/v1/assessments/${id}/cancel`, { method: "POST", headers: csrf() });
+export const assessmentDownloadHref = (id: string) => `${API_PREFIX}/api/v1/assessments/${id}/result/download`;

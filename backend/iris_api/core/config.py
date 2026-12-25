@@ -19,6 +19,8 @@ class Settings(BaseSettings):
 
     database_url: PostgresDsn
     database_url_unpooled: PostgresDsn | None = None
+    # 'require' for Neon/Render; 'disable' or 'prefer' for a local PostgreSQL without TLS.
+    database_sslmode: str = "require"
     # Accepts a JSON array or a comma-separated list. These origins are also the CSRF allowlist.
     api_cors_origins: Annotated[list[AnyHttpUrl], NoDecode] = Field(
         default_factory=lambda: [

@@ -111,3 +111,30 @@ The assistance body permits `article_simplification`, `language_accessibility`, 
 - `GET /api/v1/monitor/preferences` and `PUT /api/v1/monitor/preferences` provide demo-account accessibility preferences; updates require Origin and CSRF validation.
 
 Optional report explanations use the existing owner-checked examination assistance endpoint with a bounded question code. The assistant receives no numeric result and cannot change the report.
+
+## Accounts and assessments (2026-12-24)
+
+All routes are under `/api/v1`; state-changing routes require the exact configured `Origin` and the `X-CSRF-Token` header bound to the current session. Errors use the existing `{ "error": { "code", "message", "request_id" } }` envelope.
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `/account/register` | Create a personal account from a guest session. Body `{username, password, display_name?, email?}`. Returns principal, one-time `recovery_code`, `claimed_assessments`. 409 `USERNAME_TAKEN` / `EMAIL_TAKEN`. |
+| POST | `/account/recover` | Reset a password with username + recovery code; returns a new recovery code; revokes all sessions. 401 `INVALID_RECOVERY`. |
+| POST | `/account/change-password` | Authenticated; verifies current password, revokes other sessions, returns a new recovery code. |
+| GET/PUT | `/account/profile` | Display name, e-mail, locale and accessibility preferences (same allow-list as Monitor). |
+| POST | `/auth/login` | Unchanged contract plus `claimed_assessments` (guest records moved to the account). |
+| POST | `/assessments` | Create an assessment. Body `{modules?: [...], device_class}`; default modules `near_visual_acuity, contrast_sensitivity, colour_vision, astigmatism`. Demo account: 403 `DEMO_ACCOUNT_SCREENING_DISABLED`. |
+| GET | `/assessments` | Owner's assessments, newest first, with list summaries and `in_progress`. |
+| GET | `/assessments/{id}` | Status, module states (`exam_id`, `status`, `current_eye`, `engine`), `current_module`, `configuration_fingerprint`. |
+| POST | `/assessments/{id}/consent` | `{accepted, consent_version}`; declining cancels. |
+| POST | `/assessments/{id}/calibrate` | Same body as `/examinations/{id}/calibrate` plus optional `distance_viewing_distance_mm` (required when `distance_visual_acuity` is in the run, 1500–6000; 422 `DISTANCE_REQUIRED` otherwise) and `mirror` (bool). Camera fields are optional: `camera_access_granted=false` passes with warning `position_not_monitored`; `mirror=true` adds `mirror_path_user_measured`. Each acuity module is evaluated at its own distance; reasons are prefixed `module:` when both charts are present. On `passed`, creates one READY child examination per module; module states carry `viewing_distance_mm` and `mirror`. |
+| POST | `/assessments/{id}/modules/{module}/start` | Protocol modules only (colour, contrast, astigmatism). Acuity runs through `/examinations/{exam_id}/...` using the child `exam_id`. |
+| GET | `/assessments/{id}/modules/{module}/next-item` | Header `X-IRIS-Device-Fingerprint`. Returns `item_id`, `stimulus` (`svg` markup for colour plates, `tumbling_e` parameters, or `clock_dial`), `choices`, `prompt`. Answer keys stay server-side. |
+| POST | `/assessments/{id}/modules/{module}/responses` | `{item_id, answer, device_configuration_fingerprint}`. `answer` is `{selected}` for colour/contrast/astigmatism, `{marked: [cell indices], central_dot_visible}` for `amsler_grid`, and for `eye_alignment` / `red_reflex` either `{status: "unavailable", reason}` or `{status: "measured", right, left, …}` with the browser-computed numbers (see docs/EXAMINATION.md). Verifies order, duplicates, validity; advances eyes; returns `is_correct`, `module_status`, `current_eye`. |
+| POST | `/assessments/{id}/modules/{module}/skip` | Marks the module `SKIPPED`. |
+| POST | `/assessments/{id}/complete` | Requires every module terminal; scores from stored responses; stores `result` (version `iris-assessment-result-v1`). 409 `MODULES_PENDING` / `NO_MODULES_COMPLETED`. |
+| GET | `/assessments/{id}/result` | The unified result. |
+| GET | `/assessments/{id}/result/download` | Printable HTML report. |
+| POST | `/assessments/{id}/cancel` | Cancels the assessment and its live children. |
+
+Scoring rules live in `backend/iris_api/modules/assessment/protocols/` and `results.py`; see `EXAMINATION.md` for the method summaries.

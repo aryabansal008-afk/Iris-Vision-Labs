@@ -1,13 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Search } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import { fetchInsightArticles, fetchInsightCategories, fetchInsightFeatured, searchInsightArticles, type InsightArticle, type InsightCategory } from "@iris/api-client";
-import "./insights.css";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { TiltCard } from "@/components/tilt-card";
+import { SiteFooter } from "@/components/site/site-footer";
+import { SiteHeader } from "@/components/site/site-header";
 import { filterSnapshotArticles, loadInsightsSnapshot } from "@/lib/public-content-snapshot";
+
 
 export default function InsightsPage() {
   const [categories, setCategories] = useState<InsightCategory[]>([]);
@@ -54,14 +55,60 @@ export default function InsightsPage() {
   }, [active, query, page]);
 
   function submitSearch(event: FormEvent) { event.preventDefault(); }
-  return <main className="insights-page">
-    <header className="insights-nav"><Link href="/" className="insights-brand">IRIS<span>·</span><small>INSIGHTS</small></Link><nav aria-label="Main navigation"><Link href="/scan">Scan</Link><Link href="/insights" aria-current="page">Insights</Link><Link href="/#science">Science</Link><Link href="/login">Demo login</Link></nav><ThemeToggle /><Link className="iris-button" href="/scan">Start a vision check <ArrowUpRight size={16}/></Link></header>
-    <section className="insights-masthead"><p className="editorial-label">A clear view of eye health</p><h1>Knowledge for<br/><em>every point of view.</em></h1><p className="insights-deck">Carefully sourced, accessible guides to vision, eye health and everyday care.</p><form className="insights-search" onSubmit={submitSearch} role="search"><Search size={19}/><label className="sr-only" htmlFor="insight-search">Search Insights</label><input id="insight-search" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} placeholder="Search eye health topics"/><span>↵</span></form><span className="masthead-index">IRIS JOURNAL&nbsp;&nbsp; / &nbsp;&nbsp;01 to 08</span></section>
-    {featured && !query && !active && <section className="insights-feature" aria-label="Featured article"><div className="feature-art"><span>FIELD NOTES<br/>ON VISION</span><i aria-hidden="true"/><b>01</b></div><div className="feature-copy"><p className="editorial-label">Featured guide · {featured.category?.name}</p><h2>{featured.title}</h2><p>{featured.summary}</p><div className="article-meta"><span>{featured.reading_time_minutes} min read</span><span>Not medically reviewed</span></div><Link className="text-link" href={`/insights/${featured.slug}`}>Read the guide <ArrowUpRight size={17}/></Link></div></section>}
-    <section className="insights-library"><div className="library-heading"><div><p className="editorial-label">Explore the journal</p><h2>{active ? categories.find((c) => c.slug === active)?.name : query ? "Search results" : "The reading room"}</h2></div><span>{total.toString().padStart(2,"0")} ARTICLES</span></div>
-      <div className="category-strip" aria-label="Filter by category"><button className={!active ? "selected" : ""} onClick={() => { setActive(""); setPage(1); }}>All topics</button>{categories.map((category) => <button key={category.id} className={active === category.slug ? "selected" : ""} onClick={() => { setActive(active === category.slug ? "" : category.slug); setPage(1); }}>{category.name}<sup>{category.article_count}</sup></button>)}</div>
-      {busy ? <div className="insights-state" role="status">Loading the reading room…</div> : error ? <div className="insights-state" role="alert">{error}</div> : articles.length === 0 ? <div className="insights-state">No articles match this search yet.</div> : <><div className="insights-article-grid">{articles.map((article, index) => <TiltCard key={article.id} className={`insights-tilt tone-${index % 4}`} label={article.title} href={`/insights/${article.slug}`}><article className="reading-card"><div className="reading-art"><span>{article.category?.name}</span><b>{String((page - 1) * 9 + index + 1).padStart(2,"0")}</b><i aria-hidden="true"/></div><div className="reading-card-copy"><div className="article-meta"><span>{article.reading_time_minutes} min read</span><span>Not medically reviewed</span></div><h3>{article.title}</h3><p>{article.summary}</p><span className="read-guide">Read guide <ArrowDownRight size={16}/></span></div></article></TiltCard>)}</div>{pages > 1 && <nav className="insights-pagination" aria-label="Article pages"><button disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button><span>Page {page} of {pages}</span><button disabled={page >= pages} onClick={() => setPage(page + 1)}>Next</button></nav>}</>}
-    </section>
-    <footer className="insights-footer"><Link href="/">IRIS<span>·</span></Link><p>Preliminary vision screening is not a diagnosis or a substitute for a comprehensive eye examination.</p><Link href="/scan">Explore IRIS Scan <ArrowUpRight size={15}/></Link></footer>
-  </main>;
+  const heading = active ? categories.find((c) => c.slug === active)?.name : query ? "Search results" : "The reading room";
+  return <>
+    <a href="#main" className="skip-link">Skip to content</a>
+    <SiteHeader />
+    <main id="main" className="insights-page">
+      <section className="container page-masthead">
+        <p className="eyebrow">IRIS / Insights</p>
+        <h1 className="display-xl page-title">Knowledge for every point of view.</h1>
+        <div className="page-masthead-foot">
+          <p className="lead">Carefully sourced, accessible guides to vision, eye health and everyday care. Every guide lists its references.</p>
+          <form className="search" onSubmit={submitSearch} role="search">
+            <Search size={18} aria-hidden="true" />
+            <label className="sr-only" htmlFor="insight-search">Search Insights</label>
+            <input id="insight-search" value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} placeholder="Search eye health topics" />
+          </form>
+        </div>
+      </section>
+
+      {featured && !query && !active && <section className="container" aria-label="Featured guide">
+        <Link href={`/insights/${featured.slug}`} className="card card-link feature-card">
+          <div className="media feature-media"><Image src="/images/iris-science-editorial.jpg" alt="A clear lens resting beside an optical diagram of the eye" fill sizes="(max-width: 900px) 92vw, 50vw" /></div>
+          <div className="feature-body">
+            <p className="t-label">Featured guide · {featured.category?.name}</p>
+            <h2 className="display feature-title">{featured.title}</h2>
+            <p className="lead">{featured.summary}</p>
+            <div className="article-meta"><span>{featured.reading_time_minutes} min read</span><span>Not medically reviewed</span></div>
+            <span className="link-arrow">Read the guide<ArrowUpRight size={16} aria-hidden="true" /></span>
+          </div>
+        </Link>
+      </section>}
+
+      <section className="container section insights-library" aria-labelledby="library-title">
+        <header className="library-head">
+          <div><p className="eyebrow">Explore the journal</p><h2 id="library-title" className="display library-title">{heading}</h2></div>
+          <span className="t-meta numeric">{total.toString().padStart(2, "0")} articles</span>
+        </header>
+        <div className="category-strip" role="group" aria-label="Filter by category">
+          <button type="button" className={`chip ${!active ? "selected" : ""}`} aria-pressed={!active} onClick={() => { setActive(""); setPage(1); }}>All topics</button>
+          {categories.map((category) => <button type="button" key={category.id} className={`chip ${active === category.slug ? "selected" : ""}`} aria-pressed={active === category.slug} onClick={() => { setActive(active === category.slug ? "" : category.slug); setPage(1); }}>{category.name}<sup>{category.article_count}</sup></button>)}
+        </div>
+        {busy ? <div className="reading-grid" role="status" aria-label="Loading the reading room">{[0, 1, 2].map((i) => <div key={i} className="skeleton" style={{ height: 260 }} />)}</div>
+          : error ? <div className="alert alert-bad insights-state" role="alert">{error}</div>
+          : articles.length === 0 ? <div className="empty insights-state"><Search size={24} /><p className="t-title">No articles match this search yet.</p><p className="t-body">Try a broader term or another topic.</p></div>
+          : <>
+            <div className="reading-grid insights-article-grid">{articles.map((article, index) => <Link key={article.id} href={`/insights/${article.slug}`} className="card card-link reading-card">
+              <div className="reading-top"><span className="badge badge-info">{article.category?.name ?? "IRIS Insights"}</span><span className="card-index numeric">{String((page - 1) * 9 + index + 1).padStart(2, "0")}</span></div>
+              <h3 className="t-title reading-title">{article.title}</h3>
+              <p className="t-body">{article.summary}</p>
+              <div className="reading-foot"><div className="article-meta"><span>{article.reading_time_minutes} min read</span><span>Not medically reviewed</span></div><ArrowUpRight size={17} aria-hidden="true" /></div>
+            </Link>)}</div>
+            {pages > 1 && <nav className="pagination insights-pagination" aria-label="Article pages"><button type="button" className="btn btn-secondary btn-sm" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button><span className="t-small numeric">Page {page} of {pages}</span><button type="button" className="btn btn-secondary btn-sm" disabled={page >= pages} onClick={() => setPage(page + 1)}>Next</button></nav>}
+          </>}
+      </section>
+    </main>
+    <SiteFooter />
+  </>;
 }
