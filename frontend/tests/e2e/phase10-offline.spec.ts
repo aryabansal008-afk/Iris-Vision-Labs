@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 test("PWA caches only public content and reports offline limits", async ({ page, context }) => {
   await page.goto("/");
-  await expect(page.locator(".landing-hero h1")).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator(".hero h1")).toBeVisible({ timeout: 20_000 });
   await page.waitForFunction(() => "serviceWorker" in navigator && !!navigator.serviceWorker.controller, null, { timeout: 15_000 }).catch(async () => {
     await page.reload();
     await page.waitForFunction(() => "serviceWorker" in navigator && !!navigator.serviceWorker.controller, null, { timeout: 15_000 });

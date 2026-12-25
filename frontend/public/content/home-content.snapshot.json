@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2026-11-29T20:51:13.603Z",
+    "generated_at": "2026-12-25T09:47:31.403Z",
     "source": "FastAPI public content endpoints backed by Neon PostgreSQL",
     "content_version": 2,
     "article_total": 16,
@@ -27,15 +27,15 @@
     "landing": {
       "nav": {
         "scan": "Scan",
-        "login": "Demo login",
+        "login": "Sign in",
         "start": "Start a vision check",
         "science": "Science",
         "tagline": "VISION CARE WITHOUT BARRIERS",
         "insights": "Insights",
-        "scan_href": "/scan",
+        "scan_href": "/assess",
         "login_href": "/login",
         "science_href": "/#science",
-        "insights_href": "/#insights"
+        "insights_href": "/insights"
       },
       "hero": {
         "status": "Laptop screening pilot · results depend on supported device conditions",
@@ -46,22 +46,22 @@
         "headline": "A clearer first step begins with you.",
         "secondary": "Explore how it works",
         "limitation": "A preliminary screening experience. Not a diagnosis or spectacle prescription.",
-        "primary_href": "/scan",
+        "primary_href": "/assess",
         "secondary_href": "#how-it-works"
       },
       "bento": {
         "tiles": [
           {
             "body": "Supported single-device preliminary screening.",
-            "href": "/scan",
+            "href": "/assess",
             "title": "IRIS Scan",
             "status": "Laptop pilot"
           },
           {
-            "body": "Longitudinal report comparison and monitoring.",
-            "href": "/#ecosystem",
+            "body": "Saved assessments, side-by-side comparison and downloadable reports.",
+            "href": "/history",
             "title": "IRIS Monitor",
-            "status": "Planned"
+            "status": "With an account"
           },
           {
             "body": "Educational reading linked to authoritative sources.",
@@ -96,7 +96,7 @@
         "title": "Take a careful first step.",
         "action": "Start a vision check",
         "eyebrow": "Begin with a clear view",
-        "action_href": "/scan"
+        "action_href": "/assess"
       },
       "trust": {
         "items": [
@@ -147,27 +147,27 @@
         "brand": "Vision care without barriers.",
         "links": [
           {
-            "href": "/scan",
+            "href": "/assess",
             "label": "Scan"
           },
           {
-            "href": "#insights",
+            "href": "/#insights",
             "label": "Insights"
           },
           {
-            "href": "#references",
+            "href": "/#references",
             "label": "Scientific sources"
           },
           {
-            "href": "#trust",
+            "href": "/#trust",
             "label": "Privacy"
           },
           {
-            "href": "#accessibility",
+            "href": "/#accessibility",
             "label": "Accessibility"
           },
           {
-            "href": "#about",
+            "href": "/#about",
             "label": "Project information"
           }
         ],
@@ -254,7 +254,7 @@
         "label": "A guided screening sequence",
         "steps": [
           {
-            "body": "Set physical screen size and follow camera-assisted positioning guidance on the same device.",
+            "body": "Measure the screen and your seat; an optional camera check notices if you move.",
             "title": "Calibrate",
             "number": "01"
           },
@@ -278,9 +278,9 @@
         "eyebrow": "One step at a time"
       },
       "intelligence": {
-        "body": "The service contract supports assistance with examination guidance and plain-language explanations. The Adaption runtime is not configured in this build, so deterministic guidance remains in place.",
+        "body": "The service contract supports assistance with examination guidance and plain-language explanations. Adaption is not configured; deterministic guidance remains.",
         "title": "Helpful context, within clear boundaries.",
-        "status": "Runtime not connected in this build",
+        "status": "Runtime not connected",
         "eyebrow": "IRIS Adaptive Intelligence",
         "capabilities": [
           "Explain calibration and device-readiness states",

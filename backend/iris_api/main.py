@@ -14,6 +14,8 @@ from fastapi.responses import JSONResponse
 from iris_api.core.config import get_settings
 from iris_api.core.errors import DomainError
 from iris_api.core.logging import configure_logging
+from iris_api.modules.assessment.router import router as assessment_router
+from iris_api.modules.auth.account import router as account_router
 from iris_api.modules.auth.router import router as auth_router
 from iris_api.modules.content.router import router as content_router
 from iris_api.modules.examination.router import router as examination_router
@@ -144,6 +146,8 @@ async def unexpected_error_handler(request: Request, exc: Exception) -> JSONResp
 
 app.include_router(health_router)
 app.include_router(auth_router, prefix="/api/v1")
+app.include_router(account_router, prefix="/api/v1")
+app.include_router(assessment_router, prefix="/api/v1")
 app.include_router(content_router, prefix="/api/v1")
 app.include_router(examination_router, prefix="/api/v1")
 app.include_router(insights_router, prefix="/api/v1")

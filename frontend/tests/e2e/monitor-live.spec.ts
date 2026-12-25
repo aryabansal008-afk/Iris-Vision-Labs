@@ -27,7 +27,7 @@ test("live demo Monitor, synthetic report detail, and download", async ({ page }
   });
   await page.goto("/login");
   await page.getByLabel("Username").fill(username!);
-  await page.getByLabel("Passcode").fill(passcode!);
+  await page.getByLabel("Password").fill(passcode!);
   const loginRequest = page.waitForResponse((response) => response.url().includes("/api/backend/api/v1/auth/login"));
   await page.getByRole("button", { name: "Sign in" }).click();
   const loginResponse = await loginRequest;
@@ -51,21 +51,17 @@ test("live demo Monitor, synthetic report detail, and download", async ({ page }
   const theme = page.getByTestId("theme-toggle");
   await theme.click();
   await expect(page.locator("html")).toHaveClass(/dark/, { timeout: 5000 });
+  await expect(page.getByTestId("liquid-theme-wash")).toBeHidden({ timeout: 2_000 });
   await theme.click();
   await expect(page.locator("html")).not.toHaveClass(/dark/, { timeout: 5000 });
-  await page.screenshot({ path: "/private/tmp/iris-monitor-desktop.png", fullPage: true });
-  const card = page.locator(".monitor-history .tilt-card-face").first();
-  await card.scrollIntoViewIfNeeded();
-  const cardBox = await card.boundingBox();
-  if (!cardBox) throw new Error("Monitor history card is not laid out");
-  await page.mouse.move(cardBox.x + cardBox.width - 4, cardBox.y + 4);
-  await expect.poll(async () => Number(await card.getAttribute("data-tilt-y"))).toBeGreaterThan(0);
+  await page.screenshot({ path: "test-results/iris-monitor-desktop.png", fullPage: true });
+  await expect(page.locator(".monitor-history .card-link").first()).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.reload();
   await expect(page.getByRole("heading", { name: "Past examples" })).toBeVisible({ timeout: 20_000 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.screenshot({ path: "/private/tmp/iris-monitor-mobile.png", fullPage: true });
+  await page.screenshot({ path: "test-results/iris-monitor-mobile.png", fullPage: true });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.reload();
 

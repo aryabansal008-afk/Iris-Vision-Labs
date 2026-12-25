@@ -9,8 +9,11 @@ from typing import Any
 from uuid import UUID
 
 PROTOCOL_KEY = "iris_va_laptop_pilot"
-PROTOCOL_VERSION = 1
-PROTOCOL_METHOD_VERSION = "tumbling-e-2down1up-v1"
+PROTOCOL_VERSION = 2
+PROTOCOL_METHOD_VERSION = "tumbling-e-2down1up-4afc-v2"
+DISTANCE_MIN_VIEWING_MM = 1500
+DISTANCE_MAX_VIEWING_MM = 6000
+NEAR_VIEWING_MM = 400
 SUPPORTED_MODULES = {"near_visual_acuity", "distance_visual_acuity"}
 SUPPORTED_LATERALITIES = ("right", "left")
 ORIENTATIONS = ("up", "right", "down", "left")
@@ -44,8 +47,10 @@ def make_trial(session_id: UUID, eye: str, trial_number: int, logmar: float) -> 
     seed = int.from_bytes(hashlib.sha256(seed_material.encode()).digest()[:8], "big")
     rng = random.Random(seed)
     target = rng.choice(ORIENTATIONS)
-    distractor = rng.choice(tuple(item for item in ORIENTATIONS if item != target))
-    choices = [target, distractor]
+    # Four-alternative forced choice (protocol v2): all four orientations are
+    # always offered, so guessing scores 25% instead of 50% and the staircase
+    # converges in fewer trials. The order is shuffled so position carries no cue.
+    choices = list(ORIENTATIONS)
     rng.shuffle(choices)
     return {
         "trial_id": trial_item_code(trial_number),
@@ -120,8 +125,13 @@ def protocol_definition() -> dict[str, Any]:
         "supported_device_class": "laptop",
         "supported_modules": {
             "distance_visual_acuity": {
-                "nominal_viewing_distance_mm": 4000,
-                "distance_basis": "ETDRS/NRC research convention; manually measured",
+                "nominal_viewing_distance_mm": 3000,
+                "accepted_viewing_distance_mm": [DISTANCE_MIN_VIEWING_MM, DISTANCE_MAX_VIEWING_MM],
+                "distance_basis": (
+                    "user-measured optical path, 1.5-6 m; a mirror may fold the path "
+                    "(eyes-to-mirror plus mirror-to-screen) and the stimulus is then "
+                    "rendered mirrored so the reflected E has the graded orientation"
+                ),
             },
             "near_visual_acuity": {
                 "nominal_viewing_distance_mm": 400,
@@ -131,7 +141,9 @@ def protocol_definition() -> dict[str, Any]:
         "test_method": {
             "optotype": "custom vector Tumbling E; not a licensed font asset",
             "optotype_geometry": "5x5 grid, 5 arc-minute full height at logMAR 0",
-            "response_format": "two-alternative forced choice with randomized orientations",
+            "response_format": (
+                "four-alternative forced choice; all orientations offered, order randomised"
+            ),
             "adaptive_rule": "2-down/1-up staircase, 0.1 logMAR step",
             "target_probability_correct": 0.707,
             "threshold": "mean of the latest 6 reversal levels",

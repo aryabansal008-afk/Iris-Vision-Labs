@@ -90,7 +90,7 @@ def test_randomized_tumbling_e_trial_is_repeatable_and_two_alternative():
     other = make_trial(session_id, "left", 1, 0.8)
     assert first == repeat
     assert first["orientation"] in first["choices"]
-    assert len(set(first["choices"])) == 2
+    assert sorted(first["choices"]) == ["down", "left", "right", "up"]
     assert first != other
 
 

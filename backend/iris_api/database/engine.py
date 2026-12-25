@@ -24,5 +24,5 @@ def get_engine() -> Engine:
         pool_timeout=10,
         pool_recycle=300,
         pool_pre_ping=True,
-        connect_args={"sslmode": "require", "connect_timeout": 5},
+        connect_args={"sslmode": settings.database_sslmode, "connect_timeout": 5},
     )

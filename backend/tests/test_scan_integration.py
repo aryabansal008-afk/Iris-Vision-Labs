@@ -24,7 +24,7 @@ def test_scan_guide_invalid_calibration_distance_pause_and_interruption():
             guide = client.get("/api/v1/examinations/protocol")
             assert guide.status_code == 200
             assert guide.json()["clinical_validation_status"] == "not_validated"
-            assert guide.json()["guide"]["calibration"]["reference_length_mm"] == 100
+            assert "display_width_instructions" in guide.json()["guide"]["calibration"]
 
             created = client.post(
                 "/api/v1/examinations",

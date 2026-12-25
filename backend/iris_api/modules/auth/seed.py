@@ -24,11 +24,11 @@ def seed_demo_account(db: Session, settings: Settings) -> User:
     existing = db.scalar(
         select(User).where(User.username_normalized == normalized).with_for_update()
     )
-    other_users = db.scalar(select(func.count()).select_from(User)) or 0
-    if existing is None and other_users > 0:
-        raise RuntimeError("Refusing to create a second registered account")
-    if existing is not None and (not existing.is_demo or other_users != 1):
-        raise RuntimeError("Database does not contain exactly the configured demo account")
+    demo_accounts = db.scalar(select(func.count()).select_from(User).where(User.is_demo)) or 0
+    if existing is None and demo_accounts > 0:
+        raise RuntimeError("Refusing to create a second demo account")
+    if existing is not None and not existing.is_demo:
+        raise RuntimeError("The configured demo username belongs to a registered account")
 
     passcode = settings.demo_passcode.get_secret_value()
     if existing is None:

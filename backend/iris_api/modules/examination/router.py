@@ -782,22 +782,27 @@ def quality_check(
         recalibration_reasons.append("valid_calibration_missing")
     if not _configuration_matches(session, payload.device_configuration_fingerprint):
         recalibration_reasons.append("device_configuration_changed")
+    camera_monitored = (
+        bool((calibration.parameters if calibration else {}).get("camera_access_granted"))
+        and payload.camera_access_granted
+    )
     camera_ok = (
-        payload.camera_access_granted
-        and payload.camera_relative_position_stable
+        payload.camera_relative_position_stable
         and payload.camera_face_present_fraction >= 0.9
         and payload.camera_exposure_in_band
     )
     checks.append(
         {
             "code": "local_camera_position_and_exposure",
-            "passed": camera_ok,
+            "passed": camera_ok if camera_monitored else True,
+            "monitored": camera_monitored,
             "face_present_fraction": payload.camera_face_present_fraction,
             "source": "client_reported_aggregate_no_images_or_landmarks_sent",
         }
     )
-    if not camera_ok:
+    if camera_monitored and not camera_ok:
         recalibration_reasons.append("camera_position_or_exposure_check_failed")
+    warnings: list[str] = [] if camera_monitored else ["position_not_monitored"]
 
     latest_runs = _latest_eye_runs(db, session)
     if set(latest_runs) != set(SUPPORTED_LATERALITIES) or any(
@@ -869,7 +874,10 @@ def quality_check(
         status = "pass"
         details = {
             "reasons": [],
-            "measurement_quality": "engineering_checks_passed",
+            "warnings": warnings,
+            "measurement_quality": "engineering_checks_passed"
+            if not warnings
+            else "engineering_checks_passed_with_warnings",
             "clinical_accuracy": "not_validated",
             "camera_summary_source": "client_reported_aggregate",
         }
@@ -998,7 +1006,10 @@ def complete_examination(
         "method_version": PROTOCOL_METHOD_VERSION,
         "viewing_distance_mm": calibration.parameters["viewing_distance_mm"],
         "calibration_status": calibration.status,
-        "measurement_quality": "engineering_checks_passed",
+        "measurement_quality": quality.details.get(
+            "measurement_quality", "engineering_checks_passed"
+        ),
+        "quality_warnings": quality.details.get("warnings", []),
         "clinical_accuracy": "not_validated",
         "environment_source": "user_attestation_not_instrument_measurement",
         "camera_source": "client_reported_relative_movement_only_not_physical_distance",

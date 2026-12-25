@@ -35,7 +35,7 @@ export function ThemeToggle() {
     const bounds = event.currentTarget.getBoundingClientRect();
     const x = event.clientX || bounds.left + bounds.width / 2;
     const y = event.clientY || bounds.top + bounds.height / 2;
-    const color = next === "dark" ? "#212121" : "#F8FAFC";
+    const color = next === "dark" ? "#0E1422" : "#F7F9FC";
     animationRef.current?.cancel();
     setWash({ x, y, width, height, radius, color });
     requestAnimationFrame(() => {

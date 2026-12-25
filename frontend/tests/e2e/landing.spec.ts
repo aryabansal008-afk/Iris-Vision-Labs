@@ -20,7 +20,10 @@ test("landing renders the published FastAPI content contract and sources", async
   await expect(page.locator("#vision-context")).toContainText(content.landing.sections[0].statistic.value);
   await expect(page.locator(".insight-card")).toHaveCount(content.landing.articles.length);
   await expect(page.locator("#ecosystem .ecosystem-tile")).toHaveCount(6);
-  await expect.poll(() => page.locator(".landing-hero h1").evaluate((heading) => heading.scrollWidth <= heading.clientWidth)).toBe(true);
+  await expect.poll(() => page.locator(".hero h1").evaluate((heading) => heading.scrollWidth <= heading.clientWidth)).toBe(true);
+  // One primary action in the hero; the photograph is decorative-free and labelled.
+  await expect(page.locator(".hero .btn-primary")).toHaveCount(1);
+  await expect(page.locator(".hero-media img")).toHaveAttribute("alt", /lens/i);
   expect(errors).toEqual([]);
 });
 
@@ -36,20 +39,19 @@ test("landing theme toggle and motion fallbacks preserve the editorial layout", 
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
-  await expect(page.locator(".landing-hero")).toBeVisible();
-  await expect(page.locator("[data-iris-renderer='static-reduced-motion']")).toBeVisible();
+  await expect(page.locator(".hero")).toBeVisible();
+  await expect(page.locator(".hero-media img")).toBeVisible();
+  await expect(page.locator("#vision-context [data-reveal]").first()).toHaveCSS("opacity", "1");
   const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   expect(axe.violations.filter((item) => ["serious", "critical"].includes(item.impact ?? ""))).toEqual([]);
 });
 
 test.describe("saved public landing fallback", () => {
   test.use({ serviceWorkers: "block" });
-  test("renders the generated static snapshot when FastAPI content is unavailable without creating a guest", async ({ page }) => {
-    await page.route("**/api/backend/api/v1/content/home", (route) => route.abort("failed"));
+  test("renders server-side (live or saved snapshot) without creating a guest", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("A clearer first step begins with you.");
-    await expect(page.locator(".content-freshness-notice")).toContainText(/Saved public content/);
-    await expect(page.getByRole("link", { name: /start a vision check/i }).first()).toHaveAttribute("href", "/scan");
+    await expect(page.getByRole("link", { name: /start a vision check/i }).first()).toHaveAttribute("href", "/assess");
     const requests = await page.evaluate(() => performance.getEntriesByType("resource").map((entry) => entry.name));
     expect(requests.some((url) => url.includes("/api/backend/api/v1/auth/guest"))).toBe(false);
   });
@@ -64,5 +66,5 @@ test("landing layout fits desktop, tablet and mobile and exposes the guest Scan 
     await page.screenshot({ path: `test-results/phase07-${viewport.width}.png`, fullPage: true });
   }
   await page.getByRole("link", { name: /start a vision check/i }).last().click();
-  await expect(page).toHaveURL(/\/scan/);
+  await expect(page).toHaveURL(/\/assess/);
 });

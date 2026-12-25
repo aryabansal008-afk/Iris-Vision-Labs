@@ -18,14 +18,15 @@ test("public browsing stays anonymous and Scan creates a guest session when need
   expect(await page.context().cookies()).toEqual([]);
 
   const guestResponse = page.waitForResponse((response) => response.url().includes("/api/backend/api/v1/auth/guest"));
-  await page.goto("/scan");
-  await page.getByRole("button", { name: /start examination/i }).click();
+  await page.goto("/assess");
   expect((await guestResponse).status()).toBe(200);
+  await page.getByRole("button", { name: /^begin$/i }).click();
   await expect(page.getByRole("button", { name: /understand and agree/i })).toBeVisible();
-  const cancelResponse = page.waitForResponse((response) => response.url().includes("/api/backend/api/v1/examinations/") && response.url().endsWith("/cancel"));
-  await page.getByRole("button", { name: /exit clinic/i }).click();
+  const cancelResponse = page.waitForResponse((response) => response.url().includes("/api/backend/api/v1/assessments/") && response.url().endsWith("/cancel"));
+  await page.getByRole("button", { name: /^exit$/i }).click();
+  await page.getByRole("button", { name: /leave and cancel/i }).click();
   expect((await cancelResponse).status()).toBe(200);
-  await expect(page).toHaveURL("/");
+  await expect(page).toHaveURL(/\/dashboard/);
 
   const cookies = await page.context().cookies();
   const session = cookies.find((cookie) => cookie.name === "iris_session");
