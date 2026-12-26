@@ -110,6 +110,8 @@
 .stimulus { display: grid; place-items: center; min-height: 360px; padding: 32px; border: 1px solid #dfe5ee; border-radius: var(--radius-lg); background: #fff; color: #101626; }
 .stimulus * { animation: none !important; transition: none !important; }
 .stimulus svg { display: block; }
+/* inter-stimulus blank: hide the item but keep the box's exact size */
+.stimulus[data-blank] > * { visibility: hidden; }
 .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px; }
 .choice {
   display: grid; place-items: center; gap: 6px; min-height: 78px; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-md);
@@ -119,7 +121,10 @@
 .choice:hover:not(:disabled) { border-color: var(--foreground); }
 .choice:active:not(:disabled) { background: var(--surface-muted); }
 .choice:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.choice:disabled { opacity: .55; cursor: progress; }
+/* fade only if a response takes longer than ~300 ms, so quick answers don't flicker */
+.choice:disabled { opacity: .55; cursor: progress; transition: opacity .15s var(--ease) .3s; }
+.choice-cannot-see { grid-auto-flow: column; justify-content: center; gap: 10px; min-height: 52px; width: 100%; text-transform: none; color: var(--muted-foreground); background: var(--surface-muted); }
+.choice-cannot-see kbd { padding: 1px 7px; border: 1px solid var(--border-strong); border-radius: 6px; font: 600 .72rem var(--font-body); color: var(--subtle-foreground); background: var(--surface); }
 .choice-big { font: 600 1.7rem var(--font-heading); }
 .clock-choices { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
 @media (max-width: 640px) { .clock-choices { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

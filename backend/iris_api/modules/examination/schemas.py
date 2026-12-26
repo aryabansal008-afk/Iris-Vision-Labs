@@ -6,6 +6,8 @@ from pydantic import BaseModel, ConfigDict, Field
 
 ModuleCode = Literal["near_visual_acuity", "distance_visual_acuity"]
 Direction = Literal["up", "right", "down", "left"]
+# A direction, or an explicit "I can't see the letter" (scored as incorrect).
+ResponseChoice = Literal["up", "right", "down", "left", "cannot_see"]
 
 
 class ExamCreateRequest(BaseModel):
@@ -139,7 +141,7 @@ class TrialResponseRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     trial_id: str = Field(pattern=r"^trial-[0-9]{4}$")
-    selected_direction: Direction
+    selected_direction: ResponseChoice
     device_configuration_fingerprint: str = Field(pattern=r"^[a-f0-9]{64}$")
 
 
@@ -163,6 +165,9 @@ class QualityResponse(BaseModel):
 class ExamActionResponse(BaseModel):
     message: str
     exam: ExamSessionResponse
+    # Set by POST /responses while the same eye is still testing: the next trial, so the
+    # client can show it without a second request. Null everywhere else.
+    next_trial: TrialResponse | None = None
 
 
 class TrialResponse(BaseModel):
@@ -187,3 +192,7 @@ class ReportResponse(BaseModel):
     session_status: str
     is_synthetic: bool
     report: dict[str, object]
+
+
+# ExamActionResponse refers to TrialResponse, defined after it.
+ExamActionResponse.model_rebuild()

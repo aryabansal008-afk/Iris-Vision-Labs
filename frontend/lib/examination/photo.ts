@@ -11,6 +11,7 @@
  * smaller x coordinate.
  */
 
+import { installMediaPipeLogFilter } from "./mediapipe-log";
 import type { EyeReflexMeasurement, PupilMeasurement } from "@iris/api-client";
 
 type Landmark = { x: number; y: number; z?: number };
@@ -26,6 +27,7 @@ export function loadPhotoLandmarker(): Promise<Landmarker> {
   if (!landmarkerPromise) {
     landmarkerPromise = (async () => {
       let vision: typeof import("@mediapipe/tasks-vision");
+      installMediaPipeLogFilter();
       try { vision = await import("@mediapipe/tasks-vision"); } catch { throw new Error("The local face-landmark runtime could not be loaded."); }
       const { FaceLandmarker, FilesetResolver } = vision;
       const wasm = await FilesetResolver.forVisionTasks("/mediapipe/wasm").catch(() => { throw new Error("The local face-landmark runtime failed to load."); });

@@ -327,3 +327,34 @@ Frontend typechecking passed. In the final combined Playwright run six of seven 
 - Added `components/landing/erase-reveal.tsx`: Canvas 2D brush that wipes a navy duotone cover off the hero photograph to show the colour original, healing in about 2 s; matches the image's `object-fit`/`object-position` at every breakpoint; mouse only; off for touch and reduced motion.
 - Verified: `tsc` and ESLint clean on the changed files; production build; headless Chromium check of a mouse stroke (cover drawn, trail revealed, healed after 3.5 s), count mid-animation (1.2B+) and final (2.2B+), reduced motion (final value, no canvas), 390 px touch (no canvas, no overflow), no console errors; Playwright `landing` 4/4, `smoke` 3/3 (axe clean), `phase10-offline` 1/1. The first axe run flagged an `aria-label` on `<strong>`; replaced with hidden text.
 - Not verified: Safari and Firefox rendering of the canvas effect.
+
+## Contrast "can't see" answer and faster item changes (2026-12-25)
+
+- Contrast sensitivity accepts `cannot_see` alongside the four orientations: scored as incorrect (equal or more conservative than a forced guess), counted as `not_seen` in outcome details, listed in `choices`. Frontend shows an "I can't see the letter" button (keyboard N) and updated instructions; other modules are unchanged.
+- Answer handling: `POST …/responses` now returns `next_item`, so the client swaps the next stimulus in place instead of clearing the panel, showing a skeleton, replaying the fade-in and making a second `GET next-item`. Answer buttons only dim if a response takes longer than about 300 ms.
+- Verified: backend `pytest` 38 passed, `ruff` clean; frontend `tsc` and ESLint on the changed component clean; production build; Playwright `assessment-journey` 5/5 (the journey now uses the "can't see" button for faint contrast levels). An instrumented run recorded 153 answers with only 7 `next-item` requests (one per module or eye start), 4 `cannot_see` answers accepted, and no skeleton between contrast items. The contrast screen was reviewed in a screenshot.
+- Not verified: timing on the deployed Render/Neon stack, where the saved round trip matters most.
+
+## "I can't see the letter" on the acuity charts (2026-12-25)
+
+- Distance and near visual acuity accept `selected_direction: "cannot_see"` (button under the four directions, keyboard N). Scored as incorrect, so the 2-down/1-up staircase steps up exactly as for a miss; the response row records `cannot_see`. Works in mirror mode (the panel, button included, is drawn mirrored). Colour vision's "No number" is relabelled "I can't see a number" (scoring unchanged). Astigmatism and Amsler already have equivalent answers; camera checks have no reading task.
+- Verified: backend `pytest` 38 passed, `ruff` clean; `tsc` and ESLint on the assessment components clean; production build; Playwright `assessment-journey` 5/5 plus `landing` and `smoke` (12/12 together). An instrumented run sent 14 `cannot_see` answers among 89 acuity answers, all accepted, and the assessment still produced a scored result. Mirrored distance screen reviewed in a screenshot.
+
+## One request per answer, slimmer replies and a 200 ms inter-stimulus blank (2026-12-25)
+
+- Acuity `POST /examinations/{id}/responses` now returns `next_trial` (trial building moved into a shared `_trial_payload`), so both acuity charts need one request per answer, like the protocol modules.
+- Protocol `POST …/responses` omits the full `assessment` (which queries every module) on ordinary answers and includes it only when a module finishes or changes eye; no client read it per answer.
+- Both test screens hide the stimulus for 200 ms after each answer (`lib/examination/timing.ts`) while the request runs in parallel; Amsler and camera steps excluded.
+- Colour plate generation: the dot-packing collision check uses a spatial hash instead of all-pairs; output verified byte-for-byte identical on 56 plates, about 400 → 100 ms per plate.
+- Verified: backend `pytest` 38 passed, `ruff` clean; `tsc`/ESLint clean; production build; Playwright 13/13 (`assessment-journey`, `landing`, `smoke`, `phase10-offline`). With 250 ms of artificial delay on every API call, a full assessment made 189 answers and 11 `next-*` requests (one per module or eye start); median click-to-next-item was 277 ms for acuity, 275 ms for contrast and 364 ms for colour (previously about 600 ms for colour in the same set-up). The journey test now waits out the blank before reading the letter.
+- Not verified: timings on the deployed Render/Neon stack. Co-locating the Render service and Neon database in one region is a hosting setting outside the code.
+
+## Developer handbook (2026-12-25)
+
+- Added `docs/IRIS_DEVELOPER_HANDBOOK.pdf` (25 A4 pages): architecture and request lifecycle, build approach, data model, data structures, algorithms (logMAR geometry, 2-down/1-up staircase, contrast triplets, seeded RNG, plate packing with a spatial hash, astigmatism and Amsler indexing, camera reflex and pupil measures, display fingerprint), search/sort/pagination, state machines, security, frontend patterns, offline strategy, measured performance, testing, known gaps and a method for future work.
+- The staircase figure is real output of `advance_staircase()` driving a simulated observer. Facts were checked against the source (protocol lateralities, ESLint counts, Web Crypto fingerprint, table count); every page was rendered and reviewed. Newly recorded gaps: numpy/scipy unused, empty `modules/reliability/`, ESLint scanning vendored MediaPipe files.
+
+## MediaPipe start-up notes no longer raise the dev error overlay (2026-12-25)
+
+- MediaPipe's WASM writes informational lines (e.g. "INFO: Created TensorFlow Lite XNNPACK delegate for CPU.", glog `I`/`W` lines) to `console.error`, which the Next.js dev overlay reports as errors. `lib/examination/mediapipe-log.ts` installs a filter once, before MediaPipe loads (position monitor and photo checks), that moves only those lines to `console.debug`; MediaPipe `E`/`F` lines and all other errors pass through unchanged.
+- Verified in `next dev` with Chrome's fake camera on the device-check step: without the filter, one console error ("INFO: Created TensorFlow Lite XNNPACK delegate for CPU.") and one overlay issue; with it, no console errors, no overlay issue, three MediaPipe lines at debug level. `tsc` clean, production build clean.

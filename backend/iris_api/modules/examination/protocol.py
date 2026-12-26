@@ -17,6 +17,11 @@ NEAR_VIEWING_MM = 400
 SUPPORTED_MODULES = {"near_visual_acuity", "distance_visual_acuity"}
 SUPPORTED_LATERALITIES = ("right", "left")
 ORIENTATIONS = ("up", "right", "down", "left")
+# "I can't see the letter": accepted on every trial and scored exactly like a wrong
+# answer (the staircase steps the letter up). It removes the 25% chance of a lucky
+# guess, so it can only make the threshold equal or more conservative, and it is
+# stored separately so reports can tell an invisible letter from a misread one.
+CANNOT_SEE = "cannot_see"
 DEFAULT_START_LOGMAR = 1.0
 DISTANCE_MIN_LOGMAR = 0.0
 MIN_STEP_LOGMAR = 0.1
@@ -122,6 +127,9 @@ def protocol_definition() -> dict[str, Any]:
         "protocol_key": PROTOCOL_KEY,
         "version": PROTOCOL_VERSION,
         "protocol_kind": "software_pilot_not_clinically_validated",
+        "response_options": (
+            "four orientations (4AFC) plus 'cannot_see', which is scored as incorrect"
+        ),
         "supported_device_class": "laptop",
         "supported_modules": {
             "distance_visual_acuity": {

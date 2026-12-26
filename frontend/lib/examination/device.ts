@@ -1,5 +1,7 @@
 "use client";
 
+import { installMediaPipeLogFilter } from "./mediapipe-log";
+
 export type BrowserGeometry = {
   screenCssWidth: number;
   screenCssHeight: number;
@@ -133,6 +135,7 @@ export async function startPositionMonitor(
     onStage("runtime", video);
     let vision: typeof import("@mediapipe/tasks-vision");
     try {
+      installMediaPipeLogFilter();
       vision = await import("@mediapipe/tasks-vision");
     } catch {
       throw new Error("MediaPipe vision runtime module could not be loaded.");

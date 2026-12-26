@@ -89,7 +89,14 @@ def render_plate(exam_id: UUID, spec: PlateSpec) -> str:
     box = (70.0, 60.0, 180.0, 200.0)  # digit box x, y, w, h
     radii = (3.4, 4.4, 5.6, 7.0, 8.8, 10.8)
     weights = (26, 24, 20, 15, 10, 5)
+    gap = 1.4
     placed: list[tuple[float, float, float]] = []
+    # Spatial hash: two dots can only collide if they are within 2 * max radius + gap of
+    # each other, so each candidate is checked against the 3x3 neighbouring cells instead
+    # of every dot placed so far. Same RNG draws and same accept/reject decisions as the
+    # all-pairs check, so plates are byte-for-byte identical, about 10x faster.
+    cell = 2 * max(radii) + gap
+    grid: dict[tuple[int, int], list[tuple[float, float, float]]] = {}
     attempts = 0
     while attempts < 26000 and len(placed) < 1400:
         attempts += 1
@@ -100,9 +107,16 @@ def render_plate(exam_id: UUID, spec: PlateSpec) -> str:
         y = centre + math.sin(angle) * distance
         if math.hypot(x - centre, y - centre) + radius > disk_radius:
             continue
-        if any(math.hypot(x - px, y - py) < radius + pr + 1.4 for px, py, pr in placed):
+        cx, cy = int(x // cell), int(y // cell)
+        if any(
+            math.hypot(x - px, y - py) < radius + pr + gap
+            for gx in (cx - 1, cx, cx + 1)
+            for gy in (cy - 1, cy, cy + 1)
+            for px, py, pr in grid.get((gx, gy), ())
+        ):
             continue
         placed.append((x, y, radius))
+        grid.setdefault((cx, cy), []).append((x, y, radius))
     circles: list[str] = []
     for x, y, radius in placed:
         inside = point_in_digit(spec.digit, (x - box[0]) / box[2], (y - box[1]) / box[3])

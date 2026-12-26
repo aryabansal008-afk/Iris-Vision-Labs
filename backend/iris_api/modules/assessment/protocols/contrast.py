@@ -6,6 +6,11 @@ viewing distance. A level is passed when at least two of three orientations are
 correct. Levels descend in contrast until a level is failed; the highest passed level
 is the outcome.
 
+"Can't see it" (``cannot_see``) is accepted alongside the four orientations and scored
+as an incorrect response. It removes the 25% chance of a lucky guess, so it can only make
+the estimate equal or more conservative, never better, and it is counted separately so a
+report can say how often the letter was invisible rather than misread.
+
 Honesty constraints:
 - Letter grey levels are limited by 8-bit sRGB; the levels below are the nominal Weber
   contrasts that integer grey values actually produce on an ideal sRGB display.
@@ -28,6 +33,7 @@ from iris_api.modules.assessment.protocols.base import (
 from iris_api.modules.optics.geometry import stimulus_geometry
 
 ORIENTATIONS = ("up", "right", "down", "left")
+CANNOT_SEE = "cannot_see"
 TRIALS_PER_LEVEL = 3
 PASS_PER_LEVEL = 2
 LETTER_LOGMAR = 1.0
@@ -84,7 +90,9 @@ class ContrastSensitivityProtocol:
             "module": self.module,
             "protocol_kind": "software_screening_not_clinically_validated",
             "optotype": "Tumbling E, logMAR 1.0 height at the calibrated viewing distance",
-            "response_format": "four-alternative forced choice",
+            "response_format": (
+                "four-alternative choice plus 'can't see it', which is scored as incorrect"
+            ),
             "levels": list(LEVELS),
             "trials_per_level": TRIALS_PER_LEVEL,
             "pass_rule": f"{PASS_PER_LEVEL} of {TRIALS_PER_LEVEL} correct",
@@ -108,6 +116,7 @@ class ContrastSensitivityProtocol:
             "finished": False,
             "stop_reason": None,
             "full_contrast_errors": 0,
+            "not_seen": 0,
         }
 
     def _orientation(self, exam_id: UUID, eye: str, number: int) -> str:
@@ -140,15 +149,17 @@ class ContrastSensitivityProtocol:
                 "nominal_log_cs": level["nominal_log_cs"],
             },
             "prompt": "Which way does the open side of the E point?",
-            "choices": list(ORIENTATIONS),
+            "choices": [*ORIENTATIONS, CANNOT_SEE],
             "is_practice": False,
         }
 
     def verify(self, exam_id, eye, state, calibration, answer) -> Verdict:
         number = int(state["item_count"]) + 1
         selected = str(answer.get("selected", "")).lower()
-        if selected not in ORIENTATIONS:
-            raise ValueError("Select one of the four orientations.")
+        if selected not in (*ORIENTATIONS, CANNOT_SEE):
+            raise ValueError(
+                "Select one of the four orientations, or that you can't see the letter."
+            )
         target = self._orientation(exam_id, eye, number)
         is_correct = selected == target
         level_index = int(state["level_index"])
@@ -162,6 +173,7 @@ class ContrastSensitivityProtocol:
             "level_trials": trials,
             "level_correct": correct,
             "full_contrast_errors": full_errors,
+            "not_seen": int(state.get("not_seen", 0)) + int(selected == CANNOT_SEE),
         }
         remaining = TRIALS_PER_LEVEL - trials
         if correct >= PASS_PER_LEVEL:
@@ -196,6 +208,7 @@ class ContrastSensitivityProtocol:
             "trials": int(state.get("item_count", 0)),
             "stop_reason": state.get("stop_reason"),
             "full_contrast_errors": int(state.get("full_contrast_errors", 0)),
+            "not_seen": int(state.get("not_seen", 0)),
             "method_version": self.method_version,
             "scale": "nominal_srgb_weber_log_cs",
         }

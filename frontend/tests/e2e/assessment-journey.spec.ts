@@ -11,6 +11,9 @@ import AxeBuilder from "@axe-core/playwright";
 
 async function orientation(page: Page): Promise<string | null> {
   // One atomic read, without auto-waiting: between trials the stimulus is swapped.
+  // During the inter-stimulus blank the previous letter is still in the DOM, hidden.
+  // Wait it out instead of spending a loop step on it.
+  await page.locator('[data-testid="stimulus"][data-blank]').waitFor({ state: "detached", timeout: 2000 }).catch(() => undefined);
   const svg = page.locator('[data-testid="stimulus"] svg').first();
   const read = await svg
     .evaluate((el) => [el.getAttribute("data-orientation"), el.querySelector("g")?.getAttribute("transform") ?? ""], undefined, { timeout: 1500 })
@@ -87,8 +90,17 @@ async function runAssessment(page: Page) {
         let direction = seen;
         const offered = (await page.locator(".choice").allInnerTexts()).map((text) => text.trim().toLowerCase());
         const wrong = offered.find((choice) => choice !== direction) ?? direction;
+        if (logmar && Number(logmar[1]) < 0.5 && Number(logmar[1]) > 0.35) {
+          // Smallest letters: the explicit "can't see" answer, scored as a miss.
+          await page.getByRole("button", { name: /i can.t see the letter/i }).click({ timeout: 3000 }).catch(() => undefined);
+          continue;
+        }
         if (logmar && Number(logmar[1]) < 0.5) direction = wrong;
-        if (logcs && Number(logcs[1]) > 1.3) direction = wrong;
+        if (logcs && Number(logcs[1]) > 1.3) {
+          // Too faint to see: use the explicit "can't see" answer, which is scored as a miss.
+          await page.getByRole("button", { name: /i can.t see the letter/i }).click({ timeout: 3000 }).catch(() => undefined);
+          continue;
+        }
         await page.getByRole("button", { name: `Open side points ${direction}` }).click({ timeout: 3000 }).catch(() => undefined);
       } else if (head.includes("amsler")) {
         // Fresh grid: mark two squares with the keyboard, say the dot stayed visible, submit.
@@ -107,8 +119,8 @@ async function runAssessment(page: Page) {
           await page.waitForTimeout(200);
         }
       } else if (head.includes("colour")) {
-        // Always "No number": blind answers must yield "not interpretable", never a score.
-        await page.getByRole("button", { name: "No number" }).click({ timeout: 3000 }).catch(() => undefined);
+        // Always "I can't see a number": blind answers must yield "not interpretable", never a score.
+        await page.getByRole("button", { name: /i can.t see a number/i }).click({ timeout: 3000 }).catch(() => undefined);
       } else {
         await page.getByRole("button", { name: /all lines look equally dark/i }).click({ timeout: 3000 }).catch(() => undefined);
       }
