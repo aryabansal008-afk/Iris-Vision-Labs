@@ -645,6 +645,17 @@ def answer_item(
             transition(exam, "COMPLETED")
             exam.completed_at = datetime.now(UTC)
             message = f"{protocol.title} finished."
+    following: ItemResponse | None = None
+    if not protocol.is_finished(verdict.next_state):
+        item = protocol.next_item(
+            exam.id, exam.current_eye, verdict.next_state, _calibration_params(db, exam)
+        )
+        following = ItemResponse(
+            module=module,
+            eye=exam.current_eye,
+            method_version=protocol.method_version,
+            **{k: v for k, v in item.items() if k != "is_practice"},
+        )
     db.commit()
     response.headers["Cache-Control"] = "no-store"
     return AnswerResponse(
@@ -652,7 +663,8 @@ def answer_item(
         is_correct=verdict.is_correct,
         module_status=exam.status,
         current_eye=exam.current_eye,
-        assessment=_response(db, assessment),
+        assessment=None if following is not None else _response(db, assessment),
+        next_item=following,
     )
 
 

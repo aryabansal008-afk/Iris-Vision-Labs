@@ -23,10 +23,10 @@ export const MODULE_COPY: Record<AssessmentModuleCode, ModuleCopy> = {
     instructions: [
       "Sit so your eyes are 40 cm from the screen, the distance you measured.",
       "A capital E appears. Choose the direction its open side faces; all four directions are always possible.",
-      "Letters shrink when you answer well and grow when you miss. Guess if unsure.",
+      "Letters shrink when you answer well and grow when you miss. Guess if you can make out any shape; if the letter is just a blur, choose \u201cI can\u2019t see the letter\u201d (N), which counts as a miss.",
     ],
     glasses: "Wear the glasses or contact lenses you normally use for reading. The report records this as corrected near acuity.",
-    response: "Arrow keys or the four buttons.",
+    response: "Arrow keys or the four buttons; N when the letter is just a blur.",
   },
   distance_visual_acuity: {
     title: "Distance visual acuity",
@@ -37,10 +37,10 @@ export const MODULE_COPY: Record<AssessmentModuleCode, ModuleCopy> = {
     instructions: [
       "Move to the distance you measured, directly in front of the screen (or facing the mirror if you chose the mirror set-up).",
       "A capital E appears. Press the arrow key that matches the direction its open side faces. All four directions are always possible.",
-      "Letters shrink when you answer well and grow when you miss. Guess if unsure; that is part of the method.",
+      "Letters shrink when you answer well and grow when you miss. Guess if you can make out any shape; that is part of the method. If the letter is just a blur, press N for \u201cI can\u2019t see the letter\u201d, which counts as a miss.",
     ],
     glasses: "Wear your distance glasses or contact lenses if you have them. The report records this as corrected distance acuity.",
-    response: "Arrow keys on a keyboard you can reach (the laptop on your lap, or a wireless keyboard); the on-screen buttons also work.",
+    response: "Arrow keys on a keyboard you can reach (the laptop on your lap, or a wireless keyboard); the on-screen buttons also work. N means \u201cI can\u2019t see the letter\u201d.",
   },
   contrast_sensitivity: {
     title: "Contrast sensitivity",
@@ -50,10 +50,10 @@ export const MODULE_COPY: Record<AssessmentModuleCode, ModuleCopy> = {
     instructions: [
       "Stay at the same 40 cm distance.",
       "A large E appears and gets fainter in steps. Choose the direction of its open side.",
-      "When it becomes too faint to see, pick any direction; a wrong answer ends the test for that eye.",
+      "If you can still make out the letter, guess its direction. If it has disappeared completely, choose \u201cI can\u2019t see the letter\u201d; that counts as a miss, and missing a level ends the test for that eye.",
     ],
     glasses: "Wear your usual reading correction.",
-    response: "Arrow keys or the four buttons.",
+    response: "Arrow keys or the four buttons; N or the \u201cI can\u2019t see the letter\u201d button when the E has disappeared.",
   },
   colour_vision: {
     title: "Colour vision",
@@ -62,7 +62,7 @@ export const MODULE_COPY: Record<AssessmentModuleCode, ModuleCopy> = {
     perEye: false,
     instructions: [
       "Keep both eyes open for this one.",
-      "A circle of coloured dots appears. Choose the number you see, or 'No number' if you see none.",
+      "A circle of coloured dots appears. Choose the number you see, or \u201cI can\u2019t see a number\u201d if you see none.",
       "Do not tilt the screen or change its brightness between plates.",
     ],
     glasses: "Wear your usual correction. Remove tinted lenses.",

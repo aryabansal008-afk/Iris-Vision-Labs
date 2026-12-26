@@ -102,7 +102,12 @@ class AnswerResponse(BaseModel):
     is_correct: bool | None
     module_status: str
     current_eye: str | None
-    assessment: AssessmentResponse
+    # Full assessment, rebuilt only when the module finished or moved to the other eye
+    # (it queries every module); null on ordinary answers to keep them fast.
+    assessment: AssessmentResponse | None = None
+    # The item that follows in the same eye, so the client can show it without a second
+    # request. Null when the module finished or moved to the other eye.
+    next_item: ItemResponse | None = None
 
 
 class AssessmentResultResponse(BaseModel):

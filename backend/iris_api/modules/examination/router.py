@@ -29,6 +29,7 @@ from iris_api.modules.auth.security import Principal, ensure_allowed_origin, ens
 from iris_api.modules.calibration.evaluation import evaluate_calibration
 from iris_api.modules.examination.content import SCAN_GUIDE
 from iris_api.modules.examination.protocol import (
+    CANNOT_SEE,
     PROTOCOL_KEY,
     PROTOCOL_METHOD_VERSION,
     PROTOCOL_VERSION,
@@ -632,6 +633,12 @@ def next_test(
     state = run.adaptive_state
     if state.get("stop_reason") is not None:
         raise DomainError("NO_PENDING_TEST", "This eye's adaptive test has no pending trial.", 409)
+    response.headers["Cache-Control"] = "no-store"
+    return _trial_payload(db, session, state)
+
+
+def _trial_payload(db: Session, session: ExamSession, state: dict) -> TrialResponse:
+    """The pending trial for the current eye, sized from the session's calibration."""
     trial_number = int(state["trial_count"]) + 1
     trial = make_trial(session.id, session.current_eye, trial_number, float(state["logmar"]))
     calibration = _latest_calibration(db, session.id)
@@ -645,7 +652,6 @@ def next_test(
         screen_width_css_px=int(dimensions["screen_css_width"]),
         device_pixel_ratio=float(dimensions["device_pixel_ratio"]),
     )
-    response.headers["Cache-Control"] = "no-store"
     return TrialResponse(
         **trial,
         eye=session.current_eye,
@@ -692,9 +698,10 @@ def submit_response(
             "OUT_OF_ORDER_TEST_RESPONSE", "The response does not match the pending test item.", 409
         )
     trial = make_trial(session.id, session.current_eye, trial_number, float(state["logmar"]))
-    if payload.selected_direction not in trial["choices"]:
+    cannot_see = payload.selected_direction == CANNOT_SEE
+    if not cannot_see and payload.selected_direction not in trial["choices"]:
         raise DomainError("INVALID_TEST_RESPONSE", "Select one of the presented orientations.", 422)
-    is_correct = payload.selected_direction == trial["orientation"]
+    is_correct = not cannot_see and payload.selected_direction == trial["orientation"]
     db.add(
         TestResponse(
             test_run_id=run.id,
@@ -704,6 +711,7 @@ def submit_response(
                 "target_direction": trial["orientation"],
                 "choice_directions": trial["choices"],
                 "is_correct": is_correct,
+                "cannot_see": cannot_see,
                 "logmar": trial["logmar"],
                 "method_version": PROTOCOL_METHOD_VERSION,
             },
@@ -747,6 +755,7 @@ def submit_response(
         else:
             session.current_eye = None
             transition(session, "VALIDATING")
+    following = None if (failed or finished) else _trial_payload(db, session, next_state)
     db.commit()
     response.headers["Cache-Control"] = "no-store"
     return ExamActionResponse(
@@ -755,6 +764,7 @@ def submit_response(
             "no spectacle power or diagnosis was calculated."
         ),
         exam=_session_response(db, session),
+        next_trial=following,
     )
 
 

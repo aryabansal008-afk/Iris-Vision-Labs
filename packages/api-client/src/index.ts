@@ -73,7 +73,12 @@ export type ExamSession = {
   completed_at: string | null;
 };
 
-export type ExamAction = { message: string; exam: ExamSession };
+export type ExamAction = {
+  message: string;
+  exam: ExamSession;
+  /** Returned by an answer while the same eye is still testing: the next trial, so no second request is needed. */
+  next_trial?: ExamTrial | null;
+};
 export type ExamCalibration = {
   display_width_mm: number;
   screen_css_width: number;
@@ -331,7 +336,8 @@ export const fetchNextExaminationTrial = (examId: string, fingerprint: string) =
 export const submitExaminationResponse = (
   examId: string,
   trialId: string,
-  selectedDirection: ExamTrial["orientation"],
+  /** A direction, or "cannot_see" when the letter is not visible (scored as incorrect). */
+  selectedDirection: ExamTrial["orientation"] | "cannot_see",
   fingerprint: string,
 ) =>
   request<ExamAction>(`/api/v1/examinations/${examId}/responses`, {
@@ -510,7 +516,10 @@ export type AssessmentAnswer = {
   is_correct: boolean | null;
   module_status: string;
   current_eye: "right" | "left" | "both" | null;
-  assessment: Assessment;
+  /** Only included when the module finished or moved to the other eye. */
+  assessment?: Assessment | null;
+  /** The next item in the same eye, returned with the answer so no second request is needed. */
+  next_item?: AssessmentItem | null;
 };
 export type AssessmentOutcome = {
   eye: string;
