@@ -39,6 +39,10 @@ export async function ensureGuestSession(): Promise<void> {
 }
 
 export function describeError(error: unknown, fallback = "Something went wrong. Please try again."): string {
+  if (error instanceof ApiError && error.code === "CSRF_ORIGIN_REJECTED") {
+    // The API only accepts requests from the web addresses in its API_CORS_ORIGINS setting.
+    return "The IRIS server is not accepting requests from this web address yet. Please try again later. (Site owner: add this address to the API's API_CORS_ORIGINS setting.)";
+  }
   if (error instanceof ApiError) return error.message || fallback;
   if (error instanceof TypeError) return "The IRIS service could not be reached. Check your connection and try again.";
   return error instanceof Error && error.message ? error.message : fallback;

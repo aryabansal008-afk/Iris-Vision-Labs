@@ -96,7 +96,9 @@ export function AssessmentFlow() {
     let active = true;
     (async () => {
       try {
-        await ensureGuestSession();
+        // No guest session is created just for opening Scan: resuming only reads what an
+        // existing session or account already has, and a fresh visitor goes straight to the
+        // intro. The guest session starts when they press Begin (see `begin`).
         const stored = window.sessionStorage.getItem(STORAGE_KEY);
         let found: Assessment | null = null;
         if (stored) found = await fetchAssessment(stored).catch(() => null);
@@ -119,6 +121,7 @@ export function AssessmentFlow() {
   };
 
   const begin = (modules: AssessmentModuleCode[]) => run(async () => {
+    await ensureGuestSession();
     const created = await createAssessment({ modules, device_class: "laptop" });
     await route(created.assessment);
   });

@@ -11,16 +11,22 @@ test("homepage renders backend-owned content and confirms API connectivity", asy
   await expect(page.locator("#references")).toBeVisible();
 });
 
-test("public browsing stays anonymous and Scan creates a guest session when needed", async ({ page }) => {
+test("public browsing stays anonymous and Scan creates a guest session only on Begin", async ({ page }) => {
   await page.goto("/");
   const anonymous = await page.evaluate(async () => (await (await fetch("/api/backend/api/v1/auth/me")).json()).principal_type);
   expect(anonymous).toBe("anonymous");
   expect(await page.context().cookies()).toEqual([]);
 
-  const guestResponse = page.waitForResponse((response) => response.url().includes("/api/backend/api/v1/auth/guest"));
+  // Opening Scan shows the intro without creating anything; the guest session starts on Begin.
+  const guestCalls: string[] = [];
+  page.on("request", (request) => { if (request.url().includes("/api/backend/api/v1/auth/guest")) guestCalls.push(request.url()); });
   await page.goto("/assess");
-  expect((await guestResponse).status()).toBe(200);
+  await expect(page.getByRole("button", { name: /^begin$/i })).toBeVisible();
+  expect(guestCalls).toEqual([]);
+  expect(await page.context().cookies()).toEqual([]);
+  const guestResponse = page.waitForResponse((response) => response.url().includes("/api/backend/api/v1/auth/guest"));
   await page.getByRole("button", { name: /^begin$/i }).click();
+  expect((await guestResponse).status()).toBe(200);
   await expect(page.getByRole("button", { name: /understand and agree/i })).toBeVisible();
   const cancelResponse = page.waitForResponse((response) => response.url().includes("/api/backend/api/v1/assessments/") && response.url().endsWith("/cancel"));
   await page.getByRole("button", { name: /^exit$/i }).click();
