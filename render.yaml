@@ -11,12 +11,18 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.14.10
+      - key: UV_PROJECT_ENVIRONMENT
+        # Render sets VIRTUAL_ENV to this path; pointing uv's project environment at the same
+        # place stops "VIRTUAL_ENV ... does not match the project environment path" warnings.
+        value: /opt/render/project/src/.venv
       - key: DATABASE_URL
         sync: false
       - key: DATABASE_URL_UNPOOLED
         sync: false
       - key: API_CORS_ORIGINS
         # Exact public origin of iris-web (CORS + CSRF allowlist). Add a custom domain here if one is attached.
+        # Render does not re-apply this value to an existing service: also set it in the dashboard
+        # (iris-api -> Environment) and redeploy, or guest start and sign-in fail with 403.
         value: https://iris-web-mqgj.onrender.com
       - key: DEMO_USERNAME
         value: user1
