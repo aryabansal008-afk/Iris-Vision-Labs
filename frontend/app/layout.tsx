@@ -3,6 +3,7 @@ import { Inter, Manrope } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { PwaRuntime } from "@/components/pwa-runtime";
 import "./globals.css";
+import GoogleAnalytics from "@/components/google-analytics";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} ${manrope.variable}`}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+          <GoogleAnalytics />
           <PwaRuntime />
           {children}
         </ThemeProvider>
